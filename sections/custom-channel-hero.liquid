@@ -1,0 +1,529 @@
+{%- liquid
+  assign variant = section.settings.layout_variant | default: 'nails'
+  assign cta_url = section.settings.cta_url | default: '/collections/all'
+  assign channel_name = section.settings.breadcrumb_label | default: page.title | default: section.settings.headline
+-%}
+
+<section class="wt-section wt-ch-hero wt-ch-hero--{{ variant }}" aria-label="{{ section.settings.eyebrow | default: channel_name | escape }}">
+  {%- if variant == 'lenses' -%}
+    <div class="wt-ch-hero__lenses-stage">
+      <div class="wt-ch-hero__lenses-left">
+        {%- if section.settings.primary_image != blank -%}
+          {{
+            section.settings.primary_image
+            | image_url: width: 1100
+            | image_tag:
+              class: 'wt-ch-hero__img',
+              widths: '420, 720, 1100',
+              sizes: '(min-width: 990px) 44vw, 100vw',
+              fetchpriority: 'high',
+              alt: section.settings.primary_image.alt | default: section.settings.headline
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lenses wt-ch-hero__placeholder-left">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Left · Lenses Portrait</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-ch-hero__lenses-center">
+        {%- if section.settings.brand_eyebrow != blank -%}
+          <p class="wt-ch-hero__brand-mark">{{ section.settings.brand_eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-ch-hero__ribbon-row">
+          <span class="wt-ch-hero__ribbon-word">
+            {{ section.settings.display_tag | default: 'LENSES' | escape }}
+          </span>
+          {%- if section.settings.show_heart -%}
+            <span class="wt-inline-sketch wt-ch-hero__heart" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'heart-sketch' %}
+            </span>
+          {%- endif -%}
+        </div>
+
+        <h1 class="wt-display-title wt-ch-hero__title wt-ch-hero__title--lenses">
+          {{ section.settings.headline | default: 'A New Shade of You.' | escape }}
+        </h1>
+
+        {%- if section.settings.body != blank -%}
+          <p class="wt-ch-hero__body wt-ch-hero__body--lenses">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.supporting_line != blank -%}
+          <p class="wt-ch-hero__micro">{{ section.settings.supporting_line | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-ch-hero__cta-wrap">
+          <a href="{{ cta_url }}" class="wt-btn wt-btn--dark wt-ch-hero__cta">
+            {{ section.settings.cta_label | default: 'SHOP LENSES →' | escape }}
+          </a>
+        </div>
+      </div>
+
+      <div class="wt-ch-hero__lenses-right">
+        {%- if section.settings.secondary_image != blank -%}
+          {{
+            section.settings.secondary_image
+            | image_url: width: 960
+            | image_tag:
+              class: 'wt-ch-hero__img',
+              widths: '360, 640, 960',
+              sizes: '(min-width: 990px) 34vw, 100vw',
+              alt: section.settings.secondary_image.alt | default: 'WANTORI Colored Contact Lenses packaging'
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lenses wt-ch-hero__placeholder-right">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Right · Lens Box &amp; Blister</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="wt-ch-hero__nails-stage">
+      <div class="wt-ch-hero__nails-copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="wt-eyebrow wt-ch-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <h1 class="wt-display-title wt-ch-hero__title wt-ch-hero__title--nails">
+          <span>{{ section.settings.headline | default: 'The Nail Playground' | escape }}</span>
+          <svg class="wt-ch-hero__underline" viewBox="0 0 210 14" width="180" height="12" fill="none" aria-hidden="true" focusable="false">
+            <path d="M4 9.5C56 3.5 142 3.2 206 8.5" stroke="#E84A8A" stroke-width="3.6" stroke-linecap="round" opacity="0.55"/>
+          </svg>
+        </h1>
+
+        {%- if section.settings.body != blank -%}
+          <p class="wt-ch-hero__body">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.supporting_line != blank -%}
+          <p class="wt-ch-hero__micro">{{ section.settings.supporting_line | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-ch-hero__cta-wrap">
+          <a href="{{ cta_url }}" class="wt-btn wt-btn--dark wt-ch-hero__cta">
+            {{ section.settings.cta_label | default: 'Shop Nails →' | escape }}
+          </a>
+        </div>
+      </div>
+
+      <div class="wt-ch-hero__nails-collage">
+        <div class="wt-ch-hero__nails-inset">
+          {%- if section.settings.secondary_image != blank -%}
+            {{
+              section.settings.secondary_image
+              | image_url: width: 640
+              | image_tag:
+                class: 'wt-ch-hero__img wt-ch-hero__img--bw',
+                widths: '280, 480, 640',
+                sizes: '(min-width: 990px) 18vw, 35vw',
+                alt: section.settings.secondary_image.alt | default: 'Editorial runway inspiration'
+            }}
+          {%- else -%}
+            <div class="wt-placeholder wt-placeholder--editorial-light">
+              {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+              <span class="wt-placeholder__label">Runway B&amp;W Inset</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="wt-ch-hero__nails-main">
+          {%- if section.settings.primary_image != blank -%}
+            {{
+              section.settings.primary_image
+              | image_url: width: 1200
+              | image_tag:
+                class: 'wt-ch-hero__img',
+                widths: '420, 760, 1200',
+                sizes: '(min-width: 990px) 54vw, 100vw',
+                fetchpriority: 'high',
+                alt: section.settings.primary_image.alt | default: section.settings.headline
+            }}
+          {%- else -%}
+            <div class="wt-placeholder wt-placeholder--nails">
+              {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+              <span class="wt-placeholder__label">Hero Main · Press-On Nails Portrait</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <svg class="wt-ch-hero__ribbon-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true" focusable="false">
+          <path d="M12 118C48 74 86 122 128 84C170 46 218 82 264 46" stroke="#F7A8C9" stroke-width="11" stroke-linecap="round" opacity="0.65"/>
+        </svg>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": {{ shop.url | json }}
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ channel_name | json }},
+      "item": {{ shop.url | append: request.path | json }}
+    }
+  ]
+}
+</script>
+
+{% stylesheet %}
+  .wt-ch-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-bg-soft);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wt-ch-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wt-ch-hero__img--bw {
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .wt-ch-hero__eyebrow {
+    color: var(--color-text-secondary);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+  }
+
+  .wt-ch-hero__body {
+    margin: 14px 0 8px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    max-width: 390px;
+  }
+
+  .wt-ch-hero__micro {
+    margin: 0 0 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ch-hero__cta {
+    padding: 11px 24px;
+    font-size: 13px;
+  }
+
+  /* ---- Nails Variant ---- */
+  .wt-ch-hero__nails-stage {
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 0.92fr 1.58fr;
+    min-height: 410px;
+    background: linear-gradient(125deg, #FBF6F8 0%, #F7EDF2 60%, #F3E5EC 100%);
+  }
+
+  .wt-ch-hero__nails-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 44px 36px 44px clamp(24px, 5vw, 72px);
+    position: relative;
+    z-index: 3;
+  }
+
+  .wt-ch-hero__title--nails {
+    font-size: clamp(38px, 4.4vw, 58px);
+    line-height: 1.02;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .wt-ch-hero__underline {
+    display: block;
+    max-width: 100%;
+  }
+
+  .wt-ch-hero__nails-collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.36fr 1fr;
+    min-height: 410px;
+    overflow: hidden;
+  }
+
+  .wt-ch-hero__nails-inset {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .wt-ch-hero__nails-main {
+    position: relative;
+    height: 100%;
+    margin-left: -18px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .wt-ch-hero__ribbon-svg {
+    position: absolute;
+    left: 2%;
+    bottom: 8%;
+    width: 240px;
+    height: auto;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* ---- Lenses Variant ---- */
+  .wt-ch-hero--lenses {
+    background: linear-gradient(100deg, #F5EEF8 0%, #FFFFFF 48%, #EFE8F6 100%);
+  }
+
+  .wt-ch-hero__lenses-stage {
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr 0.95fr;
+    min-height: 400px;
+    align-items: stretch;
+  }
+
+  .wt-ch-hero__lenses-left,
+  .wt-ch-hero__lenses-right {
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+  }
+
+  .wt-ch-hero__lenses-left {
+    clip-path: polygon(0 0, 96% 0, 88% 100%, 0 100%);
+  }
+
+  .wt-ch-hero__lenses-right {
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .wt-ch-hero__lenses-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 36px 24px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .wt-ch-hero__brand-mark {
+    margin: 0 0 2px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--color-text-primary);
+  }
+
+  .wt-ch-hero__ribbon-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .wt-ch-hero__ribbon-word {
+    display: inline-block;
+    padding: 4px 16px;
+    background: linear-gradient(100deg, #D9CAF2 0%, #E7D8F8 100%);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.04;
+    letter-spacing: 0.04em;
+    color: var(--color-text-primary);
+    transform: rotate(-1.5deg);
+    border-radius: 4px;
+  }
+
+  .wt-ch-hero__heart svg {
+    width: 30px;
+    height: 28px;
+  }
+
+  .wt-ch-hero__title--lenses {
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.18;
+    margin-top: 2px;
+  }
+
+  .wt-ch-hero__body--lenses {
+    margin-top: 10px;
+    font-size: 13.5px;
+    max-width: 360px;
+  }
+
+  /* ---- Responsive (Mobile 390px) ---- */
+  @media (max-width: 989px) {
+    .wt-ch-hero__nails-stage {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .wt-ch-hero__nails-copy {
+      padding: 28px 16px 22px;
+      order: 1;
+    }
+
+    .wt-ch-hero__nails-collage {
+      order: 2;
+      min-height: 230px;
+      height: 230px;
+    }
+
+    .wt-ch-hero__title--nails {
+      font-size: 36px;
+    }
+
+    .wt-ch-hero__ribbon-svg {
+      width: 150px;
+    }
+
+    .wt-ch-hero__lenses-stage {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .wt-ch-hero__lenses-center {
+      order: 1;
+      padding: 28px 16px 20px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .wt-ch-hero__body--lenses {
+      margin-inline: auto;
+    }
+
+    .wt-ch-hero__lenses-left {
+      order: 2;
+      min-height: 210px;
+      height: 210px;
+      clip-path: none;
+    }
+
+    .wt-ch-hero__lenses-right {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Channel Hero",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout_variant",
+      "label": "Channel layout style",
+      "default": "nails",
+      "options": [
+        { "value": "nails", "label": "Nails (Left Text + Collage)" },
+        { "value": "lenses", "label": "Lenses (3-Part Editorial)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Breadcrumb page name",
+      "default": "Nails"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (Nails)",
+      "default": "WANTORI NAILS"
+    },
+    {
+      "type": "text",
+      "id": "brand_eyebrow",
+      "label": "Brand mark (Lenses)",
+      "default": "WANTORI®"
+    },
+    {
+      "type": "text",
+      "id": "display_tag",
+      "label": "Ribbon highlight word (Lenses)",
+      "default": "LENSES"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heart",
+      "label": "Show pink sketch heart (Lenses)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline (H1)",
+      "default": "The Nail Playground"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "Meet your next set. From clean and classic to chrome with a little attitude, find a nail look that feels like you."
+    },
+    {
+      "type": "text",
+      "id": "supporting_line",
+      "label": "Supporting microcopy",
+      "default": "Pick your shape. Pick your mood. Press play."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Shop Nails →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "primary_image",
+      "label": "Primary hero image (LCP)"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "Secondary inset / right image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Channel Hero"
+    }
+  ]
+}
+{% endschema %}

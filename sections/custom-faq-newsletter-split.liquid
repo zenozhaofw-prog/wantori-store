@@ -1,0 +1,412 @@
+<section class="wt-section wt-faq-nl" aria-labelledby="wt-faq-nl-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-faq-nl__grid">
+      {%- comment -%} Left: FAQ Accordion {%- endcomment -%}
+      <div class="wt-faq-nl__faq-wrap">
+        <div class="wt-faq-nl__faq-head">
+          <h2 id="wt-faq-nl-heading-{{ section.id }}" class="wt-display-title wt-faq-nl__heading">
+            {{ section.settings.faq_heading | default: 'Nails FAQ' | escape }}
+          </h2>
+        </div>
+
+        <div class="wt-faq-nl__list">
+          {%- for block in section.blocks -%}
+            <details class="wt-faq-nl__item" {{ block.shopify_attributes }}>
+              <summary class="wt-faq-nl__summary">
+                <span class="wt-faq-nl__q">{{ block.settings.question | escape }}</span>
+                <span class="wt-faq-nl__plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="wt-faq-nl__answer">
+                <p>{{ block.settings.answer | escape }}</p>
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- comment -%} Right: Newsletter Card {%- endcomment -%}
+      <div class="wt-faq-nl__nl-card">
+        <div class="wt-faq-nl__nl-top">
+          <span class="wt-faq-nl__mail-icon" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'mail' %}
+          </span>
+          <div>
+            <h2 class="wt-faq-nl__nl-heading">
+              {{ section.settings.newsletter_heading | default: 'Join Our Newsletter' | escape }}
+            </h2>
+            <p class="wt-faq-nl__nl-body">
+              {{ section.settings.newsletter_body | default: 'Get new nail edits, styling ideas and first looks at fresh sets.' | escape }}
+            </p>
+          </div>
+        </div>
+
+        {%- assign form_id = 'WantoriSplitNewsletter-' | append: section.id -%}
+        {%- assign input_id = 'WantoriSplitEmail-' | append: section.id -%}
+        {%- assign error_id = 'WantoriSplitError-' | append: section.id -%}
+
+        {%- form 'customer', id: form_id, class: 'wt-faq-nl__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,nails">
+          <div class="wt-form-group">
+            <label class="wt-sr-only" for="{{ input_id }}">Email address</label>
+            <div class="wt-faq-nl__input-row">
+              <input
+                id="{{ input_id }}"
+                type="email"
+                name="contact[email]"
+                class="wt-input wt-faq-nl__input"
+                value="{{ form.email }}"
+                placeholder="{{ section.settings.newsletter_placeholder | default: 'Your email address' | escape }}"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-invalid="{% if form.errors %}true{% else %}false{% endif %}"
+                data-error="{{ error_id }}"
+              >
+              <button type="submit" class="wt-btn wt-btn--dark wt-faq-nl__submit">
+                {{ section.settings.newsletter_button | default: 'Join the List' | escape }}
+              </button>
+            </div>
+            <p id="{{ error_id }}" class="wt-field-error">
+              That email doesn't look quite right. Please try again.
+            </p>
+            {%- if form.errors -%}
+              <p class="wt-faq-nl__status wt-faq-nl__status--error" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </p>
+            {%- elsif form.posted_successfully? -%}
+              <p class="wt-faq-nl__status wt-faq-nl__status--success" role="status">
+                You're on the list. Let the good looks begin. ♡
+              </p>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.consent_helper != blank -%}
+            <p class="wt-faq-nl__consent">{{ section.settings.consent_helper | escape }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in section.blocks -%}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.question | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ block.settings.answer | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .wt-faq-nl {
+    padding-block: 8px 34px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-faq-nl__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .wt-faq-nl__faq-wrap {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .wt-faq-nl__heading {
+    font-size: clamp(24px, 2.4vw, 30px);
+    padding-top: 8px;
+  }
+
+  .wt-faq-nl__list {
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 4px 18px;
+  }
+
+  .wt-faq-nl__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wt-faq-nl__item:last-child {
+    border-bottom: 0;
+  }
+
+  .wt-faq-nl__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  .wt-faq-nl__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .wt-faq-nl__summary:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-faq-nl__plus {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    flex-shrink: 0;
+    color: var(--color-text-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-faq-nl__plus {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+  }
+
+  .wt-faq-nl__item[open] .wt-faq-nl__plus {
+    transform: rotate(45deg);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-faq-nl__item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .wt-faq-nl__item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-faq-nl__item::details-content {
+      transition: block-size 0.28s ease, content-visibility 0.28s ease;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .wt-faq-nl__answer {
+    padding: 0 0 14px;
+  }
+
+  .wt-faq-nl__answer p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  /* Newsletter Card */
+  .wt-faq-nl__nl-card {
+    background: linear-gradient(135deg, #FAF3F6 0%, #F7E9F0 100%);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .wt-faq-nl__nl-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .wt-faq-nl__mail-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+  }
+
+  .wt-faq-nl__nl-heading {
+    margin: 0 0 3px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .wt-faq-nl__nl-body {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-faq-nl__input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .wt-faq-nl__input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-btn);
+    background: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+
+  .wt-faq-nl__submit {
+    height: 40px;
+    padding: 0 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wt-faq-nl__consent {
+    margin: 8px 0 0;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-faq-nl__status {
+    margin: 8px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .wt-faq-nl__status--success {
+    color: #166534;
+  }
+
+  .wt-faq-nl__status--error {
+    color: #C81E5A;
+  }
+
+  @media (max-width: 989px) {
+    .wt-faq-nl__grid,
+    .wt-faq-nl__faq-wrap {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .wt-faq-nl__heading {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-faq-nl__nl-card {
+      padding: 18px 16px;
+    }
+
+    .wt-faq-nl__input-row {
+      flex-direction: column;
+    }
+
+    .wt-faq-nl__submit {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ & Newsletter Split",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Nails FAQ"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Card"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Join Our Newsletter"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_body",
+      "label": "Newsletter body",
+      "default": "Get new nail edits, styling ideas and first looks at fresh sets."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Submit button label",
+      "default": "Join the List"
+    },
+    {
+      "type": "text",
+      "id": "consent_helper",
+      "label": "Consent helper text",
+      "default": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How do I choose the right press-on nail shape?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Start with the look you want and how you use your hands day to day."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ & Newsletter Split"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,230 @@
+<section class="wt-section wt-guide-banner" aria-labelledby="wt-guide-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-guide-banner__card">
+      <div class="wt-guide-banner__left">
+        {%- if section.settings.left_image != blank -%}
+          {{
+            section.settings.left_image
+            | image_url: width: 640
+            | image_tag:
+              class: 'wt-guide-banner__img',
+              widths: '260, 440, 640',
+              sizes: '(min-width: 990px) 24vw, 100vw',
+              loading: 'lazy',
+              alt: section.settings.left_image.alt | default: 'Colored contact lens care kit'
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lenses">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Lens Packaging &amp; Case</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-guide-banner__center">
+        <div class="wt-guide-banner__title-row">
+          {%- if section.settings.kicker != blank -%}
+            <span class="wt-display-title wt-guide-banner__kicker">{{ section.settings.kicker | escape }}</span>
+          {%- endif -%}
+          <h2 id="wt-guide-heading-{{ section.id }}" class="wt-display-title wt-guide-banner__heading">
+            {{ section.settings.headline | default: 'Lens Guide: First Time Wearing Colored Contacts?' | escape }}
+          </h2>
+        </div>
+
+        {%- if section.settings.body != blank -%}
+          <p class="wt-guide-banner__body">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.safety_note != blank -%}
+          <p class="wt-guide-banner__safety" role="note">
+            <span class="wt-guide-banner__safety-icon" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'info-circle' %}
+            </span>
+            <span>{{ section.settings.safety_note | escape }}</span>
+          </p>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-guide-banner__right">
+        {%- if section.settings.cta_label != blank -%}
+          <a href="{{ section.settings.cta_url | default: '/blogs/editorial' }}" class="wt-btn wt-btn--dark wt-guide-banner__cta">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-guide-banner {
+    padding-block: 10px 26px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-guide-banner__card {
+    display: grid;
+    grid-template-columns: 270px 1fr auto;
+    align-items: center;
+    gap: 28px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    border: 1px solid #E5DCEB;
+    background: linear-gradient(100deg, #EAE2F3 0%, #F7EFF7 48%, #EFE5F2 100%);
+    padding-right: 32px;
+  }
+
+  .wt-guide-banner__left {
+    height: 100%;
+    min-height: 176px;
+    overflow: hidden;
+  }
+
+  .wt-guide-banner__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wt-guide-banner__center {
+    padding-block: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wt-guide-banner__title-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .wt-guide-banner__kicker {
+    font-size: 14px;
+    color: var(--color-accent-pink);
+    font-weight: 700;
+  }
+
+  .wt-guide-banner__heading {
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.18;
+  }
+
+  .wt-guide-banner__body {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+  }
+
+  .wt-guide-banner__safety {
+    margin: 4px 0 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.85);
+    border-left: 3px solid var(--color-accent-pink);
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--color-text-primary);
+    max-width: 600px;
+  }
+
+  .wt-guide-banner__safety-icon {
+    color: var(--color-accent-pink);
+    display: inline-flex;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .wt-guide-banner__right {
+    flex-shrink: 0;
+  }
+
+  .wt-guide-banner__cta {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 989px) {
+    .wt-guide-banner__card {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-right: 0;
+    }
+
+    .wt-guide-banner__left {
+      height: 150px;
+      min-height: 150px;
+    }
+
+    .wt-guide-banner__center {
+      padding: 18px 16px 10px;
+    }
+
+    .wt-guide-banner__right {
+      padding: 0 16px 20px;
+    }
+
+    .wt-guide-banner__cta {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lens Guide Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left product / packaging photo"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Optional eyebrow kicker",
+      "default": "First-Timer Essentials"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Lens Guide: First Time Wearing Colored Contacts?"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "New to colored contacts? Start with a proper eye exam, a valid prescription and a lens that has been fitted for your eyes. Then get to know the product details and care instructions before you wear."
+    },
+    {
+      "type": "textarea",
+      "id": "safety_note",
+      "label": "US prescription safety note",
+      "default": "In the United States, decorative and colored contact lenses require a prescription, even when they do not correct vision."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Read the Guide →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lens Guide Banner"
+    }
+  ]
+}
+{% endschema %}

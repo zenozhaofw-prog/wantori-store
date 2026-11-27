@@ -1,0 +1,371 @@
+<section class="wt-section wt-shape-pills" aria-labelledby="wt-shapes-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-shape-pills__layout">
+      <div class="wt-shape-pills__aside">
+        <h2 id="wt-shapes-heading-{{ section.id }}" class="wt-display-title wt-shape-pills__heading">
+          <span>{{ section.settings.heading | default: 'Shop by Shape' | escape }}</span>
+          <svg class="wt-shape-pills__underline" viewBox="0 0 120 10" width="96" height="8" fill="none" aria-hidden="true" focusable="false">
+            <path d="M3 6.5C34 2.5 84 2.5 117 6" stroke="#E84A8A" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          </svg>
+        </h2>
+        {%- if section.settings.intro != blank -%}
+          <p class="wt-shape-pills__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-shape-pills__track" role="list" aria-label="Press-on nail shapes">
+        {%- for block in section.blocks -%}
+          {%- assign shape_key = block.settings.shape_style | default: 'almond' -%}
+          {%- assign shape_link = block.settings.link | default: '/collections/nails' -%}
+          <a
+            href="{{ shape_link }}"
+            class="wt-shape-pill"
+            role="listitem"
+            aria-label="{{ block.settings.filter_label | default: block.settings.title | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="wt-shape-pill__visual">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 260
+                  | image_tag:
+                    class: 'wt-shape-pill__img',
+                    widths: '140, 220, 260',
+                    sizes: '120px',
+                    loading: 'lazy',
+                    alt: block.settings.image.alt | default: block.settings.title
+                }}
+              {%- else -%}
+                <svg class="wt-shape-pill__svg" viewBox="0 0 64 96" width="54" height="82" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="wtNailGrad-{{ block.id }}" x1="12" y1="8" x2="54" y2="88" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F6CDD9"/>
+                      <stop offset="55%" stop-color="#E5B0C0"/>
+                      <stop offset="100%" stop-color="#D496AA"/>
+                    </linearGradient>
+                  </defs>
+                  {%- case shape_key -%}
+                    {%- when 'square' -%}
+                      <path d="M14 14C14 10.7 16.7 8 20 8H44C47.3 8 50 10.7 50 14V68C50 80 42 88 32 88C22 88 14 80 14 68V14Z" fill="url(#wtNailGrad-{{ block.id }})"/>
+                    {%- when 'squoval' -%}
+                      <path d="M14 19C14 11.5 20 8 32 8C44 8 50 11.5 50 19V68C50 80 42 88 32 88C22 88 14 80 14 68V19Z" fill="url(#wtNailGrad-{{ block.id }})"/>
+                    {%- when 'round' -%}
+                      <path d="M15 30C15 16 22 9 32 9C42 9 49 16 49 30V68C49 80 41.5 88 32 88C22.5 88 15 80 15 68V30Z" fill="url(#wtNailGrad-{{ block.id }})"/>
+                    {%- when 'oval' -%}
+                      <path d="M16 34C16 14 23 6 32 6C41 6 48 14 48 34V68C48 80 41 88 32 88C23 88 16 80 16 68V34Z" fill="url(#wtNailGrad-{{ block.id }})"/>
+                    {%- when 'coffin' -%}
+                      <path d="M22 8H42L50 66C50 79 42 88 32 88C22 88 14 79 14 66L22 8Z" fill="url(#wtNailGrad-{{ block.id }})"/>
+                    {%- else -%}
+                      <path d="M32 5C39.5 14 49 34 49 62C49 77 41.5 88 32 88C22.5 88 15 77 15 62C15 34 24.5 14 32 5Z" fill="url(#wtNailGrad-{{ block.id }})"/>
+                  {%- endcase -%}
+                  <path d="M23 26C22 36 22 50 24 60" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+                </svg>
+              {%- endif -%}
+            </div>
+
+            <span class="wt-shape-pill__name">{{ block.settings.title | escape }}</span>
+            {%- if block.settings.description != blank -%}
+              <span class="wt-shape-pill__desc">{{ block.settings.description | escape }}</span>
+            {%- endif -%}
+
+            <span class="wt-shape-pill__arrow" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'arrow-right' %}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-shape-pills {
+    padding-block: 36px 28px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-shape-pills__layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .wt-shape-pills__heading {
+    font-size: clamp(28px, 2.8vw, 36px);
+    line-height: 1.08;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wt-shape-pills__intro {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-shape-pills__track {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .wt-shape-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 12px 18px;
+    border-radius: 56px;
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .wt-shape-pill:hover {
+    background-color: var(--color-accent-pink-soft);
+    border-color: rgba(232, 74, 138, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(232, 74, 138, 0.1);
+  }
+
+  .wt-shape-pill__visual {
+    height: 86px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .wt-shape-pill__img {
+    max-height: 84px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .wt-shape-pill__name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+
+  .wt-shape-pill__desc {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-shape-pill__arrow {
+    margin-top: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(17, 17, 17, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .wt-shape-pill:hover .wt-shape-pill__arrow {
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+    color: #FFFFFF;
+  }
+
+  .wt-shape-pill__arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Tablet & Mobile (390px): Horizontal Scroll-Snap Strip showing ~2.8 pills */
+  @media (max-width: 989px) {
+    .wt-shape-pills {
+      padding-block: 24px 20px;
+    }
+
+    .wt-shape-pills__layout {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .wt-shape-pills__track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 10px;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .wt-shape-pills__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wt-shape-pill {
+      flex: 0 0 calc((100% - 22px) / 2.75);
+      min-width: 118px;
+      scroll-snap-align: start;
+      padding: 16px 10px 14px;
+      border-radius: 44px;
+    }
+
+    .wt-shape-pill__visual {
+      height: 70px;
+    }
+
+    .wt-shape-pill__svg {
+      height: 68px;
+      width: auto;
+    }
+
+    .wt-shape-pill__name {
+      font-size: 15px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Nail Shape Pills",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Shape"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro copy",
+      "default": "The silhouette sets the mood. Find the shape that feels right on your hands."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shape_pill",
+      "name": "Nail shape",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Shape cutout image (PNG)"
+        },
+        {
+          "type": "select",
+          "id": "shape_style",
+          "label": "Fallback SVG silhouette",
+          "default": "almond",
+          "options": [
+            { "value": "square", "label": "Square" },
+            { "value": "squoval", "label": "Squoval" },
+            { "value": "round", "label": "Round" },
+            { "value": "oval", "label": "Oval" },
+            { "value": "almond", "label": "Almond" },
+            { "value": "coffin", "label": "Coffin" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Shape name",
+          "default": "Almond"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Micro-description",
+          "default": "An elegant taper with a little drama."
+        },
+        {
+          "type": "text",
+          "id": "filter_label",
+          "label": "Accessible link label",
+          "default": "Shop Almond →"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Filtered collection URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nail Shape Pills",
+      "blocks": [
+        {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "square",
+            "title": "Square",
+            "description": "Clean edges. Cool confidence.",
+            "filter_label": "Shop Square →"
+          }
+        },
+        {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "squoval",
+            "title": "Squoval",
+            "description": "A little soft, a little structured.",
+            "filter_label": "Shop Squoval →"
+          }
+        },
+        {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "round",
+            "title": "Round",
+            "description": "Easy, natural and endlessly wearable.",
+            "filter_label": "Shop Round →"
+          }
+        },
+        {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "oval",
+            "title": "Oval",
+            "description": "Soft lines with a polished finish.",
+            "filter_label": "Shop Oval →"
+          }
+        },
+        {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "almond",
+            "title": "Almond",
+            "description": "An elegant taper with a little drama.",
+            "filter_label": "Shop Almond →"
+          }
+        },
+        {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "coffin",
+            "title": "Coffin",
+            "description": "A statement shape with attitude.",
+            "filter_label": "Shop Coffin →"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1176,6 +1176,26 @@ body {
   display: block;
 }
 
+.wt-product-card__macro--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #FFFFFF 0 22%,
+    color-mix(in srgb, var(--wt-macro-tint, #8D95A2) 55%, #FFFFFF) 24% 48%,
+    var(--wt-macro-tint, #8D95A2) 50% 78%,
+    color-mix(in srgb, var(--wt-macro-tint, #8D95A2) 72%, #111111) 80% 100%
+  );
+}
+
+.wt-product-card__macro-ring {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+}
+
 .wt-product-card__info {
   display: flex;
   flex-direction: column;

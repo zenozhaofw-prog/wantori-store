@@ -10,6 +10,7 @@
   @param {string} [placeholder_badge] - Optional placeholder badge (e.g. "BEST").
   @param {string} [placeholder_tone] - Visual tone class suffix: nails | lenses | lashes | fragrance.
   @param {string} [placeholder_url] - Optional fallback link when rendering a placeholder card.
+  @param {string} [placeholder_macro_color] - Optional hex/color tone for placeholder circular lens macro preview.
 {% enddoc %}
 
 {%- liquid
@@ -170,6 +171,17 @@
       >
         {% render 'wantori-icons', icon: 'wishlist' %}
       </button>
+
+      {%- if show_lens_macro -%}
+        <div
+          class="wt-product-card__macro wt-product-card__macro--placeholder"
+          style="--wt-macro-tint: {{ placeholder_macro_color | default: '#8D95A2' }};"
+          role="img"
+          aria-label="Close-up view of the lens design"
+        >
+          <span class="wt-product-card__macro-ring" aria-hidden="true"></span>
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="wt-product-card__info">

@@ -2,14 +2,14 @@
 
 - 项目名称：WANTORI® Shopify 独立站
 - 本地路径：`E:\wanroti-spy\wantori-store`
-- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A 已完成，待验收后进入 M3-B）  [ ] Codex 审查  [ ] 已上线
+- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A、M3-B 已完成，待验收后进入 M3-C）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表
 | 页面 | 对应效果图 | 架构拆解 | 文案就绪 | 代码开发 | 视觉对比 QA | Codex 审查 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | 01 首页（含 Phase A 全局底座） | `01_Homepage_首页.png` | [x] | [x] | [x] | [x] | [ ] |
-| 02 穿戴甲频道 | `02_Nails_穿戴甲.png` | [x] | [x] | [ ] | [ ] | [ ] |
-| 03 美瞳频道 | `03_Lenses_美瞳.png` | [x] | [x] | [ ] | [ ] | [ ] |
+| 02 穿戴甲频道 | `02_Nails_穿戴甲.png` | [x] | [x] | [x] | [x] | [ ] |
+| 03 美瞳频道 | `03_Lenses_美瞳.png` | [x] | [x] | [x] | [x] | [ ] |
 | 04 假睫毛频道 | `04_Lashes_假睫毛.png` | [x] | [x] | [ ] | [ ] | [ ] |
 | 05 香氛频道 | `05_Fragrance_香氛.png` | [x] | [x] | [ ] | [ ] | [ ] |
 | 06 编辑部杂志 | `06_Editorial_编辑部.png` | [x] | [x] | [ ] | [ ] | [ ] |
@@ -75,7 +75,57 @@
 - 需要 Codex 重点审查的文件与逻辑：
   - `assets/wantori-global.js` 中 Ajax `Add to Bag` 与 Dawn `cart-drawer` Section Rendering 的联动逻辑、心愿单 `localStorage` 持久化及表单 `:user-invalid` ARIA 同步。
   - `sections/header.liquid` 中内置 4 大品类菜单与后台 Shopify `main-menu` 切换开关（`prefer_shopify_menu`）及搜索模态框兼容性。
-  - 后续 M3-B / M3-C / M3-D 将依次开发 02–06 页及 4 类目 PDP + 抽屉购物车升级。
+
+### [棒次 3B - Antigravity 主题开发与视觉自检（M3-B：02 穿戴甲频道 + 03 美瞳频道）]
+- 状态：M3-B 已完成，全部 23 个新建/修改文件均通过 `shopify-dev-mcp` `validate_theme` 校验（0 Error），所有 schema `name`（含 blocks/presets）≤ 25 字符，0 处 `[VERIFY ...]` / `[CONCEPT ...]` 泄漏，并通过桌面端 1440px 与移动端 390px 浏览器渲染、交互（Before/After 滑块、跑马灯暂停、FAQ 展开）及零横向溢出复验（已暂停等待商家验收，未提前开发第 4–6 页）。
+- 本次新建/修改的文件列表：
+  - **共享组件与交互底座升级**：
+    - `snippets/wantori-icons.liquid`（修改：新增 `trust-nails`、`values-layers`、`chevron-left`、`chevron-right`、`pause`、`play`、`info-circle` 矢量 SVG 图标）
+    - `snippets/wantori-product-card.liquid`（修改：美瞳占位卡片支持右下角圆形镜片花纹微距占位徽章 `placeholder_macro_color`）
+    - `sections/custom-trust-bar.liquid`（修改：图标选项新增 `trust-nails`）
+    - `sections/custom-product-row.liquid`（修改：支持 `cta_style` 切换黑底按钮/下划线链接，并向占位卡透传 `show_lens_macro` 与 `fallback_macro_color`）
+    - `assets/wantori-tokens.css`（修改：新增 `.wt-product-card__macro--placeholder` 圆形镜片微距占位样式）
+    - `assets/wantori-global.js`（修改：新增原生 `<input type="range">` Before/After 滑块同步与跑马灯 WCAG 2.2.2 暂停/播放及左右轻推控制，总大小 15.7 KB < 20 KB 红线）
+  - **共享频道首屏**：
+    - `sections/custom-channel-hero.liquid`（新建：支持 `nails` 左文右拼贴与 `lenses` 三段式编辑部首屏布局；LCP 首屏主图启用 `fetchpriority="high"`；输出 `BreadcrumbList` JSON-LD）
+  - **02 穿戴甲频道（`templates/page.nails.json`，严格按架构 9 模块顺序组装）**：
+    - `sections/custom-shape-pills.liquid`（新建：左 `Shop by Shape` + 右 6 种高圆角淡粉甲型胶囊 `Square / Squoval / Round / Oval / Almond / Coffin`，未传图时内置 6 款专属 SVG 甲型轮廓；移动端 390px 原生横滑 `scroll-snap-type: x mandatory`）
+    - `sections/custom-dual-feature.liquid`（新建：双拼特色卡 `THE Chrome Edit` / `SOFT GIRL Energy`，带高对比渐层遮罩与全宽移动堆叠）
+    - `sections/custom-product-grid-full.liquid`（新建：`Nails Best Sellers ☆` 顶部左右对齐标题 + `View All Nails →`，下方 4 列桌面 / 2 列移动统一商品卡，全宽黑色 `Add to Bag`）
+    - `sections/custom-marquee-strip.liquid`（新建：浅粉灰横向跑马灯促销条，含 `10% OFF` 粉底标签、左右控制箭头与 WCAG 2.2.2 暂停/播放按钮，遵循 `prefers-reduced-motion: no-preference`）
+    - `sections/custom-inspiration-strip.liquid`（新建：`Nail Inspiration` 左文右 6 图横排灵感画廊，移动端横滑）
+    - `sections/custom-brand-values-strip.liquid`（新建：左黑白人像配粉爱心与 `WANTORI®` 倾斜胶带 + 中间宣言 + 右 `Express / Switch It Up / Make It Yours` 3 图标卖点）
+    - `sections/custom-faq-newsletter-split.liquid`（新建：左 `Nails FAQ` 原生 `<details>`/`<summary>` 折叠手风琴并输出 `FAQPage` JSON-LD + 右 `Join Our Newsletter` 订阅卡）
+    - `templates/page.nails.json`（新建：全量填充 `02_COPYWRITING.md` 第 3 节与 10.2 节文案，及 9.1–9.4 节 4 款穿戴甲代表 SKU 占位）
+  - **03 美瞳频道（`templates/page.lenses.json`，严格按架构 9/10 模块顺序与合规要求组装）**：
+    - `sections/custom-before-after.liquid`（新建：`See the Difference` 交互对比组件，采用原生 `<input type="range">` 叠加 + `44×44px` 圆形手柄 + `touch-action: pan-y` 防误触 + `BEFORE` / `AFTER` 角标与效果免责声明）
+    - `sections/custom-lens-colors.liquid`（新建：`Explore Lens Colors ☆` 左文右 8 色圆形美瞳花纹色卡 `Brown / Gray / Olive / Green / Blue / Hazel / Violet / Pink`，未传图时渲染对应色系仿真虹膜圆片；移动端横滑）
+    - `sections/custom-guide-banner.liquid`（新建：`Lens Guide: First Time Wearing Colored Contacts?` 浅薰衣草粉横幅，醒目呈现美区装饰性/彩色隐形眼镜均须处方的合规安全提示）
+    - `sections/custom-choose-matrix.liquid`（新建：`How to Choose Your Lenses` 3 卡选型矩阵 `By Effect / By Eye Shape / By Occasion`，含点击筛选标签与验配引导）
+    - `sections/custom-lookbook-4col.liquid`（新建：`Lens Looks & Inspiration ☆` 4 列 3:4 竖版滤镜人像卡，移动端 2×2 网格）
+    - `sections/custom-faq-horizontal.liquid`（新建：`Lens Questions, Answered` 横排双列展开式 `<details>`/`<summary>` FAQ 条，覆盖处方/验配/参数/沾水睡眠/眼部不适 5 条合规问答并同步输出 `FAQPage` JSON-LD）
+    - `sections/custom-newsletter-bar.liquid`（新建：`Your Next Look Starts Here` 全宽底部订阅条）
+    - `templates/page.lenses.json`（新建：全量填充 `02_COPYWRITING.md` 第 4 节、10.3 节文案与 9.5–9.8 节 4 款美瞳代表 SKU 占位，且复用 `custom-product-row` 开启 `show_lens_macro` 圆形微距角标）
+- **02 穿戴甲频道（`templates/page.nails.json`）待替换真实素材清单**：
+  1. **首屏主图与副图（2 张）**：`Channel Hero (Nails)` 中的 `primary_image`（模特手部美甲特写，宽 ≥ 1200px）与 `secondary_image`（黑白秀场氛围侧图，系统自动套用黑白滤镜）。
+  2. **6 款甲型透明底单甲图（6 张）**：`Nail Shape Pills` 的 6 个 `Nail shape` blocks（Square / Squoval / Round / Oval / Almond / Coffin，建议透明 PNG 竖图）。
+  3. **双拼专题卡背景图（2 张）**：`Dual Feature Cards` 中的 `THE Chrome Edit`（镜面金属美甲横图）与 `SOFT GIRL Energy`（柔粉花卉美甲横图）。
+  4. **穿戴甲热销商品集合绑定**：在 `Full Product Grid (Nails Best Sellers)` 中绑定 Shopify `nails` 集合（或在 4 个 `Pinned product` block 中指定真实商品），商品图与 `custom.badge_text` Metafield 自动替换占位卡。
+  5. **灵感画廊图（6 张）**：`Inspiration Gallery (Nail Inspiration)` 的 6 个 `Look item` blocks（建议 4:5 竖图）。
+  6. **品牌价值黑白人像（1 张）**：`Brand Values Strip` 的 `image`（系统自动转高反差黑白）。
+- **03 美瞳频道（`templates/page.lenses.json`）待替换真实素材清单**：
+  1. **首屏左右大图（2 张）**：`Channel Hero (Lenses)` 中的 `primary_image`（左侧眼妆模特特写，宽 ≥ 1100px）与 `secondary_image`（右侧 WANTORI 美瞳包装盒与泡罩实拍图）。
+  2. **Before / After 真人眼部对比图（2 张）**：`Before & After Slider` 中的 `before_image`（素眼特写）与 `after_image`（佩戴后同机位特写，建议 21:9 或 16:9 横图且瞳孔位置对齐）。
+  3. **8 色圆形镜片花纹图（8 张）**：`Explore Lens Colors` 的 8 个 `Lens color` blocks（Brown / Gray / Olive / Green / Blue / Hazel / Violet / Pink 透明底或纯白底正圆镜片微距图）。
+  4. **美瞳热销商品集合与微距 Metafield 绑定**：在 `Best Sellers Product Row (Lenses Best Sellers)` 中绑定已通过市场合规审核与处方核验机制的 Shopify `lenses` 集合，并为每款美瞳商品配置 `custom.lens_macro_image` 与 `custom.badge_text` Metafields。
+  5. **新手指南横幅配图（1 张）**：`Lens Guide Banner` 的 `left_image`（美瞳盒与护理展示横图）。
+  6. **选型矩阵 3 张眼部特写图（3 张）**：`Lens Choose Matrix` 中 `By Effect`、`By Eye Shape`、`By Occasion` 3 个 `Matrix card` blocks 的 `image`。
+  7. **4 列灵感图集竖图（4 张）**：`Lookbook 4-Col Grid` 的 4 个 `Lookbook card` blocks（3:4 竖版模特人像图）。
+- 需要 Codex 重点审查的文件与逻辑：
+  - `sections/custom-before-after.liquid` 与 `assets/wantori-global.js` 中原生 `<input type="range">` 滑块在桌面端鼠标拖拽、触屏竖滑防误触（`touch-action: pan-y`）及键盘无障碍焦点表现。
+  - `sections/custom-faq-newsletter-split.liquid`、`sections/custom-faq-horizontal.liquid` 的 `FAQPage` JSON-LD 与可见答案 1:1 一致性及 Shopify `customer` 表单提交流程。
+  - 03 美瞳频道所有合规提示文案（美区处方要求、非均码提示、严禁直接渲染任何未经供应商核验的度数/材质/含水量数值）。
+  - 后续 M3-C / M3-D 将依次开发 04–06 页及 4 类目 PDP + 抽屉购物车升级。
 
 ### [棒次 4 - Codex 代码审查与脚本搭建]
 - 状态：待开始

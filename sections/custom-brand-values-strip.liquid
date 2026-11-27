@@ -1,0 +1,335 @@
+<section class="wt-section wt-values-strip" aria-labelledby="wt-values-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-values-strip__card">
+      <div class="wt-values-strip__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 640
+            | image_tag:
+              class: 'wt-values-strip__img',
+              widths: '280, 440, 640',
+              sizes: '(min-width: 990px) 24vw, 100vw',
+              loading: 'lazy',
+              alt: section.settings.image.alt | default: section.settings.headline
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--editorial-light">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">B&amp;W Editorial Portrait</span>
+          </div>
+        {%- endif -%}
+
+        <span class="wt-values-strip__heart wt-inline-sketch" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'heart-sketch' %}
+        </span>
+
+        {%- if section.settings.tape_label != blank -%}
+          <span class="wt-values-strip__tape" aria-hidden="true">
+            {{ section.settings.tape_label | escape }}
+          </span>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-values-strip__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="wt-eyebrow wt-values-strip__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="wt-values-heading-{{ section.id }}" class="wt-display-title wt-values-strip__heading">
+          {{ section.settings.headline | default: 'Your Nails, Your Little Signature.' | escape }}
+        </h2>
+        {%- if section.settings.body != blank -%}
+          <p class="wt-values-strip__body">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-values-strip__pillars">
+        {%- for block in section.blocks -%}
+          <div class="wt-values-strip__pillar" {{ block.shopify_attributes }}>
+            <span class="wt-values-strip__pillar-icon" aria-hidden="true">
+              {% render 'wantori-icons', icon: block.settings.icon %}
+            </span>
+            <h3 class="wt-values-strip__pillar-title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.description != blank -%}
+              <p class="wt-values-strip__pillar-desc">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-values-strip {
+    padding-block: 8px 20px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-values-strip__card {
+    display: grid;
+    grid-template-columns: 270px 1.2fr 0.95fr;
+    align-items: stretch;
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .wt-values-strip__media {
+    position: relative;
+    min-height: 150px;
+    overflow: hidden;
+    background-color: #E5DFE2;
+  }
+
+  .wt-values-strip__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.06);
+  }
+
+  .wt-values-strip__heart {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 2;
+  }
+
+  .wt-values-strip__heart svg {
+    width: 28px;
+    height: 26px;
+  }
+
+  .wt-values-strip__tape {
+    position: absolute;
+    right: -6px;
+    bottom: 10px;
+    z-index: 2;
+    background: #FFFFFF;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    padding: 5px 16px;
+    transform: rotate(-8deg);
+    box-shadow: 0 6px 14px rgba(17, 17, 17, 0.14);
+  }
+
+  .wt-values-strip__copy {
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .wt-values-strip__eyebrow {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-values-strip__heading {
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.15;
+  }
+
+  .wt-values-strip__body {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-values-strip__pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    padding: 18px 14px;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .wt-values-strip__pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    padding: 4px 10px;
+    position: relative;
+  }
+
+  .wt-values-strip__pillar + .wt-values-strip__pillar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12%;
+    bottom: 12%;
+    width: 1px;
+    background-color: var(--color-border);
+  }
+
+  .wt-values-strip__pillar-icon {
+    color: var(--color-text-primary);
+    display: inline-flex;
+  }
+
+  .wt-values-strip__pillar-title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.25;
+  }
+
+  .wt-values-strip__pillar-desc {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 989px) {
+    .wt-values-strip__card {
+      grid-template-columns: 1fr;
+    }
+
+    .wt-values-strip__media {
+      height: 170px;
+    }
+
+    .wt-values-strip__copy {
+      padding: 18px 16px 14px;
+    }
+
+    .wt-values-strip__pillars {
+      border-left: 0;
+      border-top: 1px solid var(--color-border);
+      padding: 14px 10px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .wt-values-strip__pillars {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .wt-values-strip__pillar {
+      flex-direction: row;
+      text-align: left;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 0;
+    }
+
+    .wt-values-strip__pillar + .wt-values-strip__pillar::before {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Brand Values Strip",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left editorial image"
+    },
+    {
+      "type": "text",
+      "id": "tape_label",
+      "label": "Tilted tape label",
+      "default": "WANTORI®"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "WANTORI® NAIL NOTES"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Your Nails, Your Little Signature."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "A set can be a finishing touch, a conversation starter or simply a tiny reason to feel put together. Choose what makes you smile, then make it yours."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value_item",
+      "name": "Value item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "about-confident",
+          "options": [
+            { "value": "about-confident", "label": "Sparkle Star" },
+            { "value": "about-playful", "label": "Heart" },
+            { "value": "values-layers", "label": "Layers" },
+            { "value": "about-everyday", "label": "Sun" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Express"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Let your fingertips say a little something."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Values Strip",
+      "blocks": [
+        {
+          "type": "value_item",
+          "settings": {
+            "icon": "about-confident",
+            "title": "Express",
+            "description": "Let your fingertips say a little something."
+          }
+        },
+        {
+          "type": "value_item",
+          "settings": {
+            "icon": "about-playful",
+            "title": "Switch It Up",
+            "description": "A new look whenever the mood changes."
+          }
+        },
+        {
+          "type": "value_item",
+          "settings": {
+            "icon": "values-layers",
+            "title": "Make It Yours",
+            "description": "Your shape, your color, your rules."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

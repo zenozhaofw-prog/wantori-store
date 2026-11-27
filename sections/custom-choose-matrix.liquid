@@ -1,0 +1,331 @@
+<section class="wt-section wt-choose-matrix" aria-labelledby="wt-matrix-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-choose-matrix__layout">
+      <div class="wt-choose-matrix__aside">
+        <h2 id="wt-matrix-heading-{{ section.id }}" class="wt-display-title wt-choose-matrix__heading">
+          {{ section.settings.heading | default: 'How to Choose Your Lenses' | escape }}
+        </h2>
+        {%- if section.settings.intro != blank -%}
+          <p class="wt-choose-matrix__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-choose-matrix__grid">
+        {%- for block in section.blocks -%}
+          <article class="wt-matrix-card" {{ block.shopify_attributes }}>
+            <div class="wt-matrix-card__media">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 440
+                  | image_tag:
+                    class: 'wt-matrix-card__img',
+                    widths: '200, 320, 440',
+                    sizes: '(min-width: 990px) 14vw, 40vw',
+                    loading: 'lazy',
+                    alt: block.settings.image.alt | default: block.settings.title
+                }}
+              {%- else -%}
+                <div class="wt-placeholder wt-placeholder--lenses">
+                  {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                  <span class="wt-placeholder__label">{{ block.settings.title | escape }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="wt-matrix-card__body">
+              <h3 class="wt-display-title wt-matrix-card__title">
+                <span>{{ block.settings.title | escape }}</span>
+                <span class="wt-inline-sketch" aria-hidden="true">
+                  {% render 'wantori-icons', icon: 'star-sketch' %}
+                </span>
+              </h3>
+
+              {%- if block.settings.body != blank -%}
+                <p class="wt-matrix-card__desc">{{ block.settings.body | escape }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.tag_1_label != blank or block.settings.tag_2_label != blank or block.settings.tag_3_label != blank -%}
+                <ul class="wt-matrix-card__tags">
+                  {%- if block.settings.tag_1_label != blank -%}
+                    <li>
+                      <a href="{{ block.settings.tag_1_url | default: block.settings.cta_url | default: '/collections/lenses' }}">
+                        <span class="wt-matrix-card__box" aria-hidden="true"></span>
+                        <span>{{ block.settings.tag_1_label | escape }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.tag_2_label != blank -%}
+                    <li>
+                      <a href="{{ block.settings.tag_2_url | default: block.settings.cta_url | default: '/collections/lenses' }}">
+                        <span class="wt-matrix-card__box" aria-hidden="true"></span>
+                        <span>{{ block.settings.tag_2_label | escape }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                  {%- if block.settings.tag_3_label != blank -%}
+                    <li>
+                      <a href="{{ block.settings.tag_3_url | default: block.settings.cta_url | default: '/collections/lenses' }}">
+                        <span class="wt-matrix-card__box" aria-hidden="true"></span>
+                        <span>{{ block.settings.tag_3_label | escape }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if block.settings.cta_label != blank -%}
+                <a href="{{ block.settings.cta_url | default: '/collections/lenses' }}" class="wt-text-link wt-matrix-card__cta">
+                  {{ block.settings.cta_label | escape }}
+                </a>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-choose-matrix {
+    padding-block: 14px 28px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-choose-matrix__layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .wt-choose-matrix__heading {
+    font-size: clamp(26px, 2.5vw, 32px);
+    line-height: 1.12;
+  }
+
+  .wt-choose-matrix__intro {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-choose-matrix__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .wt-matrix-card {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .wt-matrix-card__media {
+    position: relative;
+    min-height: 170px;
+    overflow: hidden;
+  }
+
+  .wt-matrix-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wt-matrix-card__body {
+    padding: 16px 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wt-matrix-card__title {
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .wt-matrix-card__title .wt-inline-sketch svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .wt-matrix-card__desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.48;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-matrix-card__tags {
+    list-style: none;
+    margin: 2px 0 4px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .wt-matrix-card__tags a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .wt-matrix-card__tags a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-matrix-card__box {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    border: 1.2px solid rgba(17, 17, 17, 0.45);
+    flex-shrink: 0;
+    background: #FFFFFF;
+  }
+
+  .wt-matrix-card__tags a:hover .wt-matrix-card__box {
+    border-color: var(--color-accent-pink);
+    background: var(--color-accent-pink-soft);
+  }
+
+  .wt-matrix-card__cta {
+    margin-top: auto;
+    font-size: 12px;
+    width: fit-content;
+  }
+
+  @media (max-width: 1180px) {
+    .wt-choose-matrix__layout {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .wt-choose-matrix__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 899px) {
+    .wt-choose-matrix__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .wt-matrix-card {
+      grid-template-columns: 110px 1fr;
+    }
+
+    .wt-matrix-card__media {
+      min-height: 140px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lens Choose Matrix",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to Choose Your Lenses"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro copy",
+      "default": "Start with the look you love, then check the fit and technical details with your eye-care professional."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "matrix_card",
+      "name": "Matrix card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Left eye close-up photo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "By Effect"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Card description",
+          "default": "Want a subtle enhancement, a defined iris or a more noticeable color change? Compare the actual lens pattern and product imagery."
+        },
+        {
+          "type": "text",
+          "id": "tag_1_label",
+          "label": "Filter option 1"
+        },
+        {
+          "type": "url",
+          "id": "tag_1_url",
+          "label": "Filter option 1 URL"
+        },
+        {
+          "type": "text",
+          "id": "tag_2_label",
+          "label": "Filter option 2"
+        },
+        {
+          "type": "url",
+          "id": "tag_2_url",
+          "label": "Filter option 2 URL"
+        },
+        {
+          "type": "text",
+          "id": "tag_3_label",
+          "label": "Filter option 3"
+        },
+        {
+          "type": "url",
+          "id": "tag_3_url",
+          "label": "Filter option 3 URL"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Link label",
+          "default": "Explore Effects →"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lens Choose Matrix"
+    }
+  ]
+}
+{% endschema %}

@@ -42,7 +42,10 @@
         {%- endif -%}
 
         <div class="wt-product-row__desktop-cta">
-          <a href="{{ cta_link }}" class="wt-text-link">
+          <a
+            href="{{ cta_link }}"
+            class="{% if section.settings.cta_style == 'dark_btn' %}wt-btn wt-btn--dark{% else %}wt-text-link{% endif %}"
+          >
             {{ section.settings.cta_label | default: 'Shop All →' | escape }}
           </a>
         </div>
@@ -70,9 +73,11 @@
             {%- else -%}
               {% render 'wantori-product-card',
                 section_id: section.id,
+                show_lens_macro: section.settings.show_lens_macro,
                 placeholder_title: block.settings.fallback_title,
                 placeholder_price: block.settings.fallback_price,
                 placeholder_badge: block.settings.fallback_badge,
+                placeholder_macro_color: block.settings.fallback_macro_color,
                 placeholder_tone: tone,
                 placeholder_url: cta_link
               %}
@@ -84,6 +89,7 @@
             {%- if i == 1 -%}{%- assign def_badge = 'BEST' -%}{%- endif -%}
             {% render 'wantori-product-card',
               section_id: section.id,
+              show_lens_macro: section.settings.show_lens_macro,
               placeholder_title: 'WANTORI Signature Pick',
               placeholder_price: '$18.00',
               placeholder_badge: def_badge,
@@ -246,6 +252,16 @@
       "label": "Shop all link URL"
     },
     {
+      "type": "select",
+      "id": "cta_style",
+      "label": "Desktop CTA style",
+      "default": "link",
+      "options": [
+        { "value": "link", "label": "Underlined Text Link" },
+        { "value": "dark_btn", "label": "Solid Black Button" }
+      ]
+    },
+    {
       "type": "collection",
       "id": "collection",
       "label": "Bound Shopify collection"
@@ -295,6 +311,12 @@
           "type": "text",
           "id": "fallback_badge",
           "label": "Placeholder badge (optional)"
+        },
+        {
+          "type": "color",
+          "id": "fallback_macro_color",
+          "label": "Placeholder lens macro tint",
+          "default": "#8D95A2"
         }
       ]
     }

@@ -1,0 +1,288 @@
+<section class="wt-section wt-marquee" data-wt-marquee aria-label="Promotional highlights">
+  <div class="wt-container wt-marquee__inner">
+    <button
+      type="button"
+      class="wt-marquee__ctrl"
+      data-wt-marquee-prev
+      aria-label="Scroll promotions left"
+    >
+      {% render 'wantori-icons', icon: 'chevron-left' %}
+    </button>
+
+    <div class="wt-marquee__viewport" data-wt-marquee-viewport>
+      <div class="wt-marquee__track">
+        {%- for pass in (1..2) -%}
+          <div class="wt-marquee__group" {% if pass == 2 %}aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              <span class="wt-marquee__item" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.icon != 'none' -%}
+                  <span class="wt-marquee__icon" aria-hidden="true">
+                    {% render 'wantori-icons', icon: block.settings.icon %}
+                  </span>
+                {%- endif -%}
+                {%- if block.settings.badge_text != blank -%}
+                  <span class="wt-marquee__badge">{{ block.settings.badge_text | escape }}</span>
+                {%- endif -%}
+                <span class="wt-marquee__text">{{ block.settings.text | escape }}</span>
+              </span>
+              <span class="wt-marquee__sep" aria-hidden="true">/</span>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="wt-marquee__right-ctrls">
+      <button
+        type="button"
+        class="wt-marquee__ctrl"
+        data-wt-marquee-toggle
+        data-pause-label="Pause promotions"
+        data-play-label="Play promotions"
+        aria-label="Pause promotions"
+        title="Pause promotions"
+      >
+        <span data-icon-pause>{% render 'wantori-icons', icon: 'pause' %}</span>
+        <span data-icon-play hidden>{% render 'wantori-icons', icon: 'play' %}</span>
+      </button>
+
+      <button
+        type="button"
+        class="wt-marquee__ctrl"
+        data-wt-marquee-next
+        aria-label="Scroll promotions right"
+      >
+        {% render 'wantori-icons', icon: 'chevron-right' %}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-marquee {
+    background-color: var(--color-bg-soft);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 11px;
+  }
+
+  .wt-marquee__inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wt-marquee__ctrl {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background: #FFFFFF;
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .wt-marquee__ctrl:hover {
+    border-color: var(--color-accent-pink);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-marquee__ctrl span[hidden] {
+    display: none;
+  }
+
+  .wt-marquee__right-ctrls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .wt-marquee__viewport {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wt-marquee__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wt-marquee__track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+  }
+
+  .wt-marquee__group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .wt-marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--color-text-primary);
+  }
+
+  .wt-marquee__icon {
+    display: inline-flex;
+    color: var(--color-text-primary);
+  }
+
+  .wt-marquee__icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .wt-marquee__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 3px;
+    background-color: var(--color-accent-pink-soft);
+    color: var(--color-accent-pink);
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .wt-marquee__sep {
+    color: rgba(17, 17, 17, 0.22);
+    font-size: 13px;
+    user-select: none;
+  }
+
+  @keyframes wtMarqueeScroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-marquee__track {
+      animation: wtMarqueeScroll 34s linear infinite;
+    }
+
+    .wt-marquee:hover .wt-marquee__track,
+    .wt-marquee:focus-within .wt-marquee__track,
+    .wt-marquee.is-paused .wt-marquee__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-marquee__item {
+      font-size: 13px;
+    }
+
+    .wt-marquee__ctrl {
+      width: 28px;
+      height: 28px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Promo Marquee Strip",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "marquee_item",
+      "name": "Marquee item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "about-confident",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "trust-discount", "label": "Discount Ticket" },
+            { "value": "trust-shipping", "label": "Shipping Truck" },
+            { "value": "trust-nails", "label": "Nails Sparkle" },
+            { "value": "about-confident", "label": "Sparkle Star" },
+            { "value": "about-playful", "label": "Heart" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Highlight pink badge (optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Banner text",
+          "default": "A NEW SET, A NEW MOOD"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Marquee Strip",
+      "blocks": [
+        {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "trust-nails",
+            "text": "A NEW SET, A NEW MOOD"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "trust-discount",
+            "badge_text": "10% OFF",
+            "text": "YOUR FIRST ORDER"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "about-confident",
+            "text": "PRESS PLAY ON YOUR NAIL LOOK"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "trust-shipping",
+            "text": "FREE SHIPPING OVER $49"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "about-playful",
+            "text": "A LITTLE PLAY, EVERY DAY"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

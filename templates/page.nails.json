@@ -1,0 +1,446 @@
+{
+  "sections": {
+    "nails_hero": {
+      "type": "custom-channel-hero",
+      "settings": {
+        "layout_variant": "nails",
+        "breadcrumb_label": "Nails",
+        "eyebrow": "WANTORI NAILS",
+        "headline": "The Nail Playground",
+        "body": "Meet your next set. From clean and classic to chrome with a little attitude, find a nail look that feels like you.",
+        "supporting_line": "Pick your shape. Pick your mood. Press play.",
+        "cta_label": "Shop Nails →",
+        "cta_url": "/collections/nails"
+      }
+    },
+    "nails_trust_bar": {
+      "type": "custom-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-nails",
+            "title": "SALON-READY LOOK",
+            "subtitle": "In Minutes"
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-shipping",
+            "title": "FREE SHIPPING",
+            "subtitle": "On Orders Over $49"
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-returns",
+            "title": "EASY RETURNS",
+            "subtitle": "Within 30 Days"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-discount",
+            "title": "10% OFF",
+            "subtitle": "Your First Order"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {}
+    },
+    "shape_pills": {
+      "type": "custom-shape-pills",
+      "blocks": {
+        "shape_square": {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "square",
+            "title": "Square",
+            "description": "Clean edges. Cool confidence.",
+            "filter_label": "Shop Square →",
+            "link": "/collections/nails?filter.p.m.custom.nail_shape=Square"
+          }
+        },
+        "shape_squoval": {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "squoval",
+            "title": "Squoval",
+            "description": "A little soft, a little structured.",
+            "filter_label": "Shop Squoval →",
+            "link": "/collections/nails?filter.p.m.custom.nail_shape=Squoval"
+          }
+        },
+        "shape_round": {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "round",
+            "title": "Round",
+            "description": "Easy, natural and endlessly wearable.",
+            "filter_label": "Shop Round →",
+            "link": "/collections/nails?filter.p.m.custom.nail_shape=Round"
+          }
+        },
+        "shape_oval": {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "oval",
+            "title": "Oval",
+            "description": "Soft lines with a polished finish.",
+            "filter_label": "Shop Oval →",
+            "link": "/collections/nails?filter.p.m.custom.nail_shape=Oval"
+          }
+        },
+        "shape_almond": {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "almond",
+            "title": "Almond",
+            "description": "An elegant taper with a little drama.",
+            "filter_label": "Shop Almond →",
+            "link": "/collections/nails?filter.p.m.custom.nail_shape=Almond"
+          }
+        },
+        "shape_coffin": {
+          "type": "shape_pill",
+          "settings": {
+            "shape_style": "coffin",
+            "title": "Coffin",
+            "description": "A statement shape with attitude.",
+            "filter_label": "Shop Coffin →",
+            "link": "/collections/nails?filter.p.m.custom.nail_shape=Coffin"
+          }
+        }
+      },
+      "block_order": [
+        "shape_square",
+        "shape_squoval",
+        "shape_round",
+        "shape_oval",
+        "shape_almond",
+        "shape_coffin"
+      ],
+      "settings": {
+        "heading": "Shop by Shape",
+        "intro": "The silhouette sets the mood. Find the shape that feels right on your hands."
+      }
+    },
+    "dual_feature": {
+      "type": "custom-dual-feature",
+      "blocks": {
+        "chrome_edit": {
+          "type": "feature_card",
+          "settings": {
+            "tone": "chrome",
+            "eyebrow": "THE SHINE FILE",
+            "headline_kicker": "THE",
+            "headline_main": "Chrome Edit",
+            "body": "Mirror-like finishes, light-catching details and a little extra main-character energy. For days when subtle just isn't the assignment.",
+            "cta_label": "Shop Chrome Nails →",
+            "cta_url": "/collections/nails"
+          }
+        },
+        "soft_girl": {
+          "type": "feature_card",
+          "settings": {
+            "tone": "soft",
+            "eyebrow": "THE SOFT SIDE",
+            "headline_kicker": "SOFT GIRL",
+            "headline_main": "Energy",
+            "body": "Sheer tones, delicate details and effortlessly pretty finishes. Your soft-focus moment starts at your fingertips.",
+            "cta_label": "Shop Soft Nails →",
+            "cta_url": "/collections/nails"
+          }
+        }
+      },
+      "block_order": [
+        "chrome_edit",
+        "soft_girl"
+      ],
+      "settings": {}
+    },
+    "nails_best_sellers": {
+      "type": "custom-product-grid-full",
+      "blocks": {
+        "nail_sku_1": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Soft Focus French Press-On Nails",
+            "fallback_price": "$18.00",
+            "fallback_badge": "BESTSELLER"
+          }
+        },
+        "nail_sku_2": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Chrome Crush Mirror Press-On Nails",
+            "fallback_price": "$17.90",
+            "fallback_badge": "TRENDING"
+          }
+        },
+        "nail_sku_3": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Petal Muse Soft Pink Press-On Nails",
+            "fallback_price": "$16.90",
+            "fallback_badge": "NEW"
+          }
+        },
+        "nail_sku_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "After Hours Sculpted Press-On Nails",
+            "fallback_price": "$18.00",
+            "fallback_badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "nail_sku_1",
+        "nail_sku_2",
+        "nail_sku_3",
+        "nail_sku_4"
+      ],
+      "settings": {
+        "heading": "Nails Best Sellers",
+        "accent_icon": "star",
+        "intro": "The shapes and finishes getting a second look. Find a set to match your next mood.",
+        "cta_label": "View All Nails →",
+        "cta_url": "/collections/nails",
+        "show_lens_macro": false,
+        "placeholder_tone": "nails"
+      }
+    },
+    "marquee_strip": {
+      "type": "custom-marquee-strip",
+      "blocks": {
+        "m_1": {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "trust-nails",
+            "text": "A NEW SET, A NEW MOOD"
+          }
+        },
+        "m_2": {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "trust-discount",
+            "badge_text": "10% OFF",
+            "text": "YOUR FIRST ORDER"
+          }
+        },
+        "m_3": {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "about-confident",
+            "text": "PRESS PLAY ON YOUR NAIL LOOK"
+          }
+        },
+        "m_4": {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "trust-shipping",
+            "text": "FREE SHIPPING OVER $49"
+          }
+        },
+        "m_5": {
+          "type": "marquee_item",
+          "settings": {
+            "icon": "about-playful",
+            "text": "A LITTLE PLAY, EVERY DAY"
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ],
+      "settings": {}
+    },
+    "inspiration_strip": {
+      "type": "custom-inspiration-strip",
+      "blocks": {
+        "look_1": {
+          "type": "look_item",
+          "settings": {
+            "tone": "nails",
+            "tag": "THE CLEAN SET",
+            "link": "/collections/nails"
+          }
+        },
+        "look_2": {
+          "type": "look_item",
+          "settings": {
+            "tone": "editorial-light",
+            "tag": "CHROME MOMENT",
+            "link": "/collections/nails"
+          }
+        },
+        "look_3": {
+          "type": "look_item",
+          "settings": {
+            "tone": "nails",
+            "tag": "SOFT PINK",
+            "link": "/collections/nails"
+          }
+        },
+        "look_4": {
+          "type": "look_item",
+          "settings": {
+            "tone": "lashes",
+            "tag": "FRENCH, PLEASE",
+            "link": "/collections/nails"
+          }
+        },
+        "look_5": {
+          "type": "look_item",
+          "settings": {
+            "tone": "lenses",
+            "tag": "AFTER HOURS",
+            "link": "/collections/nails"
+          }
+        },
+        "look_6": {
+          "type": "look_item",
+          "settings": {
+            "tone": "nails",
+            "tag": "COLOR PLAY",
+            "link": "/collections/nails"
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4",
+        "look_5",
+        "look_6"
+      ],
+      "settings": {
+        "heading": "Nail Inspiration",
+        "body": "Save the look. Find the set. Make it your own.",
+        "cta_label": "Explore Looks →",
+        "cta_url": "/collections/nails"
+      }
+    },
+    "brand_values": {
+      "type": "custom-brand-values-strip",
+      "blocks": {
+        "val_1": {
+          "type": "value_item",
+          "settings": {
+            "icon": "about-confident",
+            "title": "Express",
+            "description": "Let your fingertips say a little something."
+          }
+        },
+        "val_2": {
+          "type": "value_item",
+          "settings": {
+            "icon": "about-playful",
+            "title": "Switch It Up",
+            "description": "A new look whenever the mood changes."
+          }
+        },
+        "val_3": {
+          "type": "value_item",
+          "settings": {
+            "icon": "values-layers",
+            "title": "Make It Yours",
+            "description": "Your shape, your color, your rules."
+          }
+        }
+      },
+      "block_order": [
+        "val_1",
+        "val_2",
+        "val_3"
+      ],
+      "settings": {
+        "tape_label": "WANTORI®",
+        "eyebrow": "WANTORI® NAIL NOTES",
+        "headline": "Your Nails, Your Little Signature.",
+        "body": "A set can be a finishing touch, a conversation starter or simply a tiny reason to feel put together. Choose what makes you smile, then make it yours."
+      }
+    },
+    "faq_newsletter": {
+      "type": "custom-faq-newsletter-split",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I choose the right press-on nail shape?",
+            "answer": "Start with the look you want and how you use your hands day to day. Square has a clean, structured outline; squoval softens the corners; round is naturally rounded; oval has a softer tapered profile; almond narrows toward the tip; and coffin has a statement silhouette with a squared-off end. Compare the product photos and available length options before choosing."
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I find my press-on nail size?",
+            "answer": "Use the WANTORI Size Guide for the specific set. Measure the widest part of each natural nail and compare each measurement with the size chart for that product. Left and right hands may not match exactly, so check every finger individually. If a set offers custom sizing, follow the measurement instructions shown on that product page."
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What materials are WANTORI press-on nails made from?",
+            "answer": "Press-on nail materials can vary by design. Check the Ingredients / Specs section on the individual product page for the supplier-confirmed material, finish and included accessories. WANTORI will list material details only when they have been confirmed for that specific set."
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I apply and remove press-on nails?",
+            "answer": "Begin with clean, dry natural nails and check the fit of every press-on before applying adhesive. Use only the adhesive system specified for the set and follow its instructions. For removal, follow the product and adhesive directions and never pull, pry or force a press-on off your natural nail."
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I wear press-on nails if my natural nails or surrounding skin are irritated?",
+            "answer": "Do not apply press-on nails over damaged, inflamed or irritated nails or skin. Check the product and adhesive ingredient information before use, and stop using the product if you experience irritation. Seek appropriate professional advice if symptoms persist or worsen."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "faq_heading": "Nails FAQ",
+        "newsletter_heading": "Join Our Newsletter",
+        "newsletter_body": "Get new nail edits, styling ideas and first looks at fresh sets.",
+        "newsletter_placeholder": "Your email address",
+        "newsletter_button": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime."
+      }
+    }
+  },
+  "order": [
+    "nails_hero",
+    "nails_trust_bar",
+    "shape_pills",
+    "dual_feature",
+    "nails_best_sellers",
+    "marquee_strip",
+    "inspiration_strip",
+    "brand_values",
+    "faq_newsletter"
+  ]
+}

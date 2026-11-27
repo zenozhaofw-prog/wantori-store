@@ -352,6 +352,73 @@
     );
   };
 
+  /* ------------------------------------------------------------------------
+     7. Before / After Interactive Comparison Slider (Native Range + Touch)
+     ------------------------------------------------------------------------ */
+  const initBeforeAfter = () => {
+    document.querySelectorAll('[data-wt-compare]').forEach((stage) => {
+      const range = stage.querySelector('[data-wt-compare-range]');
+      if (!range) return;
+
+      const sync = () => {
+        const val = Math.min(100, Math.max(0, Number(range.value) || 50));
+        stage.style.setProperty('--compare-pos', `${val}%`);
+        range.style.setProperty('--attr-min', range.min || 0);
+        range.style.setProperty('--attr-max', range.max || 100);
+        range.style.setProperty('--control-value', val);
+        range.setAttribute('aria-valuetext', `${Math.round(val)}% before, ${Math.round(100 - val)}% after`);
+      };
+
+      sync();
+      range.addEventListener('input', sync);
+      range.addEventListener('change', sync);
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     8. Marquee Strip Pause/Play & Nudge Controls (WCAG 2.2.2)
+     ------------------------------------------------------------------------ */
+  const initMarquee = () => {
+    document.querySelectorAll('[data-wt-marquee]').forEach((root) => {
+      const toggleBtn = root.querySelector('[data-wt-marquee-toggle]');
+      const viewport = root.querySelector('[data-wt-marquee-viewport]');
+      const prevBtn = root.querySelector('[data-wt-marquee-prev]');
+      const nextBtn = root.querySelector('[data-wt-marquee-next]');
+
+      if (toggleBtn) {
+        const pauseLabel = toggleBtn.dataset.pauseLabel || 'Pause promotions';
+        const playLabel = toggleBtn.dataset.playLabel || 'Play promotions';
+        const iconPause = toggleBtn.querySelector('[data-icon-pause]');
+        const iconPlay = toggleBtn.querySelector('[data-icon-play]');
+
+        const syncToggle = (paused) => {
+          root.classList.toggle('is-paused', paused);
+          toggleBtn.setAttribute('aria-label', paused ? playLabel : pauseLabel);
+          toggleBtn.setAttribute('title', paused ? playLabel : pauseLabel);
+          if (iconPause) iconPause.hidden = paused;
+          if (iconPlay) iconPlay.hidden = !paused;
+        };
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) syncToggle(true);
+
+        toggleBtn.addEventListener('click', () => {
+          const nextPaused = !root.classList.contains('is-paused');
+          syncToggle(nextPaused);
+        });
+      }
+
+      if (viewport && prevBtn && nextBtn) {
+        const nudge = (dir) => {
+          root.classList.add('is-paused');
+          viewport.scrollBy({ left: dir * 240, behavior: 'smooth' });
+        };
+        prevBtn.addEventListener('click', () => nudge(-1));
+        nextBtn.addEventListener('click', () => nudge(1));
+      }
+    });
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     initDesktopNav();
     initMobileDrawer();
@@ -359,5 +426,7 @@
     initWishlist();
     initQuickAdd();
     initFormValidation();
+    initBeforeAfter();
+    initMarquee();
   });
 })();

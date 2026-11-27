@@ -1,0 +1,433 @@
+{
+  "sections": {
+    "lenses_hero": {
+      "type": "custom-channel-hero",
+      "settings": {
+        "layout_variant": "lenses",
+        "breadcrumb_label": "Lenses",
+        "brand_eyebrow": "WANTORI®",
+        "display_tag": "LENSES",
+        "show_heart": true,
+        "headline": "A New Shade of You.",
+        "body": "Explore color stories, subtle shifts and statement-making eye looks. Your natural eye color, the lens design and the light all play a part in the final effect.",
+        "supporting_line": "Find your color mood. Check the details. Choose with care.",
+        "cta_label": "SHOP LENSES →",
+        "cta_url": "/collections/lenses"
+      }
+    },
+    "lenses_trust_bar": {
+      "type": "custom-trust-bar",
+      "blocks": {
+        "trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-discount",
+            "title": "10% OFF",
+            "subtitle": "Your First Order"
+          }
+        },
+        "trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-shipping",
+            "title": "FREE SHIPPING",
+            "subtitle": "On Orders Over $49"
+          }
+        },
+        "trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-returns",
+            "title": "EASY RETURNS",
+            "subtitle": "Within 30 Days"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-perks",
+            "title": "MEMBER PERKS",
+            "subtitle": "A Little Extra Love"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {}
+    },
+    "before_after": {
+      "type": "custom-before-after",
+      "settings": {
+        "heading": "See the Difference",
+        "body": "One shade can read differently on every eye. Slide to compare the look and explore how color, pattern and natural iris tone can work together.",
+        "caption": "Visual results vary with natural eye color, lighting and the individual lens design.",
+        "before_label": "BEFORE",
+        "before_sub": "Natural Eye",
+        "after_label": "AFTER",
+        "after_sub": "With Lens Look",
+        "accessible_label": "Drag to compare the before and after eye look",
+        "initial_position": 50
+      }
+    },
+    "lens_colors": {
+      "type": "custom-lens-colors",
+      "blocks": {
+        "col_brown": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Brown",
+            "mood": "Warm, soft and naturally defined.",
+            "outer_color": "#8E6E56",
+            "inner_color": "#DEC3A9",
+            "link": "/collections/lenses?filter.v.option.color=Brown"
+          }
+        },
+        "col_gray": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Gray",
+            "mood": "Cool-toned with a little mystery.",
+            "outer_color": "#7E848E",
+            "inner_color": "#D4D9E0",
+            "link": "/collections/lenses?filter.v.option.color=Gray"
+          }
+        },
+        "col_olive": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Olive",
+            "mood": "Earthy, unexpected and quietly striking.",
+            "outer_color": "#838564",
+            "inner_color": "#D2D3B8",
+            "link": "/collections/lenses?filter.v.option.color=Olive"
+          }
+        },
+        "col_green": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Green",
+            "mood": "A fresh color story with presence.",
+            "outer_color": "#6F8A6E",
+            "inner_color": "#C5DAC3",
+            "link": "/collections/lenses?filter.v.option.color=Green"
+          }
+        },
+        "col_blue": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Blue",
+            "mood": "Bright, cool and made to be noticed.",
+            "outer_color": "#6D85A4",
+            "inner_color": "#C7D8EB",
+            "link": "/collections/lenses?filter.v.option.color=Blue"
+          }
+        },
+        "col_hazel": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Hazel",
+            "mood": "A warm blend with dimensional character.",
+            "outer_color": "#9B7B54",
+            "inner_color": "#E4C99E",
+            "link": "/collections/lenses?filter.v.option.color=Hazel"
+          }
+        },
+        "col_violet": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Violet",
+            "mood": "A playful twist on the everyday.",
+            "outer_color": "#8E7A9E",
+            "inner_color": "#DCD0E7",
+            "link": "/collections/lenses?filter.v.option.color=Violet"
+          }
+        },
+        "col_pink": {
+          "type": "lens_color",
+          "settings": {
+            "title": "Pink",
+            "mood": "A little fantasy, a lot of personality.",
+            "outer_color": "#BD8798",
+            "inner_color": "#F0D2DC",
+            "link": "/collections/lenses?filter.v.option.color=Pink"
+          }
+        }
+      },
+      "block_order": [
+        "col_brown",
+        "col_gray",
+        "col_olive",
+        "col_green",
+        "col_blue",
+        "col_hazel",
+        "col_violet",
+        "col_pink"
+      ],
+      "settings": {
+        "heading": "Explore Lens Colors",
+        "intro": "From soft definition to a more noticeable color shift, find the family that speaks your language.",
+        "cta_label": "Shop All Lenses →",
+        "cta_url": "/collections/lenses"
+      }
+    },
+    "lenses_best_sellers": {
+      "type": "custom-product-row",
+      "blocks": {
+        "lens_sku_1": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Cocoa Halo Brown Color Contact Lenses",
+            "fallback_price": "$24.90",
+            "fallback_badge": "BESTSELLER",
+            "fallback_macro_color": "#947157"
+          }
+        },
+        "lens_sku_2": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Silver Smoke Gray Color Contact Lenses",
+            "fallback_price": "$25.90",
+            "fallback_badge": "COOL TONE EDIT",
+            "fallback_macro_color": "#87909D"
+          }
+        },
+        "lens_sku_3": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Olive Muse Green Color Contact Lenses",
+            "fallback_price": "$26.00",
+            "fallback_badge": "EDITOR'S PICK",
+            "fallback_macro_color": "#7E8967"
+          }
+        },
+        "lens_sku_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Honey Haze Hazel Color Contact Lenses",
+            "fallback_price": "$21.90",
+            "fallback_badge": "WARM TONE EDIT",
+            "fallback_macro_color": "#A9875B"
+          }
+        }
+      },
+      "block_order": [
+        "lens_sku_1",
+        "lens_sku_2",
+        "lens_sku_3",
+        "lens_sku_4"
+      ],
+      "settings": {
+        "heading": "Lenses Best Sellers",
+        "accent_icon": "heart",
+        "intro": "Meet the shades everyone wants to explore. Compare the lens details and choose only from the powers and specifications confirmed for each product.",
+        "cta_label": "Shop All →",
+        "mobile_cta_label": "View All →",
+        "cta_url": "/collections/lenses",
+        "cta_style": "dark_btn",
+        "show_lens_macro": true,
+        "placeholder_tone": "lenses"
+      }
+    },
+    "guide_banner": {
+      "type": "custom-guide-banner",
+      "settings": {
+        "kicker": "First-Timer Essentials",
+        "headline": "Lens Guide: First Time Wearing Colored Contacts?",
+        "body": "New to colored contacts? Start with a proper eye exam, a valid prescription and a lens that has been fitted for your eyes. Then get to know the product details and care instructions before you wear.",
+        "safety_note": "In the United States, decorative and colored contact lenses require a prescription, even when they do not correct vision.",
+        "cta_label": "Read the Guide →",
+        "cta_url": "/blogs/editorial"
+      }
+    },
+    "choose_matrix": {
+      "type": "custom-choose-matrix",
+      "blocks": {
+        "card_effect": {
+          "type": "matrix_card",
+          "settings": {
+            "title": "By Effect",
+            "body": "Want a subtle enhancement, a defined iris or a more noticeable color change? Compare the actual lens pattern and product imagery. Results vary with your natural eye color and lighting.",
+            "tag_1_label": "Subtle Enhancement",
+            "tag_1_url": "/collections/lenses",
+            "tag_2_label": "Defined Iris",
+            "tag_2_url": "/collections/lenses",
+            "tag_3_label": "Noticeable Color Shift",
+            "tag_3_url": "/collections/lenses",
+            "cta_label": "Explore Effects →",
+            "cta_url": "/collections/lenses"
+          }
+        },
+        "card_shape": {
+          "type": "matrix_card",
+          "settings": {
+            "title": "By Eye Shape",
+            "body": "A lens must fit your eyes, not just your aesthetic. Ask your eye-care professional to assess the lens brand, base curve and diameter for your eyes.",
+            "tag_1_label": "Check Base Curve (B.C.)",
+            "tag_1_url": "/blogs/editorial",
+            "tag_2_label": "Compare Diameter (DIA)",
+            "tag_2_url": "/blogs/editorial",
+            "tag_3_label": "Professional Fitting",
+            "tag_3_url": "/blogs/editorial",
+            "cta_label": "Understand Lens Fit →",
+            "cta_url": "/blogs/editorial"
+          }
+        },
+        "card_occasion": {
+          "type": "matrix_card",
+          "settings": {
+            "title": "By Occasion",
+            "body": "Think about the look you want, but never extend wear time or change the replacement schedule for an event. Follow the exact instructions for your prescribed lens.",
+            "tag_1_label": "Everyday Looks",
+            "tag_1_url": "/collections/lenses",
+            "tag_2_label": "Evening & Events",
+            "tag_2_url": "/collections/lenses",
+            "tag_3_label": "Editorial & Photo",
+            "tag_3_url": "/collections/lenses",
+            "cta_label": "Explore Color Stories →",
+            "cta_url": "/collections/lenses"
+          }
+        }
+      },
+      "block_order": [
+        "card_effect",
+        "card_shape",
+        "card_occasion"
+      ],
+      "settings": {
+        "heading": "How to Choose Your Lenses",
+        "intro": "Start with the look you love, then check the fit and technical details with your eye-care professional."
+      }
+    },
+    "lookbook_4col": {
+      "type": "custom-lookbook-4col",
+      "blocks": {
+        "lb_1": {
+          "type": "lookbook_card",
+          "settings": {
+            "tone": "lenses",
+            "label": "SOFT & SUBTLE",
+            "caption": "Warm Brown Everyday Mood",
+            "link": "/collections/lenses?filter.v.option.color=Brown"
+          }
+        },
+        "lb_2": {
+          "type": "lookbook_card",
+          "settings": {
+            "tone": "editorial-light",
+            "label": "COOL CONTRAST",
+            "caption": "Silver Smoke Editorial Gaze",
+            "link": "/collections/lenses?filter.v.option.color=Gray"
+          }
+        },
+        "lb_3": {
+          "type": "lookbook_card",
+          "settings": {
+            "tone": "lashes",
+            "label": "EARTH TONES",
+            "caption": "Olive & Hazel Color Story",
+            "link": "/collections/lenses?filter.v.option.color=Olive"
+          }
+        },
+        "lb_4": {
+          "type": "lookbook_card",
+          "settings": {
+            "tone": "nails",
+            "label": "BOLD COLOR",
+            "caption": "Violet & Pink Playful Twist",
+            "link": "/collections/lenses?filter.v.option.color=Violet"
+          }
+        }
+      },
+      "block_order": [
+        "lb_1",
+        "lb_2",
+        "lb_3",
+        "lb_4"
+      ],
+      "settings": {
+        "heading": "Lens Looks & Inspiration",
+        "intro": "A color story for every kind of mood.",
+        "cta_label": "Explore the Looks →",
+        "cta_url": "/blogs/editorial"
+      }
+    },
+    "lenses_faq": {
+      "type": "custom-faq-horizontal",
+      "blocks": {
+        "lfaq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need a prescription for colored contact lenses?",
+            "answer": "Yes. In the United States, all contact lenses require a prescription, including decorative and colored lenses that do not correct vision. A licensed eye-care professional must examine your eyes and fit the exact lens. The prescription should match the brand and lens measurements; do not buy or wear colored contacts without the required prescription."
+          }
+        },
+        "lfaq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are colored contact lenses one size fits all?",
+            "answer": "No. Contact lenses are not one-size-fits-all products. The lens brand, base curve, diameter and other specifications affect fit. Have the exact lens fitted by an eye-care professional and use only the product that matches your prescription."
+          }
+        },
+        "lfaq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which lens specifications should I check before ordering?",
+            "answer": "Check the exact lens brand and manufacturer, prescription power, base curve (B.C.), diameter (DIA), material and replacement schedule. Some products also list a graphic diameter (G.DIA) and water content. These values must match the verified product label and your eye-care professional's instructions. Never select a lens based on color or appearance alone."
+          }
+        },
+        "lfaq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I sleep, shower or swim while wearing colored contacts?",
+            "answer": "Do not expose contact lenses to water, including tap, bottled, pool, lake or ocean water. Remove lenses before swimming unless your eye-care professional gives product-specific advice. Do not sleep in contact lenses unless the exact lens is approved for overnight wear and your eye-care professional has specifically advised you to do so. Always follow the product label and your professional's instructions."
+          }
+        },
+        "lfaq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What should I do if my eyes become red or uncomfortable?",
+            "answer": "Remove the lenses if you experience redness, pain, irritation, discharge or a change in vision, and contact a licensed eye-care professional promptly. Do not put the lenses back in until you have received appropriate advice. Contact-lens discomfort can indicate a problem that needs professional attention."
+          }
+        }
+      },
+      "block_order": [
+        "lfaq_1",
+        "lfaq_2",
+        "lfaq_3",
+        "lfaq_4",
+        "lfaq_5"
+      ],
+      "settings": {
+        "heading": "Lens Questions, Answered",
+        "subtitle": "Safety, prescriptions, fit and daily care."
+      }
+    },
+    "lenses_newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "Your Next Look Starts Here",
+        "body": "Get color edits, beauty notes and new-season inspiration in your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
+        "tag_value": "newsletter,lenses"
+      }
+    }
+  },
+  "order": [
+    "lenses_hero",
+    "lenses_trust_bar",
+    "before_after",
+    "lens_colors",
+    "lenses_best_sellers",
+    "guide_banner",
+    "choose_matrix",
+    "lookbook_4col",
+    "lenses_faq",
+    "lenses_newsletter"
+  ]
+}
