@@ -1,0 +1,606 @@
+<section
+  class="wt-section wt-hero-collage"
+  aria-label="{{ section.settings.accessible_description | default: 'A four-part beauty collage featuring expressive nails, colored-eye looks, lashes and fragrance.' | escape }}"
+>
+  <div class="wt-hero-collage__stage">
+    {%- comment -%} 4-Quadrant Editorial Collage Grid {%- endcomment -%}
+    <div class="wt-hero-collage__grid">
+      {%- comment -%} Quadrant 1: Nails (LCP Candidate #1) {%- endcomment -%}
+      <div class="wt-hero-collage__panel wt-hero-collage__panel--1">
+        {%- if section.settings.quadrant_1_image != blank -%}
+          {{
+            section.settings.quadrant_1_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'wt-hero-collage__img',
+              widths: '400, 640, 900',
+              sizes: '(min-width: 990px) 28vw, 50vw',
+              fetchpriority: 'high',
+              alt: section.settings.quadrant_1_image.alt | default: section.settings.tape_1_label
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--nails">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Quadrant 1 · Nails</span>
+          </div>
+        {%- endif -%}
+        <a
+          href="{{ section.settings.tape_1_url | default: '/pages/nails' }}"
+          class="wt-hero-tape wt-hero-tape--1"
+        >
+          {{ section.settings.tape_1_label | default: 'NAILS' | escape }}
+        </a>
+      </div>
+
+      {%- comment -%} Quadrant 2: Lenses (LCP Candidate #2) {%- endcomment -%}
+      <div class="wt-hero-collage__panel wt-hero-collage__panel--2">
+        {%- if section.settings.quadrant_2_image != blank -%}
+          {{
+            section.settings.quadrant_2_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'wt-hero-collage__img',
+              widths: '400, 640, 900',
+              sizes: '(min-width: 990px) 28vw, 50vw',
+              fetchpriority: 'high',
+              alt: section.settings.quadrant_2_image.alt | default: section.settings.tape_2_label
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lenses">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Quadrant 2 · Lenses</span>
+          </div>
+        {%- endif -%}
+        <a
+          href="{{ section.settings.tape_2_url | default: '/pages/lenses' }}"
+          class="wt-hero-tape wt-hero-tape--2"
+        >
+          {{ section.settings.tape_2_label | default: 'LENSES' | escape }}
+        </a>
+      </div>
+
+      {%- comment -%} Quadrant 3: Lashes {%- endcomment -%}
+      <div class="wt-hero-collage__panel wt-hero-collage__panel--3">
+        {%- if section.settings.quadrant_3_image != blank -%}
+          {{
+            section.settings.quadrant_3_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'wt-hero-collage__img',
+              widths: '400, 640, 900',
+              sizes: '(min-width: 990px) 28vw, 50vw',
+              alt: section.settings.quadrant_3_image.alt | default: section.settings.tape_3_label
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lashes">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Quadrant 3 · Lashes</span>
+          </div>
+        {%- endif -%}
+        <a
+          href="{{ section.settings.tape_3_url | default: '/pages/lashes' }}"
+          class="wt-hero-tape wt-hero-tape--3"
+        >
+          {{ section.settings.tape_3_label | default: 'LASHES' | escape }}
+        </a>
+      </div>
+
+      {%- comment -%} Quadrant 4: Fragrance {%- endcomment -%}
+      <div class="wt-hero-collage__panel wt-hero-collage__panel--4">
+        {%- if section.settings.quadrant_4_image != blank -%}
+          {{
+            section.settings.quadrant_4_image
+            | image_url: width: 900
+            | image_tag:
+              class: 'wt-hero-collage__img',
+              widths: '400, 640, 900',
+              sizes: '(min-width: 990px) 28vw, 50vw',
+              alt: section.settings.quadrant_4_image.alt | default: section.settings.tape_4_label
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--fragrance">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Quadrant 4 · Fragrance</span>
+          </div>
+        {%- endif -%}
+        <a
+          href="{{ section.settings.tape_4_url | default: '/pages/fragrance' }}"
+          class="wt-hero-tape wt-hero-tape--4"
+        >
+          {{ section.settings.tape_4_label | default: 'FRAGRANCE' | escape }}
+        </a>
+      </div>
+    </div>
+
+    {%- comment -%} Central Irregular Torn-Paper Card {%- endcomment -%}
+    <div class="wt-hero-collage__center-wrap">
+      <div class="wt-hero-card">
+        <span class="wt-hero-card__sparkle" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="wt-eyebrow wt-hero-card__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <h1 class="wt-hero-card__brand">
+          {{ section.settings.brand_heading | default: 'WANTORI®' | escape }}
+        </h1>
+
+        <p class="wt-hero-card__slogan">
+          <span class="wt-script-text">{{ section.settings.main_line | default: 'A Little Play, Every Day.' | escape }}</span>
+          <span class="wt-hero-card__heart wt-inline-sketch" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        </p>
+
+        {%- if section.settings.supporting_line != blank -%}
+          <p class="wt-hero-card__sub">{{ section.settings.supporting_line | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-hero-card__cta">
+          <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="wt-btn wt-btn--dark wt-hero-card__btn">
+            <span>{{ section.settings.cta_label | default: 'SHOP NOW →' | escape }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} Bottom-Right Dark Corner Stamp {%- endcomment -%}
+    {%- if section.settings.corner_stamp != blank -%}
+      <div class="wt-hero-collage__stamp" aria-hidden="true">
+        <span class="wt-hero-collage__stamp-text">{{ section.settings.corner_stamp | escape }}</span>
+        <span class="wt-inline-sketch">
+          {% render 'wantori-icons', icon: 'heart-sketch' %}
+        </span>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-hero-collage {
+    position: relative;
+    width: 100%;
+    background-color: #161415;
+    overflow: hidden;
+  }
+
+  .wt-hero-collage__stage {
+    position: relative;
+    width: 100%;
+    min-height: 490px;
+    height: clamp(460px, 44vw, 600px);
+  }
+
+  .wt-hero-collage__grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .wt-hero-collage__panel {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Editorial diagonal collage slices on desktop */
+  @media (min-width: 990px) {
+    .wt-hero-collage__grid {
+      display: block;
+    }
+
+    .wt-hero-collage__panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+
+    .wt-hero-collage__panel--1 {
+      left: 0;
+      width: 31%;
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .wt-hero-collage__panel--2 {
+      left: 24%;
+      width: 31%;
+      clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+      z-index: 1;
+    }
+
+    .wt-hero-collage__panel--3 {
+      left: 49%;
+      width: 31%;
+      clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .wt-hero-collage__panel--4 {
+      right: 0;
+      width: 30%;
+      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+      z-index: 1;
+    }
+  }
+
+  .wt-hero-collage__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Tilted Washi-Tape Category Labels */
+  .wt-hero-tape {
+    position: absolute;
+    z-index: 4;
+    display: inline-block;
+    padding: 7px 18px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(17, 17, 17, 0.22);
+    transition: transform 0.2s ease;
+    clip-path: polygon(2% 4%, 98% 0, 100% 94%, 0 100%);
+  }
+
+  .wt-hero-tape:hover {
+    transform: scale(1.06) rotate(0deg);
+  }
+
+  .wt-hero-tape--1 {
+    background-color: var(--color-tape-pink);
+    left: 10%;
+    bottom: 24%;
+    transform: rotate(12deg);
+  }
+
+  .wt-hero-tape--2 {
+    background-color: var(--color-tape-lavender);
+    left: 24%;
+    top: 10%;
+    transform: rotate(-10deg);
+  }
+
+  .wt-hero-tape--3 {
+    background-color: var(--color-tape-yellow);
+    right: 16%;
+    top: 8%;
+    transform: rotate(7deg);
+  }
+
+  .wt-hero-tape--4 {
+    background-color: var(--color-tape-mint);
+    right: 8%;
+    bottom: 28%;
+    transform: rotate(-11deg);
+  }
+
+  /* Central Irregular White Editorial Card */
+  .wt-hero-collage__center-wrap {
+    position: relative;
+    z-index: 6;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 32px 16px 26px;
+    pointer-events: none;
+  }
+
+  .wt-hero-card {
+    pointer-events: auto;
+    position: relative;
+    width: min(590px, 92%);
+    background: #FFFFFF;
+    padding: 26px 38px 22px;
+    text-align: center;
+    border-radius: 34% 22% 28% 18% / 14% 24% 16% 22%;
+    box-shadow: 0 18px 48px rgba(17, 17, 17, 0.26);
+    transform: rotate(-0.8deg);
+  }
+
+  .wt-hero-card__sparkle {
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    color: var(--color-accent-pink);
+    transform: rotate(-14deg);
+  }
+
+  .wt-hero-card__eyebrow {
+    color: var(--color-accent-pink);
+    margin-bottom: 6px;
+  }
+
+  .wt-hero-card__brand {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 0.96;
+    letter-spacing: 0.01em;
+    color: var(--color-text-primary);
+    margin: 0 0 8px;
+  }
+
+  .wt-hero-card__slogan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: clamp(26px, 3vw, 38px);
+    position: relative;
+  }
+
+  .wt-hero-card__slogan .wt-script-text {
+    border-bottom: 2px solid rgba(232, 74, 138, 0.35);
+    padding-bottom: 1px;
+  }
+
+  .wt-hero-card__heart svg {
+    width: 28px;
+    height: 26px;
+  }
+
+  .wt-hero-card__sub {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+    margin: 0 auto 16px;
+    max-width: 440px;
+  }
+
+  .wt-hero-card__btn {
+    padding: 11px 28px;
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Bottom-Right Dark Corner Stamp */
+  .wt-hero-collage__stamp {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 7;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(17, 17, 17, 0.92);
+    color: #FFFFFF;
+    padding: 12px 24px 12px 28px;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .wt-hero-collage__stamp-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Mobile (390px): Compact 2x2 Collage + 88% Centered Card */
+  @media (max-width: 989px) {
+    .wt-hero-collage__stage {
+      height: auto;
+      min-height: 460px;
+    }
+
+    .wt-hero-collage__grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .wt-hero-tape {
+      font-size: 11px;
+      padding: 4px 10px;
+    }
+
+    .wt-hero-tape--1 {
+      left: 8px;
+      top: 10px;
+      bottom: auto;
+      transform: rotate(-8deg);
+    }
+
+    .wt-hero-tape--2 {
+      right: 8px;
+      left: auto;
+      top: 10px;
+      transform: rotate(7deg);
+    }
+
+    .wt-hero-tape--3 {
+      left: 8px;
+      right: auto;
+      top: auto;
+      bottom: 10px;
+      transform: rotate(6deg);
+    }
+
+    .wt-hero-tape--4 {
+      right: 8px;
+      bottom: 10px;
+      transform: rotate(-7deg);
+    }
+
+    .wt-hero-collage__center-wrap {
+      align-items: center;
+      min-height: 460px;
+      padding: 44px 12px;
+    }
+
+    .wt-hero-card {
+      width: 88%;
+      padding: 20px 18px 18px;
+      border-radius: 18px;
+      transform: none;
+    }
+
+    .wt-hero-card__eyebrow {
+      font-size: 10px;
+    }
+
+    .wt-hero-card__brand {
+      font-size: 36px;
+    }
+
+    .wt-hero-card__slogan {
+      font-size: 24px;
+    }
+
+    .wt-hero-card__sub {
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .wt-hero-collage__stamp {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero Collage (4-Quad)",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Quadrant Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "quadrant_1_image",
+      "label": "Quadrant 1 image (Nails)"
+    },
+    {
+      "type": "text",
+      "id": "tape_1_label",
+      "label": "Tape 1 label",
+      "default": "NAILS"
+    },
+    {
+      "type": "url",
+      "id": "tape_1_url",
+      "label": "Tape 1 URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "quadrant_2_image",
+      "label": "Quadrant 2 image (Lenses)"
+    },
+    {
+      "type": "text",
+      "id": "tape_2_label",
+      "label": "Tape 2 label",
+      "default": "LENSES"
+    },
+    {
+      "type": "url",
+      "id": "tape_2_url",
+      "label": "Tape 2 URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "quadrant_3_image",
+      "label": "Quadrant 3 image (Lashes)"
+    },
+    {
+      "type": "text",
+      "id": "tape_3_label",
+      "label": "Tape 3 label",
+      "default": "LASHES"
+    },
+    {
+      "type": "url",
+      "id": "tape_3_url",
+      "label": "Tape 3 URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "quadrant_4_image",
+      "label": "Quadrant 4 image (Fragrance)"
+    },
+    {
+      "type": "text",
+      "id": "tape_4_label",
+      "label": "Tape 4 label",
+      "default": "FRAGRANCE"
+    },
+    {
+      "type": "url",
+      "id": "tape_4_url",
+      "label": "Tape 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "Central Card Copy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "MEET YOUR NEW BEAUTY OBSESSION"
+    },
+    {
+      "type": "text",
+      "id": "brand_heading",
+      "label": "Brand heading (H1)",
+      "default": "WANTORI®"
+    },
+    {
+      "type": "text",
+      "id": "main_line",
+      "label": "Pink script main line",
+      "default": "A Little Play, Every Day."
+    },
+    {
+      "type": "text",
+      "id": "supporting_line",
+      "label": "Supporting line",
+      "default": "Your beauty. Your mood. Your rules. Welcome to the playground."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "SHOP NOW →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA button link"
+    },
+    {
+      "type": "text",
+      "id": "corner_stamp",
+      "label": "Bottom-right stamp",
+      "default": "THE BEAUTY PLAYGROUND"
+    },
+    {
+      "type": "text",
+      "id": "accessible_description",
+      "label": "Accessible section description",
+      "default": "A four-part beauty collage featuring expressive nails, colored-eye looks, lashes and fragrance."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Collage (4-Quad)"
+    }
+  ]
+}
+{% endschema %}

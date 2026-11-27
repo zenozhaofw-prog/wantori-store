@@ -1,0 +1,193 @@
+<section class="wt-section wt-trust-bar" aria-label="Store highlights">
+  <div class="wt-container">
+    <div class="wt-trust-bar__grid">
+      {%- for block in section.blocks -%}
+        <div class="wt-trust-bar__item" {{ block.shopify_attributes }}>
+          <div class="wt-trust-bar__icon" aria-hidden="true">
+            {% render 'wantori-icons', icon: block.settings.icon %}
+          </div>
+          <div class="wt-trust-bar__text">
+            <p class="wt-trust-bar__title">{{ block.settings.title | escape }}</p>
+            <p class="wt-trust-bar__sub">{{ block.settings.subtitle | escape }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-trust-bar {
+    background-color: var(--color-bg-soft);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 16px;
+  }
+
+  .wt-trust-bar__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  .wt-trust-bar__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 16px;
+    position: relative;
+  }
+
+  .wt-trust-bar__item + .wt-trust-bar__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background-color: var(--color-border);
+  }
+
+  .wt-trust-bar__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+  }
+
+  .wt-trust-bar__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .wt-trust-bar__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .wt-trust-bar__sub {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.25;
+  }
+
+  /* Mobile (390px): Clean 2x2 Grid */
+  @media (max-width: 749px) {
+    .wt-trust-bar {
+      padding-block: 14px;
+    }
+
+    .wt-trust-bar__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .wt-trust-bar__item {
+      justify-content: flex-start;
+      padding: 8px 10px;
+      background-color: var(--color-bg-primary);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      gap: 9px;
+    }
+
+    .wt-trust-bar__item + .wt-trust-bar__item::before {
+      display: none;
+    }
+
+    .wt-trust-bar__title {
+      font-size: 11.5px;
+    }
+
+    .wt-trust-bar__sub {
+      font-size: 11px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust Bar (4 Columns)",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "trust-discount",
+          "options": [
+            { "value": "trust-discount", "label": "Discount Ticket" },
+            { "value": "trust-shipping", "label": "Shipping Truck" },
+            { "value": "trust-returns", "label": "Easy Returns Box" },
+            { "value": "trust-perks", "label": "Member Perks Crown" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "10% OFF"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Your First Order"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Bar (4 Columns)",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-discount",
+            "title": "10% OFF",
+            "subtitle": "Your First Order"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-shipping",
+            "title": "FREE SHIPPING",
+            "subtitle": "On Orders Over $49"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-returns",
+            "title": "EASY RETURNS",
+            "subtitle": "Within 30 Days"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-perks",
+            "title": "MEMBER PERKS",
+            "subtitle": "A Little Extra Love"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

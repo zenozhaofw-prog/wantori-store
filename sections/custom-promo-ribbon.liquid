@@ -1,0 +1,222 @@
+<section class="wt-section wt-promo-ribbon" aria-label="Promotional offer">
+  <div class="wt-promo-ribbon__bg-accent wt-promo-ribbon__bg-accent--left" aria-hidden="true"></div>
+  <div class="wt-promo-ribbon__bg-accent wt-promo-ribbon__bg-accent--right" aria-hidden="true"></div>
+
+  <div class="wt-container wt-promo-ribbon__inner">
+    <div class="wt-promo-ribbon__row">
+      <span class="wt-promo-ribbon__star" aria-hidden="true">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+
+      <span class="wt-promo-ribbon__main">{{ section.settings.main_copy | default: 'A LITTLE TREAT, ON US' | escape }}</span>
+
+      {%- if section.settings.offer_badge != blank -%}
+        <span class="wt-promo-ribbon__badge">{{ section.settings.offer_badge | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.supporting_copy != blank -%}
+        <span class="wt-promo-ribbon__sub">{{ section.settings.supporting_copy | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
+        <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="wt-promo-ribbon__link">
+          {{ section.settings.cta_label | escape }}
+        </a>
+      {%- endif -%}
+
+      <span class="wt-promo-ribbon__star" aria-hidden="true">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+    </div>
+
+    {%- if section.settings.terms_microcopy != blank -%}
+      <p class="wt-promo-ribbon__terms">{{ section.settings.terms_microcopy | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-promo-ribbon {
+    position: relative;
+    background-color: var(--color-bg-dark);
+    color: #FFFFFF;
+    padding-block: 18px;
+    overflow: hidden;
+  }
+
+  .wt-promo-ribbon__bg-accent {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 110px;
+    background: repeating-linear-gradient(
+      -35deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.08) 12px,
+      transparent 12px,
+      transparent 24px
+    );
+    pointer-events: none;
+  }
+
+  .wt-promo-ribbon__bg-accent--left {
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 62% 100%, 0 100%);
+  }
+
+  .wt-promo-ribbon__bg-accent--right {
+    right: 0;
+    clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .wt-promo-ribbon__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .wt-promo-ribbon__row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+
+  .wt-promo-ribbon__star {
+    display: inline-flex;
+    color: var(--color-accent-pink);
+  }
+
+  .wt-promo-ribbon__main {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #FFFFFF;
+  }
+
+  .wt-promo-ribbon__badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background-color: var(--color-accent-pink);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 3px;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 4px 12px rgba(232, 74, 138, 0.35);
+  }
+
+  .wt-promo-ribbon__sub {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .wt-promo-ribbon__divider {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .wt-promo-ribbon__link {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wt-promo-ribbon__link:hover {
+    color: var(--color-accent-pink-soft);
+    border-color: var(--color-accent-pink);
+  }
+
+  .wt-promo-ribbon__terms {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  @media (max-width: 749px) {
+    .wt-promo-ribbon {
+      padding-block: 16px;
+    }
+
+    .wt-promo-ribbon__bg-accent,
+    .wt-promo-ribbon__divider {
+      display: none;
+    }
+
+    .wt-promo-ribbon__main {
+      font-size: 15px;
+    }
+
+    .wt-promo-ribbon__badge {
+      font-size: 13px;
+      padding: 4px 11px;
+    }
+
+    .wt-promo-ribbon__sub {
+      font-size: 12.5px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Promo Ribbon (Dark)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main_copy",
+      "label": "Main copy",
+      "default": "A LITTLE TREAT, ON US"
+    },
+    {
+      "type": "text",
+      "id": "offer_badge",
+      "label": "Pink highlight badge",
+      "default": "10% OFF"
+    },
+    {
+      "type": "text",
+      "id": "supporting_copy",
+      "label": "Supporting copy",
+      "default": "Your first WANTORI order just got sweeter."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA link label",
+      "default": "Explore More Deals →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA link URL"
+    },
+    {
+      "type": "text",
+      "id": "terms_microcopy",
+      "label": "Terms microcopy",
+      "default": "First-order offer. See offer terms at checkout."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Ribbon (Dark)"
+    }
+  ]
+}
+{% endschema %}

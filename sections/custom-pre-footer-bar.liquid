@@ -1,0 +1,327 @@
+<section class="wt-section wt-pre-footer" aria-label="Customer support and newsletter">
+  <div class="wt-container">
+    <div class="wt-pre-footer__box">
+      {%- comment -%} Panel 1: FAQ {%- endcomment -%}
+      <a href="{{ section.settings.faq_url | default: '/pages/faq' }}" class="wt-pre-footer__card wt-pre-footer__card--link">
+        <span class="wt-pre-footer__icon" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'faq' %}
+        </span>
+        <div class="wt-pre-footer__text">
+          <h2 class="wt-pre-footer__title">{{ section.settings.faq_heading | default: "Questions? We've Got You." | escape }}</h2>
+          <p class="wt-pre-footer__body">{{ section.settings.faq_body | default: 'From choosing your look to checking an order, find the details you need in one place.' | escape }}</p>
+          <span class="wt-pre-footer__cta">{{ section.settings.faq_cta | default: 'Visit FAQs →' | escape }}</span>
+        </div>
+      </a>
+
+      {%- comment -%} Panel 2: Contact {%- endcomment -%}
+      <a href="{{ section.settings.contact_url | default: '/pages/contact' }}" class="wt-pre-footer__card wt-pre-footer__card--link">
+        <span class="wt-pre-footer__icon" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'headset' %}
+        </span>
+        <div class="wt-pre-footer__text">
+          <h2 class="wt-pre-footer__title">{{ section.settings.contact_heading | default: 'Need a Little Help?' | escape }}</h2>
+          <p class="wt-pre-footer__body">{{ section.settings.contact_body | default: 'Our team is here for product and order questions.' | escape }}</p>
+          <span class="wt-pre-footer__cta">{{ section.settings.contact_cta | default: 'Contact Us →' | escape }}</span>
+        </div>
+      </a>
+
+      {%- comment -%} Panel 3: Newsletter {%- endcomment -%}
+      <div class="wt-pre-footer__card wt-pre-footer__card--newsletter">
+        <span class="wt-pre-footer__icon" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'mail' %}
+        </span>
+        <div class="wt-pre-footer__text wt-pre-footer__text--full">
+          <h2 class="wt-pre-footer__title">{{ section.settings.newsletter_heading | default: 'Stay in the Know' | escape }}</h2>
+          <p class="wt-pre-footer__body">{{ section.settings.newsletter_body | default: "Get new edits, beauty inspiration and first dibs on what's next." | escape }}</p>
+
+          {%- assign form_id = 'WantoriPreFooterForm-' | append: section.id -%}
+          {%- assign input_id = 'WantoriPreFooterEmail-' | append: section.id -%}
+          {%- assign error_id = 'WantoriPreFooterError-' | append: section.id -%}
+
+          {%- form 'customer', id: form_id, class: 'wt-pre-footer__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="wt-form-group wt-pre-footer__form-group">
+              <label class="wt-sr-only" for="{{ input_id }}">Email address</label>
+              <div class="wt-pre-footer__input-row">
+                <input
+                  id="{{ input_id }}"
+                  type="email"
+                  name="contact[email]"
+                  class="wt-input wt-pre-footer__input"
+                  value="{{ form.email }}"
+                  placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email' | escape }}"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  aria-invalid="{% if form.errors %}true{% else %}false{% endif %}"
+                  data-error="{{ error_id }}"
+                >
+                <button type="submit" class="wt-btn wt-btn--pink wt-pre-footer__submit">
+                  {{ section.settings.newsletter_button | default: 'Join →' | escape }}
+                </button>
+              </div>
+              <p id="{{ error_id }}" class="wt-field-error">
+                That email doesn't look quite right. Please enter a valid email address.
+              </p>
+              {%- if form.errors -%}
+                <p class="wt-pre-footer__status wt-pre-footer__status--error" role="alert">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                </p>
+              {%- elsif form.posted_successfully? -%}
+                <p class="wt-pre-footer__status wt-pre-footer__status--success" role="status">
+                  You're on the list. Let the good looks begin. ♡
+                </p>
+              {%- endif -%}
+            </div>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-pre-footer {
+    padding-block: 10px 32px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-pre-footer__box {
+    display: grid;
+    grid-template-columns: 0.9fr 0.9fr 1.35fr;
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .wt-pre-footer__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 24px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    position: relative;
+  }
+
+  .wt-pre-footer__card + .wt-pre-footer__card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 1px;
+    background-color: var(--color-border);
+  }
+
+  .wt-pre-footer__card--link:hover .wt-pre-footer__cta {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-pre-footer__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+  }
+
+  .wt-pre-footer__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .wt-pre-footer__text--full {
+    flex: 1;
+  }
+
+  .wt-pre-footer__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+
+  .wt-pre-footer__body {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-pre-footer__cta {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    transition: color 0.2s ease;
+  }
+
+  .wt-pre-footer__form {
+    margin-top: 10px;
+  }
+
+  .wt-pre-footer__input-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .wt-pre-footer__input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-btn);
+    background: #FFFFFF;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+  }
+
+  .wt-pre-footer__submit {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wt-pre-footer__status {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .wt-pre-footer__status--success {
+    color: #166534;
+  }
+
+  .wt-pre-footer__status--error {
+    color: #C81E5A;
+  }
+
+  @media (max-width: 989px) {
+    .wt-pre-footer__box {
+      grid-template-columns: 1fr;
+    }
+
+    .wt-pre-footer__card {
+      padding: 18px 16px;
+    }
+
+    .wt-pre-footer__card + .wt-pre-footer__card::before {
+      left: 16px;
+      right: 16px;
+      top: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pre-Footer Utility Bar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "FAQ Panel"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Questions? We've Got You."
+    },
+    {
+      "type": "text",
+      "id": "faq_body",
+      "label": "FAQ description",
+      "default": "From choosing your look to checking an order, find the details you need in one place."
+    },
+    {
+      "type": "text",
+      "id": "faq_cta",
+      "label": "FAQ CTA label",
+      "default": "Visit FAQs →"
+    },
+    {
+      "type": "url",
+      "id": "faq_url",
+      "label": "FAQ URL"
+    },
+    {
+      "type": "header",
+      "content": "Contact Panel"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Need a Little Help?"
+    },
+    {
+      "type": "text",
+      "id": "contact_body",
+      "label": "Contact description",
+      "default": "Our team is here for product and order questions."
+    },
+    {
+      "type": "text",
+      "id": "contact_cta",
+      "label": "Contact CTA label",
+      "default": "Contact Us →"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact URL"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Panel"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Stay in the Know"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_body",
+      "label": "Newsletter description",
+      "default": "Get new edits, beauty inspiration and first dibs on what's next."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email input placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Submit button label",
+      "default": "Join →"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pre-Footer Utility Bar"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,194 @@
+{% doc %}
+  Renders the unified WANTORI® product card with top-left pink badge, top-right wishlist heart,
+  dynamic-only review rating (never hardcoded), and full-width black "Add to Bag" button.
+
+  @param {object} [card_product] - Shopify Product object. When blank, renders a clean styled placeholder card.
+  @param {string} [section_id] - Parent section ID for unique form IDs.
+  @param {boolean} [show_lens_macro] - Show circular lens macro image badge from custom.lens_macro_image metafield.
+  @param {string} [placeholder_title] - Placeholder product title when no collection/product is bound.
+  @param {string} [placeholder_price] - Placeholder price string (e.g. "$16.00").
+  @param {string} [placeholder_badge] - Optional placeholder badge (e.g. "BEST").
+  @param {string} [placeholder_tone] - Visual tone class suffix: nails | lenses | lashes | fragrance.
+  @param {string} [placeholder_url] - Optional fallback link when rendering a placeholder card.
+{% enddoc %}
+
+{%- liquid
+  assign has_product = false
+  if card_product != blank and card_product != empty
+    assign has_product = true
+  endif
+
+  assign tone = placeholder_tone | default: 'nails'
+-%}
+
+{%- if has_product -%}
+  {%- liquid
+    assign badge_text = card_product.metafields.custom.badge_text.value | default: card_product.metafields.custom.badge_text
+    if card_product.available == false
+      assign badge_text = 'Sold Out'
+    elsif badge_text == blank and card_product.compare_at_price > card_product.price
+      assign badge_text = 'Sale'
+    endif
+
+    assign first_variant = card_product.selected_or_first_available_variant
+    assign form_id = 'wt-quick-add-' | append: section_id | append: '-' | append: card_product.id
+    assign lens_macro = card_product.metafields.custom.lens_macro_image.value
+  -%}
+
+  <article class="wt-product-card">
+    <div class="wt-product-card__media-wrap">
+      <a href="{{ card_product.url }}" class="wt-product-card__media-link" aria-label="{{ card_product.title | escape }}">
+        {%- if card_product.featured_media != blank -%}
+          {{
+            card_product.featured_media
+            | image_url: width: 720
+            | image_tag:
+              class: 'wt-product-card__img wt-product-card__img--primary',
+              widths: '240, 360, 540, 720',
+              sizes: '(min-width: 990px) 22vw, 46vw',
+              loading: 'lazy',
+              alt: card_product.featured_media.alt | default: card_product.title
+          }}
+          {%- if card_product.media[1] != blank -%}
+            {{
+              card_product.media[1]
+              | image_url: width: 720
+              | image_tag:
+                class: 'wt-product-card__img wt-product-card__img--secondary',
+                widths: '240, 360, 540, 720',
+                sizes: '(min-width: 990px) 22vw, 46vw',
+                loading: 'lazy',
+                alt: ''
+            }}
+          {%- endif -%}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--{{ tone }}">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Product Image</span>
+          </div>
+        {%- endif -%}
+      </a>
+
+      {%- if badge_text != blank -%}
+        <span class="wt-product-card__badge{% if card_product.available == false %} wt-product-card__badge--soldout{% endif %}">
+          {{ badge_text | escape }}
+        </span>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="wt-wishlist-btn"
+        data-wt-wishlist-btn
+        data-product-handle="{{ card_product.handle | escape }}"
+        aria-pressed="false"
+        aria-label="Add {{ card_product.title | escape }} to wishlist"
+      >
+        {% render 'wantori-icons', icon: 'wishlist' %}
+      </button>
+
+      {%- if show_lens_macro and lens_macro != blank -%}
+        <div class="wt-product-card__macro" aria-hidden="true">
+          {{
+            lens_macro
+            | image_url: width: 120
+            | image_tag:
+              loading: 'lazy',
+              alt: 'Close-up view of the lens design'
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="wt-product-card__info">
+      <h3 class="wt-product-card__title">
+        <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
+      </h3>
+
+      {%- comment -%} Dynamic reviews ONLY — never hardcode fake stars or review counts {%- endcomment -%}
+      {%- if card_product.metafields.reviews.rating.value != blank -%}
+        {%- assign rating_val = card_product.metafields.reviews.rating.value.rating | default: card_product.metafields.reviews.rating.value -%}
+        {%- assign rating_count = card_product.metafields.reviews.rating_count.value | default: card_product.metafields.reviews.rating_count -%}
+        <div class="wt-product-card__rating" aria-label="Rated {{ rating_val }} out of 5">
+          <span class="wt-product-card__rating-star" aria-hidden="true">★</span>
+          <span>{{ rating_val }}</span>
+          {%- if rating_count != blank -%}
+            <span>({{ rating_count }})</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="wt-product-card__price-row">
+        <span class="wt-product-card__price">{{ card_product.price | money }}</span>
+        {%- if card_product.compare_at_price > card_product.price -%}
+          <s class="wt-product-card__compare">{{ card_product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-product-card__cta-wrap">
+        {%- if card_product.available and first_variant != blank and card_product.has_only_default_variant -%}
+          {%- form 'product', card_product, id: form_id, data-wt-quick-add: 'true', novalidate: 'novalidate' -%}
+            <input type="hidden" name="id" value="{{ first_variant.id }}">
+            <button type="submit" class="wt-product-card__add-btn" name="add">
+              {% render 'wantori-icons', icon: 'bag' %}
+              <span data-wt-btn-label>Add to Bag</span>
+            </button>
+          {%- endform -%}
+        {%- elsif card_product.available -%}
+          <a href="{{ card_product.url }}" class="wt-product-card__add-btn">
+            {% render 'wantori-icons', icon: 'bag' %}
+            <span>Add to Bag</span>
+          </a>
+        {%- else -%}
+          <button type="button" class="wt-product-card__add-btn" disabled aria-disabled="true">
+            <span>Currently Unavailable</span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </article>
+{%- else -%}
+  <article class="wt-product-card wt-product-card--placeholder">
+    <div class="wt-product-card__media-wrap">
+      <a href="{{ placeholder_url | default: '/collections/all' }}" class="wt-product-card__media-link" aria-label="{{ placeholder_title | default: 'Featured Product' | escape }}">
+        <div class="wt-placeholder wt-placeholder--{{ tone }}">
+          {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+          <span class="wt-placeholder__label">Upload {{ tone | capitalize }} Image</span>
+        </div>
+      </a>
+
+      {%- if placeholder_badge != blank -%}
+        <span class="wt-product-card__badge">{{ placeholder_badge | escape }}</span>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="wt-wishlist-btn"
+        data-wt-wishlist-btn
+        data-product-handle="placeholder-{{ tone }}-{{ placeholder_title | handleize }}"
+        aria-pressed="false"
+        aria-label="Add to wishlist"
+      >
+        {% render 'wantori-icons', icon: 'wishlist' %}
+      </button>
+    </div>
+
+    <div class="wt-product-card__info">
+      <h3 class="wt-product-card__title">
+        <a href="{{ placeholder_url | default: '/collections/all' }}">
+          {{ placeholder_title | default: 'WANTORI Signature Pick' | escape }}
+        </a>
+      </h3>
+
+      <div class="wt-product-card__price-row">
+        <span class="wt-product-card__price">{{ placeholder_price | default: '$18.00' | escape }}</span>
+      </div>
+
+      <div class="wt-product-card__cta-wrap">
+        <a href="{{ placeholder_url | default: '/collections/all' }}" class="wt-product-card__add-btn">
+          {% render 'wantori-icons', icon: 'bag' %}
+          <span>Add to Bag</span>
+        </a>
+      </div>
+    </div>
+  </article>
+{%- endif -%}

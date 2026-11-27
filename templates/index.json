@@ -1,211 +1,493 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero_collage": {
+      "type": "custom-hero-collage",
+      "settings": {
+        "tape_1_label": "NAILS",
+        "tape_1_url": "/pages/nails",
+        "tape_2_label": "LENSES",
+        "tape_2_url": "/pages/lenses",
+        "tape_3_label": "LASHES",
+        "tape_3_url": "/pages/lashes",
+        "tape_4_label": "FRAGRANCE",
+        "tape_4_url": "/pages/fragrance",
+        "eyebrow": "MEET YOUR NEW BEAUTY OBSESSION",
+        "brand_heading": "WANTORI®",
+        "main_line": "A Little Play, Every Day.",
+        "supporting_line": "Your beauty. Your mood. Your rules. Welcome to the playground.",
+        "cta_label": "SHOP NOW →",
+        "cta_url": "/collections/all",
+        "corner_stamp": "THE BEAUTY PLAYGROUND",
+        "accessible_description": "A four-part beauty collage featuring expressive nails, colored-eye looks, lashes and fragrance."
+      }
+    },
+    "trust_bar": {
+      "type": "custom-trust-bar",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "trust_1": {
+          "type": "trust_item",
           "settings": {
-            "heading": "Image banner",
-            "heading_size": "h0"
+            "icon": "trust-discount",
+            "title": "10% OFF",
+            "subtitle": "Your First Order"
           }
         },
-        "text": {
-          "type": "text",
+        "trust_2": {
+          "type": "trust_item",
           "settings": {
-            "text": "Give customers details about the banner image(s) or content on the template.",
-            "text_style": "body"
+            "icon": "trust-shipping",
+            "title": "FREE SHIPPING",
+            "subtitle": "On Orders Over $49"
           }
         },
-        "button": {
-          "type": "buttons",
+        "trust_3": {
+          "type": "trust_item",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "icon": "trust-returns",
+            "title": "EASY RETURNS",
+            "subtitle": "Within 30 Days"
+          }
+        },
+        "trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "trust-perks",
+            "title": "MEMBER PERKS",
+            "subtitle": "A Little Extra Love"
           }
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "button"
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
       ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "adapt_height_first_image": false,
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "desktop_content_alignment": "center",
-        "color_scheme": "background-1",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
+      "settings": {}
     },
-    "rich_text": {
-      "type": "rich-text",
+    "category_row": {
+      "type": "custom-category-row",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "cat_nails": {
+          "type": "category",
           "settings": {
-            "heading": "<p>Talk about your brand</p>",
-            "heading_size": "h1"
+            "placeholder_tone": "nails",
+            "title": "Nails",
+            "subtitle": "A fresh set. A whole new mood.",
+            "cta_label": "Shop Nails →",
+            "link": "/pages/nails"
           }
         },
-        "text": {
-          "type": "text",
+        "cat_lenses": {
+          "type": "category",
           "settings": {
-            "text": "<p>Share information about your brand with your customers. Describe a product, make announcements, or welcome customers to your store.<\/p>"
+            "placeholder_tone": "lenses",
+            "title": "Lenses",
+            "subtitle": "A new shade of you.",
+            "cta_label": "Shop Lenses →",
+            "link": "/pages/lenses"
+          }
+        },
+        "cat_lashes": {
+          "type": "category",
+          "settings": {
+            "placeholder_tone": "lashes",
+            "title": "Lashes",
+            "subtitle": "The finishing touch, turned all the way up.",
+            "cta_label": "Shop Lashes →",
+            "link": "/pages/lashes"
+          }
+        },
+        "cat_fragrance": {
+          "type": "category",
+          "settings": {
+            "placeholder_tone": "fragrance",
+            "title": "Fragrance",
+            "subtitle": "Find the feeling you want to leave behind.",
+            "cta_label": "Shop Fragrance →",
+            "link": "/pages/fragrance"
           }
         }
       },
       "block_order": [
-        "heading",
-        "text"
+        "cat_nails",
+        "cat_lenses",
+        "cat_lashes",
+        "cat_fragrance"
       ],
       "settings": {
-        "color_scheme": "background-1",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 0
+        "heading": "Shop by Category",
+        "intro": "Four ways to switch up your look. One very good place to start."
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "promo_ribbon": {
+      "type": "custom-promo-ribbon",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "background-1",
-        "show_view_all": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 28,
-        "padding_bottom": 36
+        "main_copy": "A LITTLE TREAT, ON US",
+        "offer_badge": "10% OFF",
+        "supporting_copy": "Your first WANTORI order just got sweeter.",
+        "cta_label": "Explore More Deals →",
+        "cta_url": "/collections/all",
+        "terms_microcopy": "First-order offer. See offer terms at checkout."
       }
     },
-    "collage": {
-      "type": "collage",
+    "best_sellers_nails": {
+      "type": "custom-product-row",
       "blocks": {
-        "collection-0": {
-          "type": "collection",
+        "nail_1": {
+          "type": "fallback_item",
           "settings": {
-            "collection": ""
+            "fallback_title": "Moonlight Chrome Press-On Nails",
+            "fallback_price": "$16.00",
+            "fallback_badge": "BEST"
           }
         },
-        "product": {
-          "type": "product",
+        "nail_2": {
+          "type": "fallback_item",
           "settings": {
-            "product": "",
-            "second_image": false
+            "fallback_title": "Soft French Blush Press-On Nails",
+            "fallback_price": "$16.00",
+            "fallback_badge": ""
           }
         },
-        "collection-1": {
-          "type": "collection",
+        "nail_3": {
+          "type": "fallback_item",
           "settings": {
-            "collection": ""
+            "fallback_title": "Sparkle Crystal Press-On Nails",
+            "fallback_price": "$18.00",
+            "fallback_badge": "NEW"
+          }
+        },
+        "nail_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Velvet Berry Press-On Nails",
+            "fallback_price": "$17.00",
+            "fallback_badge": ""
           }
         }
       },
       "block_order": [
-        "collection-0",
-        "product",
-        "collection-1"
+        "nail_1",
+        "nail_2",
+        "nail_3",
+        "nail_4"
       ],
       "settings": {
-        "heading": "Multimedia collage",
-        "heading_size": "h2",
-        "desktop_layout": "left",
-        "mobile_layout": "collage",
-        "color_scheme": "background-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "heading": "Best Sellers: Nails",
+        "accent_icon": "heart",
+        "intro": "The sets you'll want to wear on repeat. From barely-there polish to main-character chrome, find your next favorite fingertips.",
+        "cta_label": "Shop All →",
+        "mobile_cta_label": "View All →",
+        "cta_url": "/collections/nails",
+        "placeholder_tone": "nails",
+        "show_lens_macro": false
       }
     },
-    "video": {
-      "type": "video",
-      "settings": {
-        "heading": "",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "heading_size": "h1",
-        "description": "",
-        "full_width": false,
-        "color_scheme": "background-1",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn": {
-      "type": "multicolumn",
+    "best_sellers_lenses": {
+      "type": "custom-product-row",
       "blocks": {
-        "column1": {
-          "type": "column",
+        "lens_1": {
+          "type": "fallback_item",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "fallback_title": "Aurora Grey Colored Contacts",
+            "fallback_price": "$24.00",
+            "fallback_badge": "BEST"
           }
         },
-        "column2": {
-          "type": "column",
+        "lens_2": {
+          "type": "fallback_item",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "fallback_title": "Hazel Doll Colored Contacts",
+            "fallback_price": "$24.00",
+            "fallback_badge": ""
           }
         },
-        "column3": {
-          "type": "column",
+        "lens_3": {
+          "type": "fallback_item",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
+            "fallback_title": "Misty Violet Colored Contacts",
+            "fallback_price": "$24.00",
+            "fallback_badge": "NEW"
+          }
+        },
+        "lens_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Caramel Brown Colored Contacts",
+            "fallback_price": "$26.00",
+            "fallback_badge": ""
           }
         }
       },
       "block_order": [
-        "column1",
-        "column2",
-        "column3"
+        "lens_1",
+        "lens_2",
+        "lens_3",
+        "lens_4"
       ],
       "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "third",
-        "image_ratio": "adapt",
-        "columns_desktop": 3,
-        "column_alignment": "center",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "swipe_on_mobile": false,
-        "color_scheme": "background-1",
-        "columns_mobile": "1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "heading": "Best Sellers: Lenses",
+        "accent_icon": "heart",
+        "intro": "A little color can change the whole look. Explore the shades and finishes that make your eyes the main event.",
+        "cta_label": "Shop All →",
+        "mobile_cta_label": "View All →",
+        "cta_url": "/collections/lenses",
+        "placeholder_tone": "lenses",
+        "show_lens_macro": true
+      }
+    },
+    "editorial_banner_light": {
+      "type": "custom-editorial-banner",
+      "settings": {
+        "theme_variant": "light",
+        "eyebrow": "WANTORI® PRESENTS",
+        "headline": "THE BEAUTY PLAYGROUND",
+        "script_accent": "A Little Play, Every Day.",
+        "body": "Not here to fit a mold. Here to play with the possibilities. Mix your moods, try a new detail and make every little choice feel like your own.",
+        "cta_label": "Discover Our World →",
+        "cta_url": "/blogs/editorial"
+      }
+    },
+    "best_sellers_lashes": {
+      "type": "custom-product-row",
+      "blocks": {
+        "lash_1": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Dreamy Volume False Eyelashes",
+            "fallback_price": "$14.00",
+            "fallback_badge": "BEST"
+          }
+        },
+        "lash_2": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Natural Extension False Eyelashes",
+            "fallback_price": "$19.00",
+            "fallback_badge": ""
+          }
+        },
+        "lash_3": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Fluffy Wispy False Eyelashes",
+            "fallback_price": "$16.00",
+            "fallback_badge": "JUST IN"
+          }
+        },
+        "lash_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Wing Cat False Eyelashes",
+            "fallback_price": "$19.00",
+            "fallback_badge": ""
+          }
+        }
+      },
+      "block_order": [
+        "lash_1",
+        "lash_2",
+        "lash_3",
+        "lash_4"
+      ],
+      "settings": {
+        "heading": "Best Sellers: Lashes",
+        "accent_icon": "heart",
+        "intro": "Soft flutter or full-on drama? Find the lash look that makes your eyes do the talking.",
+        "cta_label": "Shop All →",
+        "mobile_cta_label": "View All →",
+        "cta_url": "/collections/lashes",
+        "placeholder_tone": "lashes",
+        "show_lens_macro": false
+      }
+    },
+    "best_sellers_fragrance": {
+      "type": "custom-product-row",
+      "blocks": {
+        "frag_1": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Rose Static Eau de Parfum",
+            "fallback_price": "$42.00",
+            "fallback_badge": "BEST"
+          }
+        },
+        "frag_2": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Skin Afterglow Eau de Parfum",
+            "fallback_price": "$46.00",
+            "fallback_badge": ""
+          }
+        },
+        "frag_3": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Citrus Theory Eau de Parfum",
+            "fallback_price": "$36.00",
+            "fallback_badge": ""
+          }
+        },
+        "frag_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "The Layering Wardrobe Gift Set",
+            "fallback_price": "$56.00",
+            "fallback_badge": "NEW"
+          }
+        }
+      },
+      "block_order": [
+        "frag_1",
+        "frag_2",
+        "frag_3",
+        "frag_4"
+      ],
+      "settings": {
+        "heading": "Best Sellers: Fragrance",
+        "accent_icon": "heart",
+        "intro": "A scent for the version of you that showed up today. Discover notes, moods and little rituals worth remembering.",
+        "cta_label": "Shop All →",
+        "mobile_cta_label": "View All →",
+        "cta_url": "/collections/fragrance",
+        "placeholder_tone": "fragrance",
+        "show_lens_macro": false
+      }
+    },
+    "editorial_banner_dark": {
+      "type": "custom-editorial-banner",
+      "settings": {
+        "theme_variant": "dark",
+        "eyebrow": "YOUR LOOK. YOUR LITTLE UNIVERSE.",
+        "headline": "PLAYFUL BEAUTY. REAL EXPRESSION.",
+        "script_accent": "Nails. Eyes. Lashes. Scent.",
+        "body": "There is no one way to be beautiful. There is only your way to play it.",
+        "cta_label": "Find Your Next Look →",
+        "cta_url": "/collections/all"
+      }
+    },
+    "about_strip": {
+      "type": "custom-about-strip",
+      "blocks": {
+        "val_1": {
+          "type": "value_point",
+          "settings": {
+            "icon": "about-playful",
+            "title": "Playful",
+            "description": "Try the look. Change the mood. Have fun with it."
+          }
+        },
+        "val_2": {
+          "type": "value_point",
+          "settings": {
+            "icon": "about-confident",
+            "title": "Confident",
+            "description": "Choose what feels like you, never what you're told to be."
+          }
+        },
+        "val_3": {
+          "type": "value_point",
+          "settings": {
+            "icon": "about-everyday",
+            "title": "Everyday",
+            "description": "Little details. Big mood shifts. Any day of the week."
+          }
+        }
+      },
+      "block_order": [
+        "val_1",
+        "val_2",
+        "val_3"
+      ],
+      "settings": {
+        "eyebrow": "A NOTE FROM WANTORI",
+        "heading": "Beauty Should Feel Like Play.",
+        "body": "WANTORI was made for the everyday experimenters, the last-minute look changers and anyone who believes a small detail can shift the whole mood. We bring together expressive beauty essentials and inspiration to make getting ready feel less like a routine and more like your own little ritual. No fixed rules. No one-size-fits-all version of you. Just more ways to play.",
+        "cta_label": "More About Us →",
+        "cta_url": "/pages/about"
+      }
+    },
+    "editorial_preview": {
+      "type": "custom-editorial-preview",
+      "blocks": {
+        "story_1": {
+          "type": "story_fallback",
+          "settings": {
+            "placeholder_tone": "nails",
+            "tag": "BEAUTY GUIDE",
+            "title": "The Art of a Look That Feels Like You",
+            "excerpt": "A few thoughtful details can turn getting ready into the best part of your day. Start with your mood, then build from there.",
+            "link_label": "Read the Story →",
+            "link": "/blogs/editorial"
+          }
+        },
+        "story_2": {
+          "type": "story_fallback",
+          "settings": {
+            "placeholder_tone": "lenses",
+            "tag": "NAIL NOTES",
+            "title": "Your Shape, Your Signature",
+            "excerpt": "Square, almond, oval or somewhere in between? Find the nail silhouette that fits your style and your everyday plans.",
+            "link_label": "Read the Story →",
+            "link": "/blogs/editorial"
+          }
+        },
+        "story_3": {
+          "type": "story_fallback",
+          "settings": {
+            "placeholder_tone": "fragrance",
+            "tag": "SCENT STORIES",
+            "title": "Find Your Fragrance Mood",
+            "excerpt": "Floral, woody, fresh or warm: get to know the scent families and notes that make a fragrance feel personal.",
+            "link_label": "Read the Story →",
+            "link": "/blogs/editorial"
+          }
+        }
+      },
+      "block_order": [
+        "story_1",
+        "story_2",
+        "story_3"
+      ],
+      "settings": {
+        "heading": "The WANTORI Edit",
+        "intro": "Fresh ideas, beauty how-tos and the little details we're loving right now.",
+        "cta_label": "Explore Editorial →",
+        "cta_url": "/blogs/editorial"
+      }
+    },
+    "pre_footer_bar": {
+      "type": "custom-pre-footer-bar",
+      "settings": {
+        "faq_heading": "Questions? We've Got You.",
+        "faq_body": "From choosing your look to checking an order, find the details you need in one place.",
+        "faq_cta": "Visit FAQs →",
+        "faq_url": "/pages/faq",
+        "contact_heading": "Need a Little Help?",
+        "contact_body": "Our team is here for product and order questions.",
+        "contact_cta": "Contact Us →",
+        "contact_url": "/pages/contact",
+        "newsletter_heading": "Stay in the Know",
+        "newsletter_body": "Get new edits, beauty inspiration and first dibs on what's next.",
+        "newsletter_placeholder": "Enter your email",
+        "newsletter_button": "Join →"
       }
     }
   },
   "order": [
-    "image_banner",
-    "rich_text",
-    "featured_collection",
-    "collage",
-    "video",
-    "multicolumn"
+    "hero_collage",
+    "trust_bar",
+    "category_row",
+    "promo_ribbon",
+    "best_sellers_nails",
+    "best_sellers_lenses",
+    "editorial_banner_light",
+    "best_sellers_lashes",
+    "best_sellers_fragrance",
+    "editorial_banner_dark",
+    "about_strip",
+    "editorial_preview",
+    "pre_footer_bar"
   ]
 }

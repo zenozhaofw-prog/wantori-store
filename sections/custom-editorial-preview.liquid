@@ -1,0 +1,414 @@
+{%- liquid
+  assign bound_blog = section.settings.blog
+  assign has_blog_articles = false
+  if bound_blog != blank and bound_blog.articles_count > 0
+    assign has_blog_articles = true
+  endif
+  assign editorial_url = section.settings.cta_url
+  if editorial_url == blank and bound_blog != blank
+    assign editorial_url = bound_blog.url
+  endif
+  if editorial_url == blank
+    assign editorial_url = '/blogs/editorial'
+  endif
+-%}
+
+<section class="wt-section wt-ed-preview">
+  <div class="wt-container">
+    <div class="wt-ed-preview__layout">
+      <div class="wt-ed-preview__aside">
+        <h2 class="wt-display-title wt-ed-preview__heading">
+          <span>{{ section.settings.heading | default: 'The WANTORI Edit' | escape }}</span>
+          <span class="wt-inline-sketch" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        </h2>
+
+        {%- if section.settings.intro != blank -%}
+          <p class="wt-ed-preview__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+
+        <a href="{{ editorial_url }}" class="wt-text-link">
+          {{ section.settings.cta_label | default: 'Explore Editorial →' | escape }}
+        </a>
+      </div>
+
+      <div class="wt-ed-preview__grid">
+        {%- if has_blog_articles -%}
+          {%- for article in bound_blog.articles limit: 3 -%}
+            <article class="wt-ed-card">
+              <a href="{{ article.url }}" class="wt-ed-card__media" aria-label="{{ article.title | escape }}">
+                {%- if article.image != blank -%}
+                  {{
+                    article.image
+                    | image_url: width: 520
+                    | image_tag:
+                      class: 'wt-ed-card__img',
+                      widths: '220, 360, 520',
+                      sizes: '(min-width: 990px) 16vw, 40vw',
+                      loading: 'lazy',
+                      alt: article.image.alt | default: article.title
+                  }}
+                {%- else -%}
+                  <div class="wt-placeholder wt-placeholder--nails">
+                    {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                  </div>
+                {%- endif -%}
+              </a>
+
+              <div class="wt-ed-card__body">
+                {%- if article.tags.size > 0 -%}
+                  <span class="wt-ed-card__tag">{{ article.tags.first | escape }}</span>
+                {%- else -%}
+                  <span class="wt-ed-card__tag">EDITORIAL</span>
+                {%- endif -%}
+
+                <h3 class="wt-ed-card__title">
+                  <a href="{{ article.url }}">{{ article.title | escape }}</a>
+                </h3>
+
+                <p class="wt-ed-card__excerpt">
+                  {{ article.excerpt_or_content | strip_html | truncate: 95 }}
+                </p>
+
+                <a href="{{ article.url }}" class="wt-ed-card__link">Read the Story →</a>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks limit: 3 -%}
+            {%- assign card_tone = block.settings.placeholder_tone | default: 'nails' -%}
+            <article class="wt-ed-card" {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link | default: editorial_url }}" class="wt-ed-card__media" aria-label="{{ block.settings.title | escape }}">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 520
+                    | image_tag:
+                      class: 'wt-ed-card__img',
+                      widths: '220, 360, 520',
+                      sizes: '(min-width: 990px) 16vw, 40vw',
+                      loading: 'lazy',
+                      alt: block.settings.image.alt | default: block.settings.title
+                  }}
+                {%- else -%}
+                  <div class="wt-placeholder wt-placeholder--{{ card_tone }}">
+                    {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                    <span class="wt-placeholder__label">Story Image</span>
+                  </div>
+                {%- endif -%}
+              </a>
+
+              <div class="wt-ed-card__body">
+                {%- if block.settings.tag != blank -%}
+                  <span class="wt-ed-card__tag">{{ block.settings.tag | escape }}</span>
+                {%- endif -%}
+
+                <h3 class="wt-ed-card__title">
+                  <a href="{{ block.settings.link | default: editorial_url }}">{{ block.settings.title | escape }}</a>
+                </h3>
+
+                {%- if block.settings.excerpt != blank -%}
+                  <p class="wt-ed-card__excerpt">{{ block.settings.excerpt | escape }}</p>
+                {%- endif -%}
+
+                <a href="{{ block.settings.link | default: editorial_url }}" class="wt-ed-card__link">
+                  {{ block.settings.link_label | default: 'Read the Story →' | escape }}
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-ed-preview {
+    padding-block: 24px 36px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-ed-preview__layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .wt-ed-preview__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .wt-ed-preview__heading {
+    font-size: 27px;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wt-ed-preview__intro {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-ed-preview__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .wt-ed-card {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 14px;
+    align-items: start;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-ed-card__media {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-bg-soft);
+    text-decoration: none;
+  }
+
+  .wt-ed-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .wt-ed-card:hover .wt-ed-card__img {
+    transform: scale(1.04);
+  }
+
+  .wt-ed-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .wt-ed-card__tag {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-card__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text-primary);
+  }
+
+  .wt-ed-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .wt-ed-card__title a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-card__excerpt {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .wt-ed-card__link {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .wt-ed-card__link:hover {
+    color: var(--color-accent-pink);
+  }
+
+  @media (max-width: 1120px) {
+    .wt-ed-preview__layout {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .wt-ed-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-ed-preview {
+      padding-block: 18px 26px;
+    }
+
+    .wt-ed-preview__grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .wt-ed-card {
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .wt-ed-card:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial Preview Strip",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The WANTORI Edit"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro copy",
+      "default": "Fresh ideas, beauty how-tos and the little details we're loving right now."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Explore link label",
+      "default": "Explore Editorial →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Explore link URL"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Bound Shopify blog (e.g., editorial)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story_fallback",
+      "name": "Fallback story card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Story image"
+        },
+        {
+          "type": "select",
+          "id": "placeholder_tone",
+          "label": "Placeholder tone",
+          "default": "nails",
+          "options": [
+            { "value": "nails", "label": "Soft Rose" },
+            { "value": "lenses", "label": "Soft Lavender" },
+            { "value": "fragrance", "label": "Petal Pink" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Category tag",
+          "default": "BEAUTY GUIDE"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Story title",
+          "default": "The Art of a Look That Feels Like You"
+        },
+        {
+          "type": "textarea",
+          "id": "excerpt",
+          "label": "Story excerpt",
+          "default": "A few thoughtful details can turn getting ready into the best part of your day. Start with your mood, then build from there."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Read the Story →"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Story URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Preview Strip",
+      "blocks": [
+        {
+          "type": "story_fallback",
+          "settings": {
+            "placeholder_tone": "nails",
+            "tag": "BEAUTY GUIDE",
+            "title": "The Art of a Look That Feels Like You",
+            "excerpt": "A few thoughtful details can turn getting ready into the best part of your day. Start with your mood, then build from there.",
+            "link_label": "Read the Story →"
+          }
+        },
+        {
+          "type": "story_fallback",
+          "settings": {
+            "placeholder_tone": "lenses",
+            "tag": "NAIL NOTES",
+            "title": "Your Shape, Your Signature",
+            "excerpt": "Square, almond, oval or somewhere in between? Find the nail silhouette that fits your style and your everyday plans.",
+            "link_label": "Read the Story →"
+          }
+        },
+        {
+          "type": "story_fallback",
+          "settings": {
+            "placeholder_tone": "fragrance",
+            "tag": "SCENT STORIES",
+            "title": "Find Your Fragrance Mood",
+            "excerpt": "Floral, woody, fresh or warm: get to know the scent families and notes that make a fragrance feel personal.",
+            "link_label": "Read the Story →"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

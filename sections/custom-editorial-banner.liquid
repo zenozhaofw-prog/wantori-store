@@ -1,0 +1,581 @@
+{%- liquid
+  assign variant = section.settings.theme_variant | default: 'light'
+  assign is_dark = false
+  if variant == 'dark'
+    assign is_dark = true
+  endif
+-%}
+
+<section class="wt-section wt-ed-banner wt-ed-banner--{{ variant }}">
+  {%- unless is_dark -%}
+    <div class="wt-ed-banner__pink-splash wt-ed-banner__pink-splash--left" aria-hidden="true"></div>
+    <div class="wt-ed-banner__pink-splash wt-ed-banner__pink-splash--right" aria-hidden="true"></div>
+  {%- endunless -%}
+
+  <div class="wt-container">
+    {%- if is_dark -%}
+      {%- comment -%} Dark Editorial Variant (Section 8) {%- endcomment -%}
+      <div class="wt-ed-banner__dark-grid">
+        <div class="wt-ed-banner__dark-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="wt-eyebrow wt-ed-banner__eyebrow wt-ed-banner__eyebrow--dark">
+              {{ section.settings.eyebrow | escape }}
+            </p>
+          {%- endif -%}
+
+          <h2 class="wt-display-title wt-ed-banner__dark-heading">
+            {{ section.settings.headline | default: 'PLAYFUL BEAUTY. REAL EXPRESSION.' | escape }}
+          </h2>
+
+          {%- if section.settings.body != blank -%}
+            <p class="wt-ed-banner__dark-body">{{ section.settings.body | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.cta_label != blank -%}
+            <div class="wt-ed-banner__cta-wrap">
+              <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="wt-btn wt-btn--white">
+                {{ section.settings.cta_label | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="wt-ed-banner__dark-script" aria-hidden="true">
+          {%- assign script_lines = section.settings.script_accent | default: 'Nails. Eyes. Lashes. Scent.' | split: '. ' -%}
+          <div class="wt-ed-banner__script-stack">
+            {%- for item in script_lines -%}
+              {%- assign cleaned = item | remove: '.' | strip -%}
+              {%- if cleaned != blank -%}
+                <span class="wt-script-text wt-ed-banner__script-line">{{ cleaned }}.</span>
+              {%- endif -%}
+            {%- endfor -%}
+            <span class="wt-inline-sketch wt-ed-banner__dark-heart">
+              {% render 'wantori-icons', icon: 'heart-sketch' %}
+            </span>
+          </div>
+        </div>
+
+        <div class="wt-ed-banner__dark-collage">
+          <div class="wt-ed-banner__dark-photo wt-ed-banner__dark-photo--1">
+            {%- if section.settings.image_1 != blank -%}
+              {{
+                section.settings.image_1
+                | image_url: width: 600
+                | image_tag:
+                  class: 'wt-ed-banner__img wt-ed-banner__img--bw',
+                  widths: '260, 440, 600',
+                  sizes: '(min-width: 990px) 18vw, 33vw',
+                  loading: 'lazy',
+                  alt: section.settings.image_1.alt | default: 'WANTORI editorial eye look'
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--editorial-dark">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">B&amp;W Eye Look</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="wt-ed-banner__dark-photo wt-ed-banner__dark-photo--2">
+            {%- if section.settings.image_2 != blank -%}
+              {{
+                section.settings.image_2
+                | image_url: width: 600
+                | image_tag:
+                  class: 'wt-ed-banner__img wt-ed-banner__img--bw',
+                  widths: '260, 440, 600',
+                  sizes: '(min-width: 990px) 18vw, 33vw',
+                  loading: 'lazy',
+                  alt: section.settings.image_2.alt | default: 'WANTORI editorial fragrance'
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--editorial-dark">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">B&amp;W Fragrance</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="wt-ed-banner__dark-photo wt-ed-banner__dark-photo--3">
+            {%- if section.settings.image_3 != blank -%}
+              {{
+                section.settings.image_3
+                | image_url: width: 600
+                | image_tag:
+                  class: 'wt-ed-banner__img wt-ed-banner__img--bw',
+                  widths: '260, 440, 600',
+                  sizes: '(min-width: 990px) 18vw, 33vw',
+                  loading: 'lazy',
+                  alt: section.settings.image_3.alt | default: 'WANTORI editorial nails'
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--editorial-dark">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">B&amp;W Nails</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- else -%}
+      {%- comment -%} Light Editorial Variant (Section 6) {%- endcomment -%}
+      <div class="wt-ed-banner__light-grid">
+        <div class="wt-ed-banner__light-copy">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="wt-eyebrow wt-ed-banner__eyebrow">
+              {{ section.settings.eyebrow | escape }}
+            </p>
+          {%- endif -%}
+
+          <h2 class="wt-ed-banner__light-heading">
+            {%- assign headline_words = section.settings.headline | default: 'THE BEAUTY PLAYGROUND' | split: ' ' -%}
+            {%- for word in headline_words -%}
+              <span class="wt-ed-banner__word{% if forloop.last %} wt-ed-banner__word--pink{% endif %}">{{ word | escape }}</span>
+            {%- endfor -%}
+          </h2>
+
+          {%- if section.settings.script_accent != blank -%}
+            <p class="wt-script-text wt-ed-banner__light-script">
+              {{ section.settings.script_accent | escape }}
+            </p>
+          {%- endif -%}
+
+          {%- if section.settings.body != blank -%}
+            <p class="wt-ed-banner__light-body">{{ section.settings.body | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.cta_label != blank -%}
+            <div class="wt-ed-banner__cta-wrap">
+              <a href="{{ section.settings.cta_url | default: '/blogs/editorial' }}" class="wt-btn wt-btn--dark">
+                {{ section.settings.cta_label | escape }}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="wt-ed-banner__light-collage">
+          <div class="wt-ed-banner__photo-card wt-ed-banner__photo-card--left">
+            {%- if section.settings.image_1 != blank -%}
+              {{
+                section.settings.image_1
+                | image_url: width: 640
+                | image_tag:
+                  class: 'wt-ed-banner__img wt-ed-banner__img--bw',
+                  widths: '280, 480, 640',
+                  sizes: '(min-width: 990px) 18vw, 35vw',
+                  loading: 'lazy',
+                  alt: section.settings.image_1.alt | default: 'WANTORI monochrome collage 1'
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--editorial-light">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">B&amp;W Collage Left</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="wt-ed-banner__photo-card wt-ed-banner__photo-card--center">
+            {%- if section.settings.image_2 != blank -%}
+              {{
+                section.settings.image_2
+                | image_url: width: 840
+                | image_tag:
+                  class: 'wt-ed-banner__img wt-ed-banner__img--bw',
+                  widths: '360, 640, 840',
+                  sizes: '(min-width: 990px) 28vw, 55vw',
+                  loading: 'lazy',
+                  alt: section.settings.image_2.alt | default: 'WANTORI monochrome portrait'
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--editorial-light">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">B&amp;W Model Portrait</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="wt-ed-banner__photo-card wt-ed-banner__photo-card--right">
+            {%- if section.settings.image_3 != blank -%}
+              {{
+                section.settings.image_3
+                | image_url: width: 640
+                | image_tag:
+                  class: 'wt-ed-banner__img wt-ed-banner__img--bw',
+                  widths: '280, 480, 640',
+                  sizes: '(min-width: 990px) 18vw, 35vw',
+                  loading: 'lazy',
+                  alt: section.settings.image_3.alt | default: 'WANTORI monochrome collage 3'
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--editorial-light">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">B&amp;W Eye Close-Up</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <span class="wt-ed-banner__crown" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'crown-sketch' %}
+          </span>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-ed-banner {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Light Variant */
+  .wt-ed-banner--light {
+    background: linear-gradient(105deg, #FBF8FA 0%, #F4EFF2 55%, #ECE6EA 100%);
+    padding-block: 44px;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .wt-ed-banner__pink-splash {
+    position: absolute;
+    background: var(--color-accent-pink);
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .wt-ed-banner__pink-splash--left {
+    top: 0;
+    left: 0;
+    width: 90px;
+    height: 165px;
+    clip-path: polygon(0 0, 100% 0, 36% 100%, 0 100%);
+  }
+
+  .wt-ed-banner__pink-splash--right {
+    bottom: 0;
+    right: 0;
+    width: 110px;
+    height: 110px;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .wt-ed-banner__light-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .wt-ed-banner__eyebrow {
+    color: var(--color-text-primary);
+    margin-bottom: 8px;
+  }
+
+  .wt-ed-banner__light-heading {
+    margin: 0 0 10px;
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(32px, 3.8vw, 52px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 10px;
+  }
+
+  .wt-ed-banner__word--pink {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-banner__light-script {
+    font-size: 26px;
+    margin: 0 0 10px;
+  }
+
+  .wt-ed-banner__light-body {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    max-width: 440px;
+  }
+
+  .wt-ed-banner__light-collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.72fr 1.25fr 0.78fr;
+    gap: 14px;
+    align-items: center;
+    padding-block: 10px;
+  }
+
+  .wt-ed-banner__photo-card {
+    background: #FFFFFF;
+    padding: 7px;
+    border-radius: 6px;
+    box-shadow: 0 14px 32px rgba(17, 17, 17, 0.16);
+    overflow: hidden;
+  }
+
+  .wt-ed-banner__photo-card--left {
+    aspect-ratio: 3 / 4;
+    transform: rotate(-5deg);
+  }
+
+  .wt-ed-banner__photo-card--center {
+    aspect-ratio: 4 / 3;
+    z-index: 2;
+    transform: rotate(1.5deg);
+  }
+
+  .wt-ed-banner__photo-card--right {
+    aspect-ratio: 4 / 3;
+    transform: rotate(-3deg);
+  }
+
+  .wt-ed-banner__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+  }
+
+  .wt-ed-banner__img--bw {
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .wt-ed-banner__crown {
+    position: absolute;
+    top: -10px;
+    right: 22%;
+    z-index: 4;
+    color: var(--color-accent-pink);
+    transform: rotate(12deg);
+    filter: drop-shadow(0 4px 10px rgba(232, 74, 138, 0.25));
+  }
+
+  /* Dark Variant */
+  .wt-ed-banner--dark {
+    --color-foreground: 255, 255, 255;
+    background-color: var(--color-bg-dark);
+    color: #FFFFFF;
+    padding-block: 44px;
+  }
+
+  .wt-ed-banner__dark-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.55fr 1.35fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .wt-ed-banner--dark .wt-ed-banner__eyebrow--dark {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-banner--dark h2.wt-display-title.wt-ed-banner__dark-heading {
+    color: #FFFFFF !important;
+    font-size: clamp(28px, 3vw, 40px);
+    margin-bottom: 10px;
+  }
+
+  .wt-ed-banner__dark-body {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 390px;
+  }
+
+  .wt-ed-banner__dark-script {
+    display: flex;
+    justify-content: center;
+  }
+
+  .wt-ed-banner__script-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    transform: rotate(-6deg);
+  }
+
+  .wt-ed-banner__script-line {
+    font-size: 28px;
+    line-height: 1.05;
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-banner__dark-heart {
+    margin-top: 4px;
+    margin-left: 48px;
+  }
+
+  .wt-ed-banner__dark-collage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .wt-ed-banner__dark-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    background: #222222;
+  }
+
+  .wt-ed-banner__dark-photo--1 {
+    transform: rotate(-4deg);
+  }
+
+  .wt-ed-banner__dark-photo--2 {
+    transform: rotate(2deg);
+    z-index: 2;
+  }
+
+  .wt-ed-banner__dark-photo--3 {
+    transform: rotate(-3deg);
+  }
+
+  @media (max-width: 989px) {
+    .wt-ed-banner__light-grid,
+    .wt-ed-banner__dark-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .wt-ed-banner__dark-script {
+      justify-content: flex-start;
+    }
+
+    .wt-ed-banner__script-stack {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      transform: none;
+    }
+
+    .wt-ed-banner__dark-heart {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-ed-banner--light,
+    .wt-ed-banner--dark {
+      padding-block: 30px;
+    }
+
+    .wt-ed-banner__pink-splash {
+      display: none;
+    }
+
+    .wt-ed-banner__light-collage {
+      gap: 8px;
+    }
+
+    .wt-ed-banner__photo-card {
+      padding: 4px;
+    }
+
+    .wt-ed-banner__crown {
+      top: -12px;
+      right: 6%;
+      transform: scale(0.75) rotate(12deg);
+    }
+
+    .wt-ed-banner__dark-collage {
+      gap: 8px;
+    }
+
+    .wt-ed-banner__script-line {
+      font-size: 23px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial Banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "theme_variant",
+      "label": "Style variant",
+      "default": "light",
+      "options": [
+        { "value": "light", "label": "Light Magazine Collage (with Pink Crown)" },
+        { "value": "dark", "label": "Dark Reversed Editorial (with Pink Script List)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "WANTORI® PRESENTS"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "THE BEAUTY PLAYGROUND"
+    },
+    {
+      "type": "text",
+      "id": "script_accent",
+      "label": "Pink handwritten accent / category list",
+      "default": "A Little Play, Every Day."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "Not here to fit a mold. Here to play with the possibilities. Mix your moods, try a new detail and make every little choice feel like your own."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Discover Our World →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Editorial Collage Photos (3 Slots)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Collage photo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Collage photo 2 (center)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Collage photo 3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Banner"
+    }
+  ]
+}
+{% endschema %}

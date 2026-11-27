@@ -23,6 +23,7 @@
 - 商品页动态参数（甲型、美瞳直径/度数、睫毛规格、香调三调等）优先绑定 Shopify Metafields，严禁将单个商品参数硬编码进模板。
 - 首屏主图（LCP）使用 `fetchpriority="high"`，其余图片全部使用 `image_url` + `image_tag` 并开启 `loading="lazy"`。
 - 核心页面必须输出合规的 JSON-LD（`Organization`、`BreadcrumbList`、`Product`、`Offer`、`FAQPage`），确保 SEO 与 GEO 正常抓取。
+- 所有 Liquid Section 的 schema name（含 presets/blocks）严禁超过 25 个字符。
 
 ## 4. 交付与交接规则
 - 开发按 Phase A（全局头尾与设计令牌）→ Phase B（前 3 页还原）→ Phase C（后 3 页还原）→ Phase D（4 类目 PDP、抽屉购物车、移动端与 Schema）分批推进。
