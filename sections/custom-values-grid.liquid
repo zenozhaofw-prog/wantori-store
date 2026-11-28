@@ -1,0 +1,317 @@
+{%- liquid
+  assign anchor_id = section.settings.anchor_id | default: 'wantori-way' | handleize
+  assign cols = section.settings.columns_desktop | default: '4'
+-%}
+
+<section
+  id="{{ anchor_id }}"
+  class="wt-section wt-values-grid"
+  aria-labelledby="wt-values-heading-{{ section.id }}"
+>
+  <div class="wt-container">
+    <div class="wt-values-grid__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="wt-eyebrow wt-values-grid__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h2 id="wt-values-heading-{{ section.id }}" class="wt-display-title wt-values-grid__heading">
+        <span>{{ section.settings.heading | default: 'The WANTORI Way' | escape }}</span>
+        <span class="wt-inline-sketch wt-values-grid__star" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+      </h2>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="wt-values-grid__subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="wt-values-grid__cards wt-values-grid__cards--{{ cols }}">
+      {%- for block in section.blocks -%}
+        <article class="wt-values-card" {{ block.shopify_attributes }}>
+          <div class="wt-values-card__top">
+            <span class="wt-values-card__icon" aria-hidden="true">
+              {% render 'wantori-icons', icon: block.settings.icon %}
+            </span>
+            <span class="wt-values-card__num" aria-hidden="true">0{{ forloop.index }}</span>
+          </div>
+          <h3 class="wt-values-card__title">{{ block.settings.title | escape }}</h3>
+          <p class="wt-values-card__desc">{{ block.settings.description | escape }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Dark Runway Editorial Strip (#111111) with clean white bottom breather */
+  .wt-values-grid {
+    scroll-margin-top: 96px;
+    background-color: #111111;
+    color: #FFFFFF;
+    padding-block: 56px 64px;
+    margin-bottom: 34px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wt-values-grid__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    max-width: 660px;
+    margin: 0 auto 36px;
+  }
+
+  .wt-values-grid__eyebrow {
+    color: #E91E63;
+    letter-spacing: 0.18em;
+  }
+
+  .wt-values-grid .wt-display-title.wt-values-grid__heading,
+  .wt-values-grid .wt-values-grid__heading > span:not(.wt-inline-sketch) {
+    color: #FFFFFF;
+  }
+
+  .wt-values-grid .wt-display-title.wt-values-grid__heading {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: clamp(30px, 3.2vw, 42px);
+    line-height: 1.08;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-values-grid .wt-values-grid__heading .wt-values-grid__star {
+    color: #E91E63;
+  }
+
+  .wt-values-grid__star svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .wt-values-grid__subtitle {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .wt-values-grid__cards {
+    display: grid;
+    gap: 18px;
+  }
+
+  .wt-values-grid__cards--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wt-values-grid__cards--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .wt-values-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 26px 22px 24px;
+    border-radius: 10px;
+    background-color: #181818;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .wt-values-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid transparent;
+    border-right: 2px solid transparent;
+    border-top-right-radius: 10px;
+    transition: border-color 0.2s ease;
+    pointer-events: none;
+  }
+
+  .wt-values-card:hover {
+    border-color: #E91E63;
+    background-color: #1D1A1C;
+    transform: translateY(-2px);
+  }
+
+  .wt-values-card:hover::before {
+    border-color: #E91E63;
+  }
+
+  .wt-values-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .wt-values-card__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+  }
+
+  .wt-values-card__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 700;
+    color: #E91E63;
+    line-height: 1;
+  }
+
+  .wt-values-card__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+
+  .wt-values-card__desc {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  @media (max-width: 989px) {
+    .wt-values-grid {
+      padding-block: 44px 50px;
+      margin-bottom: 26px;
+    }
+
+    .wt-values-grid__cards--4,
+    .wt-values-grid__cards--3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-values-grid {
+      padding-block: 38px 44px;
+      margin-bottom: 22px;
+    }
+
+    .wt-values-grid__header {
+      margin-bottom: 24px;
+    }
+
+    .wt-values-grid__cards--4,
+    .wt-values-grid__cards--3 {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .wt-values-card {
+      padding: 20px 18px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Brand Values Grid",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Section anchor ID",
+      "default": "wantori-way"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "WHAT WE STAND FOR"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The WANTORI Way"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Four little beliefs behind every nail set, lens shade, lash flutter and fragrance note."
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "default": "4",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value_card",
+      "name": "Value card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "about-playful",
+          "options": [
+            { "value": "about-playful", "label": "Heart (Playful)" },
+            { "value": "about-confident", "label": "Sparkle (Confident)" },
+            { "value": "about-everyday", "label": "Sun (Everyday)" },
+            { "value": "values-layers", "label": "Layers (Curated)" },
+            { "value": "trust-perks", "label": "Crown (Perks)" },
+            { "value": "trust-returns", "label": "Box (Care)" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Playful First"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Try the look, switch the mood and enjoy the ritual without taking beauty too seriously."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Values Grid"
+    }
+  ]
+}
+{% endschema %}

@@ -3,212 +3,129 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "trust-1": {
+          "type": "trust_item",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "icon": "trust-shipping",
+            "label": "Free Shipping $49+"
           }
         },
-        "title": {
-          "type": "title"
-        },
-        "caption": {
-          "type": "text",
+        "trust-2": {
+          "type": "trust_item",
           "settings": {
-            "text": "{{ product.metafields.descriptors.subtitle.value }}",
-            "text_style": "subtitle"
+            "icon": "gift",
+            "label": "24 Nails + Prep Kit"
           }
         },
-        "price": {
-          "type": "price"
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "trust-3": {
+          "type": "trust_item",
           "settings": {
-            "picker_type": "button"
+            "icon": "reusable",
+            "label": "Reusable Up to 3x"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "acc-1": {
+          "type": "accordion_row",
           "settings": {
-            "show_dynamic_checkout": true
+            "heading": "What's Included",
+            "source": "kit_contents",
+            "content": "<p>Every WANTORI beauty pick comes thoughtfully packaged with clear fit, care, and usage instructions tailored to its category.</p>",
+            "open_default": false
           }
         },
-        "description": {
-          "type": "description"
-        },
-        "collapsible-row-0": {
-          "type": "collapsible_tab",
+        "acc-2": {
+          "type": "accordion_row",
           "settings": {
-            "heading": "Materials",
-            "icon": "leather",
-            "content": "",
-            "page": ""
+            "heading": "How to Apply & Remove",
+            "source": "custom",
+            "content": "<p>Start clean and dry, check your fit first, and apply gently following the enclosed guide. For removal, loosen slowly without pulling or forcing.</p>",
+            "open_default": false
           }
         },
-        "collapsible-row-1": {
-          "type": "collapsible_tab",
+        "acc-3": {
+          "type": "accordion_row",
           "settings": {
             "heading": "Shipping & Returns",
-            "icon": "truck",
-            "content": "",
-            "page": ""
-          }
-        },
-        "collapsible-row-2": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Dimensions",
-            "icon": "ruler",
-            "content": "",
-            "page": ""
-          }
-        },
-        "collapsible-row-3": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Care Instructions",
-            "icon": "heart",
-            "content": "",
-            "page": ""
-          }
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
+            "source": "custom",
+            "content": "<p>Enjoy free shipping on qualifying orders over $49 and easy returns within 30 days on eligible unopened items. See our Returns Policy for full details.</p>",
+            "open_default": false
           }
         }
       },
       "block_order": [
-        "vendor",
-        "title",
-        "caption",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "collapsible-row-0",
-        "collapsible-row-1",
-        "collapsible-row-2",
-        "collapsible-row-3",
-        "share"
+        "trust-1",
+        "trust-2",
+        "trust-3",
+        "acc-1",
+        "acc-2",
+        "acc-3"
       ],
       "settings": {
-        "enable_sticky_info": true,
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "show_title_underline": true,
+        "show_gallery_placeholders": true
       }
     },
-    "image-with-text": {
-      "type": "image-with-text",
+    "pdp-steps": {
+      "type": "custom-pdp-steps",
       "blocks": {
-        "image-with-text-0": {
-          "type": "heading",
+        "step-1": {
+          "type": "step",
           "settings": {
-            "heading": "Image with text",
-            "heading_size": "h1"
+            "title": "Prep",
+            "text": "Clean and lightly prep before you begin."
           }
         },
-        "image-with-text-1": {
-          "type": "text",
+        "step-2": {
+          "type": "step",
           "settings": {
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "text_style": "body"
+            "title": "Press",
+            "text": "Pick your fit and press on with gentle precision."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Play",
+            "text": "Salon-ready looks for any mood or occasion."
           }
         }
       },
       "block_order": [
-        "image-with-text-0",
-        "image-with-text-1"
+        "step-1",
+        "step-2",
+        "step-3"
       ],
       "settings": {
-        "height": "small",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "desktop_content_position": "top",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "color_scheme": "background-2",
-        "mobile_content_alignment": "left",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "multicolumn": {
-      "type": "multicolumn",
-      "blocks": {
-        "column-0": {
-          "type": "column",
-          "settings": {
-            "title": "Free Shipping",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column-1": {
-          "type": "column",
-          "settings": {
-            "title": "Hassle-Free Exchanges",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column-0",
-        "column-1"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 2,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "swipe_on_mobile": false,
-        "color_scheme": "background-1",
-        "columns_mobile": "1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "enable_section": true,
+        "heading": "Salon Look in 5 Minutes"
       }
     },
     "product-recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "columns_desktop": 4,
-        "color_scheme": "background-1",
-        "image_ratio": "square",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "heading": "Complete the Look",
+        "show_star": true,
+        "products_to_show": 4
+      }
+    },
+    "newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "Join Our Newsletter",
+        "body": "Be the first to know about new arrivals, exclusive offers, and more.",
+        "placeholder": "Enter your email",
+        "button_label": "Join the List",
+        "consent_helper": "",
+        "tag_value": "newsletter,pdp",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
       }
     }
   },
   "order": [
     "main",
-    "image-with-text",
-    "multicolumn",
-    "product-recommendations"
+    "pdp-steps",
+    "product-recommendations",
+    "newsletter"
   ]
 }

@@ -389,12 +389,12 @@
 
         if (labelEl) labelEl.textContent = 'Added!';
         window.setTimeout(() => {
-          if (labelEl) labelEl.textContent = originalLabel;
+          if (labelEl) labelEl.textContent = btn.dataset.wtDynamicLabel || originalLabel;
         }, 1400);
       } catch (err) {
         if (labelEl) labelEl.textContent = 'Try Again';
         window.setTimeout(() => {
-          if (labelEl) labelEl.textContent = originalLabel;
+          if (labelEl) labelEl.textContent = btn.dataset.wtDynamicLabel || originalLabel;
         }, 1800);
       } finally {
         btn.disabled = false;

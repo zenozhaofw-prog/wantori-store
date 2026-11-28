@@ -1,0 +1,256 @@
+{
+  "sections": {
+    "banner": {
+      "type": "custom-page-banner",
+      "blocks": {
+        "pill_orders": {
+          "type": "anchor_pill",
+          "settings": {
+            "label": "Orders & Shipping",
+            "url": "#faq-orders"
+          }
+        },
+        "pill_nails": {
+          "type": "anchor_pill",
+          "settings": {
+            "label": "Press-On Nails",
+            "url": "#faq-nails"
+          }
+        },
+        "pill_lenses": {
+          "type": "anchor_pill",
+          "settings": {
+            "label": "Color Lenses",
+            "url": "#faq-lenses"
+          }
+        },
+        "pill_lashes_fragrance": {
+          "type": "anchor_pill",
+          "settings": {
+            "label": "Lashes & Fragrance",
+            "url": "#faq-lashes-fragrance"
+          }
+        },
+        "pill_returns": {
+          "type": "anchor_pill",
+          "settings": {
+            "label": "Returns",
+            "url": "#faq-returns"
+          }
+        }
+      },
+      "block_order": [
+        "pill_orders",
+        "pill_nails",
+        "pill_lenses",
+        "pill_lashes_fragrance",
+        "pill_returns"
+      ],
+      "settings": {
+        "breadcrumb_label": "FAQs",
+        "heading": "Frequently Asked Questions",
+        "accent_icon": "heart",
+        "subtitle": "From shipping thresholds and nail sizing to lens care and returns — find clear answers in one place.",
+        "highlight_first_pill": false
+      }
+    },
+    "faq_center": {
+      "type": "custom-faq-center",
+      "blocks": {
+        "cat_orders": {
+          "type": "category",
+          "settings": {
+            "anchor_id": "faq-orders",
+            "title": "Orders & Shipping",
+            "subtitle": "Delivery thresholds, first-order offers and tracking."
+          }
+        },
+        "q_orders_1": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-orders",
+            "question": "Does WANTORI offer free shipping?",
+            "answer": "Yes. WANTORI offers free shipping on qualifying orders over $49. The shipping destination, eligible products and final shipping calculation are confirmed at checkout. Please review our Shipping Policy for any exclusions or additional conditions."
+          }
+        },
+        "q_orders_2": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-orders",
+            "question": "Can I get a discount on my first WANTORI order?",
+            "answer": "Yes. New customers can enjoy 10% off their first order under the first-order offer. Check the offer details at checkout for eligibility, any required code and whether the offer can be combined with other promotions."
+          }
+        },
+        "q_orders_3": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-orders",
+            "question": "How can I track my order?",
+            "answer": "Once your order ships, you will receive a shipping confirmation email containing your tracking number and carrier link. You can also visit our Track Order page or reach out to our customer care team with your order number."
+          }
+        },
+        "cat_nails": {
+          "type": "category",
+          "settings": {
+            "anchor_id": "faq-nails",
+            "title": "Press-On Nails",
+            "subtitle": "Choosing your nail silhouette, sizing and gentle removal."
+          }
+        },
+        "q_nails_1": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-nails",
+            "question": "How do I choose the right press-on nail shape?",
+            "answer": "Start with the look you want and how you use your hands day to day. Square has a clean, structured outline; squoval softens the corners; round is naturally rounded; oval has a softer tapered profile; almond narrows toward the tip; and coffin has a statement silhouette with a squared-off end."
+          }
+        },
+        "q_nails_2": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-nails",
+            "question": "How do I find my press-on nail size?",
+            "answer": "Measure the widest part of each natural nail and compare each measurement with the size chart shown on the product page. Left and right hands may not match exactly, so check every finger individually before applying."
+          }
+        },
+        "q_nails_3": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-nails",
+            "question": "How should I apply and remove press-on nails?",
+            "answer": "Begin with clean, dry natural nails and check the fit of every press-on before applying adhesive. Use only the adhesive system specified for the set and follow its directions. For removal, follow the product and adhesive instructions and never pull, pry or force a press-on off your natural nail."
+          }
+        },
+        "cat_lenses": {
+          "type": "category",
+          "settings": {
+            "anchor_id": "faq-lenses",
+            "title": "Color Lenses",
+            "subtitle": "Prescription requirements, fitting and safe wear practices."
+          }
+        },
+        "q_lenses_1": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lenses",
+            "question": "Do I need a prescription for colored contact lenses?",
+            "answer": "Yes. In the United States, all contact lenses require a prescription, including decorative and colored lenses that do not correct vision. A licensed eye-care professional must examine your eyes and fit the exact lens brand and measurements before wear."
+          }
+        },
+        "q_lenses_2": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lenses",
+            "question": "Which lens specifications should I check before ordering?",
+            "answer": "Check the exact lens brand and manufacturer, prescription power, base curve (B.C.), diameter (DIA), material and replacement schedule. These values must match the verified product label and your eye-care professional's instructions. Never select a lens based on color alone."
+          }
+        },
+        "q_lenses_3": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lenses",
+            "question": "Can I sleep, shower or swim while wearing colored contacts?",
+            "answer": "Do not expose contact lenses to water, including tap, bottled, pool, lake or ocean water. Do not sleep in contact lenses unless the exact lens is approved for overnight wear and your eye-care professional has specifically advised you to do so."
+          }
+        },
+        "cat_lashes_fragrance": {
+          "type": "category",
+          "settings": {
+            "anchor_id": "faq-lashes-fragrance",
+            "title": "Lashes & Fragrance",
+            "subtitle": "Lash styles, adhesive details and fragrance notes."
+          }
+        },
+        "q_lf_1": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lashes-fragrance",
+            "question": "How do I choose between natural, wispy, volume and cat-eye lashes?",
+            "answer": "Choose natural lashes for a subtle everyday finish, wispy lashes for airy texture, volume lashes for a fuller effect and cat-eye styles for outer-corner lift. Clusters let you customize your look in smaller sections, while kits bundle curated essentials together."
+          }
+        },
+        "q_lf_2": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lashes-fragrance",
+            "question": "Do WANTORI lashes come with adhesive?",
+            "answer": "Adhesive inclusion depends on the individual lash product or kit. Check the Specs and What's Inside sections on the product page before ordering. Always follow the adhesive manufacturer's directions and warnings."
+          }
+        },
+        "q_lf_3": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lashes-fragrance",
+            "question": "What are top, heart and base notes in fragrance?",
+            "answer": "Top notes create the bright first impression right after application. Heart notes form the center of the fragrance as the opening settles. Base notes provide the deeper foundation that lingers over time."
+          }
+        },
+        "q_lf_4": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-lashes-fragrance",
+            "question": "How can I layer WANTORI fragrances?",
+            "answer": "Start by wearing each fragrance on its own to learn how it unfolds on your skin. When pairing scents, apply light spritzes of complementary families — such as a fresh citrus over a warm musk — and always follow each bottle's label and ingredient guidance."
+          }
+        },
+        "cat_returns": {
+          "type": "category",
+          "settings": {
+            "anchor_id": "faq-returns",
+            "title": "Returns",
+            "subtitle": "30-day return window, hygiene standards and exchanges."
+          }
+        },
+        "q_returns_1": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-returns",
+            "question": "What is WANTORI's return policy?",
+            "answer": "WANTORI offers an easy returns window of 30 days for eligible purchases. Return eligibility depends on the product condition and the requirements in our Returns Policy. Some hygiene-sensitive items must remain unopened and sealed, so please review the policy before opening or returning an item."
+          }
+        },
+        "q_returns_2": {
+          "type": "faq_item",
+          "settings": {
+            "category_id": "faq-returns",
+            "question": "How do I start a return or exchange?",
+            "answer": "Contact our customer care team via our Contact Us page with your order number and the item you would like to return or exchange. Our team will review eligibility and guide you through the next steps."
+          }
+        }
+      },
+      "block_order": [
+        "cat_orders",
+        "q_orders_1",
+        "q_orders_2",
+        "q_orders_3",
+        "cat_nails",
+        "q_nails_1",
+        "q_nails_2",
+        "q_nails_3",
+        "cat_lenses",
+        "q_lenses_1",
+        "q_lenses_2",
+        "q_lenses_3",
+        "cat_lashes_fragrance",
+        "q_lf_1",
+        "q_lf_2",
+        "q_lf_3",
+        "q_lf_4",
+        "cat_returns",
+        "q_returns_1",
+        "q_returns_2"
+      ],
+      "settings": {
+        "show_contact_cta": true,
+        "cta_heading": "Still Have Questions?",
+        "cta_body": "Our customer care team is here for product, sizing and order questions.",
+        "cta_label": "Contact Us →",
+        "cta_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "faq_center"
+  ]
+}

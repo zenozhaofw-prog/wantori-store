@@ -2,7 +2,7 @@
 
 - 项目名称：WANTORI® Shopify 独立站
 - 本地路径：`E:\wanroti-spy\wantori-store`
-- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A/B/C 与 M4-A 抽屉购物车 + 集合筛选页已全部完成验收并推送至线上主题 `#190540775491`；下一阶段 M4-B：4 类目 PDP 与文章详情页）  [ ] Codex 审查  [ ] 已上线
+- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [x] Antigravity 编码（M3-A/B/C、M4-A、M4-B、M5-A 全站核心页、辅助页与兜底页已上线至 `#190540775491`，5 个后台辅助页面已完成建档与模板绑定，待进入 M5-B 全站质检）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表
 | 页面 | 对应效果图 | 架构拆解 | 文案就绪 | 代码开发 | 视觉对比 QA | Codex 审查 |
@@ -13,8 +13,10 @@
 | 04 假睫毛频道 | `04_Lashes_假睫毛.png` | [x] | [x] | [x] | [x] | [ ] |
 | 05 香氛频道 | `05_Fragrance_香氛.png` | [x] | [x] | [x] | [x] | [ ] |
 | 06 编辑部杂志 | `06_Editorial_编辑部.png` | [x] | [x] | [x] | [x] | [ ] |
-| 07 产品系列筛选页 + 09 抽屉购物车（M4-A） | `m4_references/` | [x] | [x] | [x] | [x] | [ ] |
-| 08 四类目商品详情页 PDP + 10 文章详情页（M4-B） | `m4_references/` | [x] | [x] | [ ] | [ ] | [ ] |
+| 07 产品系列筛选页 + 09 抽屉购物车（M4-A） | `m4_references/07,09` | [x] | [x] | [x] | [x] | [ ] |
+| 08 商品详情页 PDP（M4-B，已上线） | `m4_references/08_pdp.png` | [x] | [x] | [x] | [x] | [ ] |
+| 10 编辑部文章详情页（M4-B，已上线） | `m4_references/10_article.png` | [x] | [x] | [x] | [x] | [ ] |
+| 11 辅助页与兜底页（M5-A，已上线：About/FAQ/Contact/通用信息页/Search/404） | 品牌令牌与 06 编辑部复用 | [x] | [x] | [x] | [x] | [ ] |
 
 ---
 
@@ -213,6 +215,61 @@
 - 需要 Codex 重点审查的文件与逻辑：
   - `assets/cart-drawer.js` 中 `<dialog>` 局部刷新 `#CartDrawerInner` 时的焦点稳定性与并发防连点逻辑。
   - `assets/facets.js` 中桌面/移动排序同步、Top-Layer `<dialog>` 筛选抽屉与 Ajax `Load More` 的边界状态处理。
+
+### [棒次 3E - Antigravity 主题开发与线上发布（M4-B：08 商品详情页 PDP + 10 编辑部文章详情页）]
+- 状态：M4-B 全部 11 个新建/修改文件已完成验收并推送同步至线上发布主题 `WANTORI Store`（`#190540775491`），全部通过 `shopify-dev-mcp` `validate_theme` 校验（0 Error、0 Warning），所有 Section / Block schema `name` ≤ 25 字符。已完成穿戴甲（`/products/soft-focus-french-press-on-nails`）、香氛（`/products/rose-static-eau-de-parfum`）及真实文章页（`/blogs/editorial/wantori2`）在 `1440px` / `1920px` / `1200px` / `390px` 视口的全流程验证，包括首字下沉 `display: flow-root` 闭合浮动与顶线齐平修复、公告栏 100% 满宽与内容严格水平居中复核、`Shop the Story` 唤起抽屉购物车与 `More Editorial Reads` 跨文章联动。
+- 本次新建/修改的文件列表：
+  - **08 商品详情页（PDP）**：
+    - `sections/main-product.liquid`（重构，schema `Product Details`：面包屑 + `BreadcrumbList`/`Product`/`Offer` JSON-LD、55%/45% 双栏、桌面端圆角 2×2 杂志画廊（少于 4 图自动以品类柔粉占位补位）与 `390px` 移动端原生 scroll-snap 单图轮播 + 指示点、右侧吸顶购买区（热粉角标、斜体衬线大标题配粉刷下划线、动态价格且 0 星级评分、四品类通用 `options_with_values` 圆角胶囊变体选择器且单默认规格自动隐藏、`- 1 +` 步进器 + 全宽黑色 `Add to Bag — $XX.XX` 联动 M4-A 抽屉购物车 + 圆形心愿图标、品类自适应柔粉 3 项微信任条、3 条无外框细线原生 `<details>`/`<summary>` 折叠详情））
+    - `assets/wantori-pdp.js`（新建，9.4 KB：四品类通用变体切换、按钮金额与 `?variant=` URL 实时联动、售罄禁用态、移动端画廊 scroll-snap 指示点与 `scrollend` 无障碍播报）
+    - `sections/custom-pdp-steps.liquid`（新建，schema `PDP 3-Step Guide`：圆角柔粉 3 步指引条，热粉圆标严格按 `01` / `02` / `03` 递增，3 卡等宽等高对齐且支持按品类自动切换文案与后台自定义）
+    - `sections/product-recommendations.liquid`（重构，schema `Complete the Look`：桌面 4 列 / 移动 2 列复用 `wantori-product-card.liquid`，Shopify Recommendations 不足 4 款时自动从同集合/全店在售商品补满 4 位，零空位）
+    - `templates/product.json`（重构：串联 `main-product` + `custom-pdp-steps` + `product-recommendations` + 复用 `custom-newsletter-bar`）
+    - `snippets/wantori-icons.liquid`（修改：新增 `gift`、`reusable` 细线图标） & `assets/wantori-global.js`（修改：支持恢复 PDP 动态金额按钮文案）
+  - **10 编辑部文章详情页（Article）**：
+    - `sections/main-article.liquid`（重构，schema `Editorial Article`：居中杂志头部（微倾热粉分类胶带胶囊 + 斜体衬线大标题配粉刷下划线 + `By 作者 · 自动阅读分钟数 Min Read · 分类`）、宽幅圆角封面图配右上角粉手绘星 SVG（无图时渲染高质感暗黑编辑部占位）、`740px` 居中窄栏杂志排版（可选粉色衬线首字下沉 Drop Cap 且自动避开非拉丁字符、斜体小节标题粉下划线、热粉左竖线斜体 `blockquote` 引语块）及 `Article` + `BreadcrumbList` JSON-LD）
+    - `sections/custom-shop-the-story.liquid`（新建，schema `Shop the Story`：容器齐宽圆角柔粉卡片内嵌 3 列紧凑 WANTORI 商品卡，黑色 `Add to Bag` 直接唤起 M4-A 抽屉购物车，支持后台绑定商品列表/集合并自动回退 3 款在售热卖品）
+    - `sections/custom-article-related.liquid`（新建，schema `More Editorial Reads`：左侧斜体标题 + 右侧 3 列同博客杂志文章卡，复用 `06 编辑部` 卡片样式，无其他文章时优雅隐藏）
+    - `templates/article.json`（重构：串联 `main-article` + `custom-shop-the-story` + `custom-article-related` + 复用带左侧黑白缩略图的 `custom-newsletter-bar`）
+- **M4-B 待商家后续在后台配置/上传的素材清单**：
+  1. **商品实拍图（每款建议 4 张）**：上传后自动替换 PDP 2×2 画廊柔粉占位（第 1 张为 LCP 主图，已启用 `fetchpriority="high"`）。
+  2. **PDP 3 步指引配图（3 张）**：在 `PDP 3-Step Guide` 的 3 个 `Step item` blocks 上传 16:9 步骤图。
+  3. **编辑部文章与封面图**：在 Shopify Admin → Content → Blog posts（`editorial` 博客）创建并发布文章（或确认后运行 `node scripts/seed-store.mjs` 创建 7 篇英文测试文章）并上传封面图；如需指定 `Shop the Story ♡` 推荐商品，可在文章模板的 `Shop the Story` 区块绑定 `products` 或 `collection`。
+
+### [棒次 3F - Antigravity 主题开发与线上发布（M5-A：全站辅助页 About/FAQ/Contact/通用信息页 + Search/404 兜底页）]
+- 状态：M5-A 已完成验收并推送同步至线上发布主题 `WANTORI Store`（`#190540775491`）。全部 16 个新建/修改文件均通过 `shopify-dev-mcp` `validate_theme` 最终全量复检（**0 Error、0 Warning**），所有 Section / Block schema `name` ≤ 19 字符，所有 `range` 步数 ≤ 4 步，0 星级评分，大号衬线标题统一强制 `word-break: normal; overflow-wrap: normal; hyphens: none;`。已完成 `1440px` / `1200px` / `390px` 视口浏览器自检（含黑白粉杂志风 Our Story 与 Contact Us、热粉 `#E91E63` 手绘心/星显色、FAQs 柔粉隔离回归、搜索页 Ajax 加购唤起 M4-A 抽屉购物车及 390px Top-Layer 移动端抽屉菜单兼容）。
+- 本次新建/修改的文件列表：
+  - **共享基础与可复用区块**：
+    - `snippets/wantori-icons.liquid`（修改：新增 `check-circle` 细线 SVG 图标）
+    - `assets/wantori-tokens.css`（修改：补全 `summary`/`textarea`/`select` `:focus-visible` 焦点环与 `.wt-btn--outline` 描边按钮类）
+    - `sections/custom-page-banner.liquid`（新建，schema `Page Header Banner`：支持 `blush` 默认柔粉（FAQs 复用，100% 隔离）与 `editorial_dark` 暗黑杂志封面变体（`#111111` 暗黑底、微倾热粉胶带胶囊、纯白斜体标题配热粉手绘心、可选右侧倾斜黑白 35mm 胶片框与粉色星标及紧凑模式）；含面包屑 + `BreadcrumbList` JSON-LD）
+  - **品牌故事页（`templates/page.about.json`，06 编辑部黑白粉杂志风）**：
+    - `sections/custom-about-story.liquid`（新建，schema `About Brand Story`：左高对比黑白编辑部摄影框配微倾白底黑字 `WANTORI®` 纸条贴标 + 右纯白带轻柔粉光晕排版区与粉色手写标语签名）
+    - `sections/custom-values-grid.liquid`（新建，schema `Brand Values Grid`：全宽 `#111111` 暗黑秀场风 `The WANTORI Way ☆` 通栏，保留 `#wantori-way` 锚点与 `scroll-margin-top: 96px`，4 列 `#181818` 细框卡片配白线图标与热粉斜体序号 `01–04`）
+    - `templates/page.about.json`（新建：串联 `custom-page-banner`（`editorial_dark` + 35mm 胶片框）+ `custom-about-story` + `custom-values-grid` + 06 编辑部同款 `custom-newsletter-bar`（左黑白缩略图 + `Join Our Newsletter ☆`））
+  - **常见问题中心（`templates/page.faq.json`）**：
+    - `sections/custom-faq-center.liquid`（新建，schema `FAQ Help Center`：按分类分组的无外框细线原生 `<details>`/`<summary>` 折叠问答，`<summary>` 内零标题标签，同步输出 `FAQPage` JSON-LD，底部内置 `Still Have Questions?` 柔粉引流条配黑色 `Contact Us →` 按钮）
+    - `templates/page.faq.json`（新建：顶部 5 个快捷锚点胶囊 `Orders & Shipping` / `Press-On Nails` / `Color Lenses` / `Lashes & Fragrance` / `Returns` + 15 条源自 `02_COPYWRITING.md` 的真实 WANTORI 英文合规 FAQ）
+  - **联系我们页（`templates/page.contact.json`，06 编辑部黑白粉高对比风）**：
+    - `sections/custom-contact-split.liquid`（新建，schema `Contact Info & Form`：纯白画布桌面 40%/60% 双栏、移动单列；左栏哑光黑 `#111111` 礼宾卡配粉色四角取景线、微倾热粉 `CLIENT CONCIERGE` 眉标、热粉图标配高亮白字邮箱与深底细白边快捷按钮；右栏纯白 `1.5px` 黑框表单卡配热粉手绘下划线与原生 `{% form 'contact' %}`、`Send Message →` 实心黑按钮及交互后校验反馈）
+    - `templates/page.contact.json`（重构：串联紧凑 `custom-page-banner`（`editorial_dark` + `compact_height: true` + `CLIENT CARE` 胶带）+ `custom-contact-split`）
+  - **通用辅助信息页（`templates/page.json`）**：
+    - `sections/main-page.liquid`（重构，schema `WANTORI Info Page`：紧凑柔粉页头 + `BreadcrumbList` JSON-LD + `760px` 居中杂志风排版容器，完整规范 `h2/h3/ul/ol/table/blockquote` 样式及 390px 表格防溢出）
+    - `templates/page.json`（重构：串联 `main-page` + 复用 `custom-newsletter-bar`）
+  - **站内搜索页与 404 兜底页（`templates/search.json`、`templates/404.json`）**：
+    - `sections/main-search.liquid`（重构，schema `WANTORI Search`：语义 `<search>` 柔粉顶部搜索条 + 4 列桌面 / 2 列移动统一 WANTORI 商品网格，直接复用 `wantori-product-card.liquid` 支持 Ajax 加购唤起抽屉购物车；同时兼容 Editorial/Page 卡片展示；无结果/初始态展示引导卡、热门品类胶囊与推荐搜索词）
+    - `templates/search.json`（重构：串联 `main-search` + 复用 `custom-newsletter-bar`）
+    - `sections/main-404.liquid`（重构，schema `WANTORI 404 Page`：高对比大号斜体衬线 `404` 配粉色手绘星/心 SVG、俏皮英文副标、双按钮 `Shop Best Sellers` 实心黑 + `Back to Home` 描边及 5 大频道快捷入口）
+    - `templates/404.json`（重构：串联 `main-404` + 复用 `custom-newsletter-bar`）
+- **M5-A 线上后台建页与模板绑定结果（独立幂等脚本 `scripts/seed-m5-pages.mjs`，仅操作 Pages，零影响商品与博客）**：
+  - `about`（`Our Story`）：**CREATED** | `gid://shopify/Page/173914652739` | `templateSuffix: "about"` → `page.about.json`（黑白粉杂志风）
+  - `faq`（`FAQs`）：**CREATED** | `gid://shopify/Page/173914685507` | `templateSuffix: "faq"` → `page.faq.json`（原版柔粉问答中心）
+  - `contact`（`Contact Us`）：**UPDATED** | `gid://shopify/Page/173788823619` | `templateSuffix: "contact"` → `page.contact.json`（黑白粉高对比风，未重复建页）
+  - `track-order`（`Track Order`）：**CREATED** | `gid://shopify/Page/173914718275` | `templateSuffix: ""` → `page.json`（含 WANTORI 英文订单追踪指引及 `/pages/faq`、`/pages/contact` 内链）
+  - `member-perks`（`Member Perks`）：**CREATED** | `gid://shopify/Page/173914751043` | `templateSuffix: ""` → `page.json`（含首单 10% OFF / 满 $49 包邮 / 新品预览及 `/collections/all` 内链）
+- **M5-A 待商家后续配置 / M5-B 待补齐项**：
+  1. **待上传配图（可选）**：`About Brand Story` 的 `image` 及 `Page Header Banner` 的 `film_image`（未传图前自动渲染高对比黑白杂志占位框与 35mm 胶片占位）。
+  2. **4 项原生政策页**：`/policies/shipping-policy`、`/policies/refund-policy`、`/policies/terms-of-service`、`/policies/privacy-policy` 需在 Shopify Admin → Settings → Policies 填入正式政策文案，随后进入 M5-B 全站死链清零与质检。
 
 ### [棒次 4 - Codex 代码审查与脚本搭建]
 - 状态：待开始

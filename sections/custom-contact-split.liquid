@@ -1,0 +1,754 @@
+{%- liquid
+  assign form_id = 'WantoriContactForm-' | append: section.id
+  assign heading_id = 'wt-contact-form-heading-' | append: section.id
+  assign support_email = section.settings.support_email | default: 'hello@wantori.com'
+-%}
+
+<section class="wt-section wt-contact" aria-label="Contact customer care">
+  <div class="wt-container">
+    <div class="wt-contact__grid">
+      {%- comment -%} Left 40%: Matte Black #111111 Concierge Info Card with Pink Viewfinder Accents {%- endcomment -%}
+      <aside class="wt-contact__info-card" aria-labelledby="wt-contact-info-title-{{ section.id }}">
+        <span class="wt-contact__corner wt-contact__corner--tl" aria-hidden="true"></span>
+        <span class="wt-contact__corner wt-contact__corner--tr" aria-hidden="true"></span>
+        <span class="wt-contact__corner wt-contact__corner--bl" aria-hidden="true"></span>
+        <span class="wt-contact__corner wt-contact__corner--br" aria-hidden="true"></span>
+
+        {%- if section.settings.info_eyebrow != blank -%}
+          <div class="wt-contact__tape-wrap">
+            <span class="wt-contact__tape">{{ section.settings.info_eyebrow | escape }}</span>
+          </div>
+        {%- endif -%}
+
+        <h2 id="wt-contact-info-title-{{ section.id }}" class="wt-display-title wt-contact__info-title">
+          {{ section.settings.info_heading | default: "We're Here to Help." | escape }}
+        </h2>
+
+        {%- if section.settings.info_body != blank -%}
+          <p class="wt-contact__info-body">{{ section.settings.info_body | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-contact__details">
+          <div class="wt-contact__detail-item">
+            <span class="wt-contact__detail-icon" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'mail' %}
+            </span>
+            <div>
+              <span class="wt-contact__detail-label">{{ section.settings.email_label | default: 'Customer Care Email' | escape }}</span>
+              <a href="mailto:{{ support_email | escape }}" class="wt-contact__detail-value wt-contact__email-link">
+                {{ support_email | escape }}
+              </a>
+            </div>
+          </div>
+
+          <div class="wt-contact__detail-item">
+            <span class="wt-contact__detail-icon" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'lash-clock' %}
+            </span>
+            <div>
+              <span class="wt-contact__detail-label">{{ section.settings.hours_label | default: 'Response Time' | escape }}</span>
+              <p class="wt-contact__detail-value">
+                {{ section.settings.response_time | default: 'Monday – Friday, 9:00 AM – 6:00 PM EST. Most inquiries receive a reply within 24–48 business hours.' | escape }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wt-contact__shortcuts">
+          <p class="wt-contact__shortcuts-label">{{ section.settings.shortcuts_heading | default: 'Quick Self-Service' | escape }}</p>
+          <a href="{{ section.settings.track_url | default: '/pages/track-order' }}" class="wt-contact__shortcut-link">
+            <span class="wt-contact__shortcut-left">
+              {% render 'wantori-icons', icon: 'trust-shipping' %}
+              <span>{{ section.settings.track_label | default: 'Track Your Order' | escape }}</span>
+            </span>
+            <span class="wt-contact__shortcut-arrow" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'arrow-right' %}
+            </span>
+          </a>
+          <a href="{{ section.settings.faq_url | default: '/pages/faq' }}" class="wt-contact__shortcut-link">
+            <span class="wt-contact__shortcut-left">
+              {% render 'wantori-icons', icon: 'faq' %}
+              <span>{{ section.settings.faq_label | default: 'Visit Help Center & FAQs' | escape }}</span>
+            </span>
+            <span class="wt-contact__shortcut-arrow" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'arrow-right' %}
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      {%- comment -%} Right 60%: Crisp Pure White Magazine Form Card with Black Fine Border {%- endcomment -%}
+      <div class="wt-contact__form-wrap">
+        <div class="wt-contact__form-head">
+          <div class="wt-contact__form-title-wrap">
+            <h2 id="{{ heading_id }}" class="wt-display-title wt-contact__form-title">
+              {{ section.settings.form_heading | default: 'Send Us a Note' | escape }}
+            </h2>
+            <svg class="wt-contact__underline" viewBox="0 0 132 10" width="112" height="8" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3 6.8C42 2.2 88 2.2 129 6.2" stroke="#E91E63" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          {%- if section.settings.form_subtitle != blank -%}
+            <p class="wt-contact__form-sub">{{ section.settings.form_subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- form 'contact', id: form_id, class: 'wt-contact__form', aria-labelledby: heading_id -%}
+          {%- if form.posted_successfully? -%}
+            <div class="wt-contact__alert wt-contact__alert--success" role="status" tabindex="-1">
+              <span class="wt-contact__alert-icon" aria-hidden="true">
+                {% render 'wantori-icons', icon: 'check-circle' %}
+              </span>
+              <div>
+                <strong>{{ section.settings.success_title | default: 'Message sent. ♡' | escape }}</strong>
+                <p>{{ section.settings.success_body | default: 'Thank you for reaching out to WANTORI. Our team will get back to you soon.' | escape }}</p>
+              </div>
+            </div>
+          {%- elsif form.errors -%}
+            <div class="wt-contact__alert wt-contact__alert--error" role="alert" tabindex="-1">
+              <span class="wt-contact__alert-icon" aria-hidden="true">
+                {% render 'wantori-icons', icon: 'info-circle' %}
+              </span>
+              <div>
+                <strong>Please check the highlighted fields below:</strong>
+                <div class="wt-contact__error-list">{{ form.errors | default_errors }}</div>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="wt-contact__row-2col">
+            <div class="wt-form-group wt-contact__field">
+              <label class="wt-contact__label" for="ContactName-{{ section.id }}">
+                Name <span class="wt-contact__req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="ContactName-{{ section.id }}"
+                class="wt-input wt-contact__control"
+                type="text"
+                name="contact[name]"
+                value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
+                autocomplete="name"
+                enterkeyhint="next"
+                placeholder="Your full name"
+                required
+                aria-required="true"
+                aria-invalid="false"
+                data-error="ContactNameErr-{{ section.id }}"
+              >
+              <p id="ContactNameErr-{{ section.id }}" class="wt-field-error">
+                Please enter your name so we know who we're replying to.
+              </p>
+            </div>
+
+            <div class="wt-form-group wt-contact__field">
+              <label class="wt-contact__label" for="ContactEmail-{{ section.id }}">
+                Email <span class="wt-contact__req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="ContactEmail-{{ section.id }}"
+                class="wt-input wt-contact__control"
+                type="email"
+                name="contact[email]"
+                value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                placeholder="you@example.com"
+                required
+                aria-required="true"
+                aria-invalid="{% if form.errors contains 'email' %}true{% else %}false{% endif %}"
+                data-error="ContactEmailErr-{{ section.id }}"
+              >
+              <p id="ContactEmailErr-{{ section.id }}" class="wt-field-error">
+                Enter a valid email address in the format you@example.com.
+              </p>
+            </div>
+          </div>
+
+          <div class="wt-form-group wt-contact__field">
+            <label class="wt-contact__label" for="ContactOrder-{{ section.id }}">
+              Order Number <span class="wt-contact__opt">(Optional)</span>
+            </label>
+            <input
+              id="ContactOrder-{{ section.id }}"
+              class="wt-contact__control"
+              type="text"
+              name="contact[order_number]"
+              value="{{ form.order_number | escape }}"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              enterkeyhint="next"
+              placeholder="e.g. #WT1024"
+            >
+          </div>
+
+          <div class="wt-form-group wt-contact__field">
+            <label class="wt-contact__label" for="ContactBody-{{ section.id }}">
+              Message <span class="wt-contact__req" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="ContactBody-{{ section.id }}"
+              class="wt-input wt-contact__control wt-contact__textarea"
+              name="contact[body]"
+              rows="5"
+              placeholder="Tell us how we can help with your order, sizing or product question…"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              data-error="ContactBodyErr-{{ section.id }}"
+            >{{ form.body }}</textarea>
+            <p id="ContactBodyErr-{{ section.id }}" class="wt-field-error">
+              Please write a brief message so our team can assist you.
+            </p>
+          </div>
+
+          <button type="submit" class="wt-btn wt-btn--dark wt-contact__submit">
+            {{ section.settings.submit_label | default: 'Send Message →' | escape }}
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-contact {
+    background-color: #FFFFFF;
+    padding-block: 42px 60px;
+  }
+
+  .wt-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 34px;
+    align-items: stretch;
+  }
+
+  /* Left 40% Matte Black #111111 Concierge Info Card */
+  .wt-contact__info-card {
+    position: relative;
+    background-color: #111111;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+  }
+
+  /* Pink Four-Corner Viewfinder Brackets */
+  .wt-contact__corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba(233, 30, 99, 0.85);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .wt-contact__corner--tl {
+    top: 14px;
+    left: 14px;
+    border-width: 1.5px 0 0 1.5px;
+  }
+
+  .wt-contact__corner--tr {
+    top: 14px;
+    right: 14px;
+    border-width: 1.5px 1.5px 0 0;
+  }
+
+  .wt-contact__corner--bl {
+    bottom: 14px;
+    left: 14px;
+    border-width: 0 0 1.5px 1.5px;
+  }
+
+  .wt-contact__corner--br {
+    bottom: 14px;
+    right: 14px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+
+  .wt-contact__tape-wrap {
+    margin-top: 2px;
+  }
+
+  .wt-contact__tape {
+    display: inline-block;
+    padding: 4px 13px;
+    border-radius: 2px;
+    background-color: #E91E63;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+  }
+
+  .wt-contact .wt-display-title.wt-contact__info-title {
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.1;
+    color: #FFFFFF;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-contact__info-body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .wt-contact__details {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-block: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wt-contact__detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .wt-contact__detail-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #E91E63;
+    flex-shrink: 0;
+  }
+
+  .wt-contact__detail-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4px;
+  }
+
+  .wt-contact__detail-value {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.54;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .wt-contact__email-link {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #E91E63;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 0.18s ease;
+  }
+
+  .wt-contact__email-link:hover {
+    color: #F79AC0;
+  }
+
+  .wt-contact__shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .wt-contact__shortcuts-label {
+    margin: 0 0 2px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .wt-contact__shortcut-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 8px;
+    background-color: #1A1A1A;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .wt-contact__shortcut-link:hover {
+    border-color: #E91E63;
+    background-color: #22181D;
+    color: #FFFFFF;
+  }
+
+  .wt-contact__shortcut-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wt-contact__shortcut-left svg {
+    width: 18px;
+    height: 18px;
+    color: #E91E63;
+    flex-shrink: 0;
+  }
+
+  .wt-contact__shortcut-arrow {
+    display: inline-flex;
+    color: rgba(255, 255, 255, 0.72);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .wt-contact__shortcut-link:hover .wt-contact__shortcut-arrow {
+    color: #E91E63;
+    transform: translateX(3px);
+  }
+
+  /* Right 60% Crisp Pure White Magazine Form Card */
+  .wt-contact__form-wrap {
+    background-color: #FFFFFF;
+    border: 1.5px solid #111111;
+    border-radius: 14px;
+    padding: 34px 36px;
+  }
+
+  .wt-contact__form-head {
+    margin-bottom: 24px;
+  }
+
+  .wt-contact__form-title-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .wt-contact__form-title {
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.1;
+    color: #111111;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-contact__underline {
+    display: block;
+  }
+
+  .wt-contact__form-sub {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #555555;
+  }
+
+  .wt-contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .wt-contact__row-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .wt-contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .wt-contact__label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.25;
+  }
+
+  .wt-contact__req {
+    color: #E91E63;
+  }
+
+  .wt-contact__opt {
+    font-weight: 500;
+    color: #666666;
+  }
+
+  .wt-contact__control {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid #C8C2C5;
+    background-color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: max(1rem, 15px);
+    line-height: 1.4;
+    color: #111111;
+    box-sizing: border-box;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+
+  .wt-contact__control::placeholder {
+    color: #888285;
+  }
+
+  .wt-contact__control:hover {
+    border-color: #777174;
+  }
+
+  .wt-contact__control:focus {
+    border-color: #111111;
+    box-shadow: 0 0 0 3px #FCE8EF;
+  }
+
+  .wt-contact__textarea {
+    min-height: 136px;
+    resize: vertical;
+  }
+
+  .wt-contact__submit {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 8px;
+    margin-top: 4px;
+    background-color: #111111;
+    border-color: #111111;
+    color: #FFFFFF;
+  }
+
+  .wt-contact__submit:hover {
+    background-color: #E91E63;
+    border-color: #E91E63;
+    color: #FFFFFF;
+  }
+
+  .wt-contact__alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .wt-contact__alert strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .wt-contact__alert p {
+    margin: 0;
+  }
+
+  .wt-contact__alert-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .wt-contact__alert--success {
+    background-color: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+  }
+
+  .wt-contact__alert--error {
+    background-color: #FFF1F5;
+    border: 1px solid #FBCFE8;
+    color: #9D174D;
+  }
+
+  .wt-contact__error-list ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+
+  @media (max-width: 989px) {
+    .wt-contact {
+      padding-block: 28px 44px;
+    }
+
+    .wt-contact__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-contact__info-card,
+    .wt-contact__form-wrap {
+      padding: 24px 18px;
+    }
+
+    .wt-contact__row-2col {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Contact Info & Form",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Left matte-black concierge card"
+    },
+    {
+      "type": "text",
+      "id": "info_eyebrow",
+      "label": "Hot-pink badge label",
+      "default": "CLIENT CONCIERGE"
+    },
+    {
+      "type": "text",
+      "id": "info_heading",
+      "label": "Info heading",
+      "default": "We're Here to Help."
+    },
+    {
+      "type": "textarea",
+      "id": "info_body",
+      "label": "Intro copy",
+      "default": "Whether you need help tracking an order, choosing a press-on nail shape or checking product details, our concierge team is just a note away."
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email row label",
+      "default": "Customer Care Email"
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support email address",
+      "default": "hello@wantori.com"
+    },
+    {
+      "type": "text",
+      "id": "hours_label",
+      "label": "Response time label",
+      "default": "Response Time"
+    },
+    {
+      "type": "textarea",
+      "id": "response_time",
+      "label": "Response time text",
+      "default": "Monday – Friday, 9:00 AM – 6:00 PM EST. Most inquiries receive a reply within 24–48 business hours."
+    },
+    {
+      "type": "text",
+      "id": "shortcuts_heading",
+      "label": "Quick links heading",
+      "default": "Quick Self-Service"
+    },
+    {
+      "type": "text",
+      "id": "track_label",
+      "label": "Track order label",
+      "default": "Track Your Order"
+    },
+    {
+      "type": "url",
+      "id": "track_url",
+      "label": "Track order URL"
+    },
+    {
+      "type": "text",
+      "id": "faq_label",
+      "label": "FAQ link label",
+      "default": "Visit Help Center & FAQs"
+    },
+    {
+      "type": "url",
+      "id": "faq_url",
+      "label": "FAQ URL"
+    },
+    {
+      "type": "header",
+      "content": "Right contact form"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Send Us a Note"
+    },
+    {
+      "type": "text",
+      "id": "form_subtitle",
+      "label": "Form subtitle",
+      "default": "Include your order number if you're writing about a recent purchase."
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button label",
+      "default": "Send Message →"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success title",
+      "default": "Message sent. ♡"
+    },
+    {
+      "type": "text",
+      "id": "success_body",
+      "label": "Success message",
+      "default": "Thank you for reaching out to WANTORI. Our team will get back to you within 24–48 business hours."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Info & Form"
+    }
+  ]
+}
+{% endschema %}

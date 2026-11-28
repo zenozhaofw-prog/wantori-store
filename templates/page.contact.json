@@ -1,25 +1,43 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "banner": {
+      "type": "custom-page-banner",
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
+        "banner_style": "editorial_dark",
+        "compact_height": true,
+        "breadcrumb_label": "Contact Us",
+        "tape_label": "CLIENT CARE",
+        "heading": "Contact Us",
+        "accent_icon": "heart",
+        "subtitle": "Questions about an order, a nail shape, lash styling or a scent mood? Our concierge team is here to help.",
+        "show_film_frame": false
       }
     },
-    "form": {
-      "type": "contact-form",
+    "contact": {
+      "type": "custom-contact-split",
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "color_scheme": "background-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "info_eyebrow": "CLIENT CONCIERGE",
+        "info_heading": "We're Here to Help.",
+        "info_body": "Whether you need help tracking an order, choosing a press-on nail shape or checking product details, our concierge team is just a note away.",
+        "email_label": "Customer Care Email",
+        "support_email": "hello@wantori.com",
+        "hours_label": "Response Time",
+        "response_time": "Monday – Friday, 9:00 AM – 6:00 PM EST. Most inquiries receive a reply within 24–48 business hours.",
+        "shortcuts_heading": "Quick Self-Service",
+        "track_label": "Track Your Order",
+        "track_url": "/pages/track-order",
+        "faq_label": "Visit Help Center & FAQs",
+        "faq_url": "/pages/faq",
+        "form_heading": "Send Us a Note",
+        "form_subtitle": "Include your order number if you're writing about a recent purchase.",
+        "submit_label": "Send Message →",
+        "success_title": "Message sent. ♡",
+        "success_body": "Thank you for reaching out to WANTORI. Our team will get back to you within 24–48 business hours."
       }
     }
   },
   "order": [
-    "main",
-    "form"
+    "banner",
+    "contact"
   ]
 }

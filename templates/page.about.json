@@ -1,0 +1,106 @@
+{
+  "sections": {
+    "banner": {
+      "type": "custom-page-banner",
+      "settings": {
+        "banner_style": "editorial_dark",
+        "compact_height": false,
+        "breadcrumb_label": "Our Story",
+        "tape_label": "OUR STORY",
+        "heading": "Our Story",
+        "accent_icon": "heart",
+        "subtitle": "A Little Play, Every Day. Welcome to the beauty playground made for expressive nails, eye looks, lashes and scent moods.",
+        "show_film_frame": true,
+        "film_caption": "B&W STUDIO FRAME"
+      }
+    },
+    "story": {
+      "type": "custom-about-story",
+      "settings": {
+        "image_position": "left",
+        "tape_label": "WANTORI®",
+        "placeholder_issue": "ISSUE NO. 01 · ARCHIVE",
+        "placeholder_quote": "The Beauty Playground",
+        "placeholder_caption": "NAILS · LENSES · LASHES · FRAGRANCE",
+        "eyebrow": "A NOTE FROM WANTORI",
+        "heading": "Beauty Should Feel Like Play.",
+        "lead_copy": "WANTORI was made for the everyday experimenters, the last-minute look changers and anyone who believes a small detail can shift the whole mood.",
+        "body_copy": "<p>We bring together expressive press-on nails, colored contact lenses, false eyelashes and curated Eau de Parfum so getting ready feels less like a routine and more like your own little ritual.</p><p>No fixed rules. No one-size-fits-all version of you. Mix your moods, try a new finish and make every small choice feel unmistakably yours.</p>",
+        "script_signature": "A Little Play, Every Day.",
+        "cta_label": "Shop Best Sellers →",
+        "cta_url": "/collections/all",
+        "secondary_cta_label": "Read The WANTORI Edit →",
+        "secondary_cta_url": "/blogs/editorial"
+      }
+    },
+    "values": {
+      "type": "custom-values-grid",
+      "blocks": {
+        "val_1": {
+          "type": "value_card",
+          "settings": {
+            "icon": "about-playful",
+            "title": "Playful First",
+            "description": "Try the look, switch the mood and have fun with every detail. Beauty works best when it never feels rigid."
+          }
+        },
+        "val_2": {
+          "type": "value_card",
+          "settings": {
+            "icon": "about-confident",
+            "title": "Unapologetically You",
+            "description": "Choose what feels right for your day — from barely-there minimal polish to main-character chrome and bold eye color."
+          }
+        },
+        "val_3": {
+          "type": "value_card",
+          "settings": {
+            "icon": "about-everyday",
+            "title": "Made for Everyday",
+            "description": "Little details create big mood shifts. Our curated essentials are designed for effortless styling any day of the week."
+          }
+        },
+        "val_4": {
+          "type": "value_card",
+          "settings": {
+            "icon": "values-layers",
+            "title": "Clear & Considered",
+            "description": "We keep sizing, lens care, ingredients and guidance clear and transparent so you can play with total peace of mind."
+          }
+        }
+      },
+      "block_order": [
+        "val_1",
+        "val_2",
+        "val_3",
+        "val_4"
+      ],
+      "settings": {
+        "anchor_id": "wantori-way",
+        "eyebrow": "WHAT WE STAND FOR",
+        "heading": "The WANTORI Way",
+        "subtitle": "Four little beliefs behind every nail set, lens shade, lash flutter and fragrance note.",
+        "columns_desktop": "4"
+      }
+    },
+    "newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "Join Our Newsletter",
+        "body": "A fresh edit of beauty ideas, new stories and first looks — delivered with a little WANTORI energy.",
+        "placeholder": "Enter your email",
+        "button_label": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
+        "tag_value": "newsletter,about",
+        "show_editorial_thumb": true,
+        "show_heading_star": true
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "story",
+    "values",
+    "newsletter"
+  ]
+}

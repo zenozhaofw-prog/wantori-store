@@ -1,420 +1,831 @@
-{{ 'template-collection.css' | asset_url | stylesheet_tag }}
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-price.css' | asset_url | stylesheet_tag }}
-
-<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
-
-<noscript>{{ 'component-search.css' | asset_url | stylesheet_tag }}</noscript>
-
-{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-  {{ 'component-facets.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
-{%- endif -%}
-
-<style>
-  .template-search__header {
-    margin-bottom: 3rem;
-  }
-
-  .template-search__search {
-    margin: 0 auto 3.5rem;
-    max-width: 47.8rem;
-  }
-
-  .template-search__search .search {
-    margin-top: 3rem;
-  }
-
-  .template-search--empty {
-    padding-bottom: 18rem;
-  }
-
-  @media screen and (min-width: 750px) {
-    .template-search__header {
-      margin-bottom: 5rem;
-    }
-  }
-
-  .search__button .icon {
-    height: 1.8rem;
-  }
-</style>
-
 {%- liquid
-  assign sort_by = search.sort_by | default: search.default_sort_by
-  assign terms = search.terms | escape
-  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  assign per_page = section.settings.results_per_page | default: 16
+  assign search_heading = section.settings.heading | default: 'Search WANTORI'
+  if search.performed
+    assign search_heading = section.settings.results_heading | default: 'Search Results'
+  endif
 -%}
 
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
+<section class="wt-section wt-search" aria-labelledby="wt-search-title-{{ section.id }}">
+  {%- comment -%} Soft-Pink Compact Search Banner {%- endcomment -%}
+  <div class="wt-search__hero">
+    <div class="wt-search__ambient" aria-hidden="true">
+      <span class="wt-search__glow wt-search__glow--1"></span>
+      <span class="wt-search__glow wt-search__glow--2"></span>
+      <span class="wt-search__sparkle">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+    </div>
 
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-{%- endstyle -%}
+    <div class="wt-container wt-search__hero-inner">
+      <nav class="wt-search__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Search</span>
+      </nav>
 
-<div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
-  <div class="template-search__header page-width center">
-    {%- if search.performed -%}
-      <h1 class="h2">{{ 'templates.search.title' | t }}</h1>
-    {%- else -%}
-      <h1 class="h2">{{ 'general.search.search' | t }}</h1>
-    {%- endif -%}
-    <div class="template-search__search">
-      {%- if settings.predictive_search_enabled -%}
-        <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+      <h1 id="wt-search-title-{{ section.id }}" class="wt-display-title wt-search__title">
+        <span>{{ search_heading | escape }}</span>
+        <span class="wt-inline-sketch wt-search__heart" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'heart-sketch' %}
+        </span>
+      </h1>
+
+      {%- if search.performed -%}
+        <p class="wt-search__status" role="status">
+          {%- if search.results_count > 0 -%}
+            Showing {{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for
+            <strong>&ldquo;{{ search.terms | escape }}&rdquo;</strong>
+          {%- else -%}
+            No matches found for <strong>&ldquo;{{ search.terms | escape }}&rdquo;</strong>
+          {%- endif -%}
+        </p>
+      {%- elsif section.settings.subtitle != blank -%}
+        <p class="wt-search__status">{{ section.settings.subtitle | escape }}</p>
       {%- endif -%}
-        <form action="{{ routes.search_url }}" method="get" role="search" class="search">
-          <div class="field">
+
+      <search class="wt-search__bar-wrap">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="wt-search__form" aria-label="Search store">
+          <label class="wt-sr-only" for="WantoriSearchInput-{{ section.id }}">Search WANTORI</label>
+          <div class="wt-search__input-group">
             <input
-              class="search__input field__input"
-              id="Search-In-Template"
+              id="WantoriSearchInput-{{ section.id }}"
+              class="wt-search__input"
               type="search"
               name="q"
               value="{{ search.terms | escape }}"
-              placeholder="{{ 'general.search.search' | t }}"
-              {%- if settings.predictive_search_enabled -%}
-                role="combobox"
-                aria-expanded="false"
-                aria-owns="predictive-search-results-list"
-                aria-controls="predictive-search-results-list"
-                aria-haspopup="listbox"
-                aria-autocomplete="list"
-                autocorrect="off"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-              {%- endif -%}
+              placeholder="{{ section.settings.placeholder | default: 'Search products, colors, shapes and scent notes…' | escape }}"
+              autocorrect="off"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
             >
-            <label class="field__label" for="Search-In-Template">{{ 'general.search.search' | t }}</label>
-            <input name="options[prefix]" type="hidden" value="last">
-
-            {%- if settings.predictive_search_enabled -%}
-              <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
-                <div class="predictive-search__loading-state">
-                  <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-                  </svg>
-                </div>
-              </div>
-
-              <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-            {%- endif -%}
-
-            <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-              <svg class="icon icon-search">
-                <use xlink:href="#icon-search">
-              </svg>
+            <input type="hidden" name="options[prefix]" value="last">
+            <button type="submit" class="wt-btn wt-btn--dark wt-search__submit">
+              {% render 'wantori-icons', icon: 'search' %}
+              <span>{{ section.settings.button_label | default: 'Search' | escape }}</span>
             </button>
           </div>
         </form>
-      {%- if settings.predictive_search_enabled -%}
-        </predictive-search>
-      {%- endif -%}
-
+      </search>
     </div>
-    {%- if search.performed -%}
-      {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
-        {%- if search.results_count > 0 -%}
-          <p role="status">{{ 'templates.search.results_with_count_and_term' | t: terms: search.terms, count: search.results_count }}</p>
+  </div>
+
+  {%- comment -%} Results or Empty State {%- endcomment -%}
+  <div class="wt-container wt-search__main">
+    {%- if search.performed and search.results_count > 0 -%}
+      {%- paginate search.results by per_page -%}
+        {%- liquid
+          assign product_count = 0
+          assign editorial_count = 0
+          for item in search.results
+            if item.object_type == 'product'
+              assign product_count = product_count | plus: 1
+            else
+              assign editorial_count = editorial_count | plus: 1
+            endif
+          endfor
+        -%}
+
+        {%- if product_count > 0 -%}
+          <div class="wt-search__group">
+            <div class="wt-search__group-head">
+              <h2 class="wt-display-title wt-search__group-title">Products</h2>
+              <span class="wt-search__group-count">{{ product_count }} {% if product_count == 1 %}item{% else %}items{% endif %} on this page</span>
+            </div>
+            <ul class="wt-search__grid" role="list">
+              {%- for item in search.results -%}
+                {%- if item.object_type == 'product' -%}
+                  {%- liquid
+                    assign is_lens = false
+                    assign ptype_down = item.type | downcase
+                    if ptype_down contains 'lens' or ptype_down contains 'contact'
+                      assign is_lens = true
+                    endif
+                  -%}
+                  <li class="wt-search__grid-item">
+                    {% render 'wantori-product-card',
+                      card_product: item,
+                      section_id: section.id,
+                      show_lens_macro: is_lens
+                    %}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
         {%- endif -%}
-      {%- endunless -%}
-      {%- if search.results_count == 0 and search.filters == empty -%}
-        <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
-      {%- endif -%}
+
+        {%- if editorial_count > 0 -%}
+          <div class="wt-search__group wt-search__group--editorial">
+            <div class="wt-search__group-head">
+              <h2 class="wt-display-title wt-search__group-title">Editorial &amp; Pages</h2>
+            </div>
+            <ul class="wt-search__text-list" role="list">
+              {%- for item in search.results -%}
+                {%- unless item.object_type == 'product' -%}
+                  <li class="wt-search__text-card">
+                    <a href="{{ item.url }}" class="wt-search__text-link">
+                      <span class="wt-search__text-badge">
+                        {%- if item.object_type == 'article' -%}Editorial{%- else -%}Page{%- endif -%}
+                      </span>
+                      <h3 class="wt-search__text-title">{{ item.title | escape }}</h3>
+                      {%- assign snippet_text = item.content | strip_html | strip | truncate: 140 -%}
+                      {%- if snippet_text != blank -%}
+                        <p class="wt-search__text-excerpt">{{ snippet_text | escape }}</p>
+                      {%- endif -%}
+                      <span class="wt-search__text-cta">Read More →</span>
+                    </a>
+                  </li>
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="wt-search__pagination" aria-label="Search results pagination">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="wt-search__page-link" aria-label="Previous page">
+                {% render 'wantori-icons', icon: 'chevron-left' %}
+              </a>
+            {%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" class="wt-search__page-link">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="wt-search__page-link is-current" aria-current="page">{{ part.title }}</span>
+              {%- else -%}
+                <span class="wt-search__page-dots">{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="wt-search__page-link" aria-label="Next page">
+                {% render 'wantori-icons', icon: 'chevron-right' %}
+              </a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="wt-search__empty">
+        <div class="wt-search__empty-icon" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'search' %}
+        </div>
+        <h2 class="wt-display-title wt-search__empty-title">
+          {%- if search.performed -%}
+            {{ section.settings.empty_heading | default: 'No matches this time.' | escape }}
+          {%- else -%}
+            {{ section.settings.start_heading | default: 'Explore the Beauty Playground' | escape }}
+          {%- endif -%}
+        </h2>
+        <p class="wt-search__empty-body">
+          {{ section.settings.empty_body | default: 'Try another word, explore a category or start with one of our best sellers.' | escape }}
+        </p>
+
+        <div class="wt-search__pill-group" role="navigation" aria-label="Popular categories">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              <a href="{{ block.settings.url | default: routes.all_products_collection_url }}" class="wt-search__pill" {{ block.shopify_attributes }}>
+                {{ block.settings.label | escape }}
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.collections_url }}/nails" class="wt-search__pill">Press-On Nails</a>
+            <a href="{{ routes.collections_url }}/lenses" class="wt-search__pill">Color Lenses</a>
+            <a href="{{ routes.collections_url }}/lashes" class="wt-search__pill">False Lashes</a>
+            <a href="{{ routes.collections_url }}/fragrance" class="wt-search__pill">Fragrance</a>
+            <a href="{{ routes.all_products_collection_url }}" class="wt-search__pill wt-search__pill--dark">Shop Best Sellers →</a>
+          {%- endif -%}
+        </div>
+
+        <div class="wt-search__suggestions">
+          <span class="wt-search__suggestions-label">Try searching:</span>
+          <a href="{{ routes.search_url }}?q=French&amp;options%5Bprefix%5D=last" class="wt-search__sug-link">French nails</a>
+          <a href="{{ routes.search_url }}?q=Chrome&amp;options%5Bprefix%5D=last" class="wt-search__sug-link">Chrome</a>
+          <a href="{{ routes.search_url }}?q=Brown&amp;options%5Bprefix%5D=last" class="wt-search__sug-link">Brown lenses</a>
+          <a href="{{ routes.search_url }}?q=Wispy&amp;options%5Bprefix%5D=last" class="wt-search__sug-link">Wispy lashes</a>
+          <a href="{{ routes.search_url }}?q=Rose&amp;options%5Bprefix%5D=last" class="wt-search__sug-link">Floral fragrance</a>
+        </div>
+      </div>
     {%- endif -%}
   </div>
-  {%- if search.performed -%}
-    {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' and search.filters != empty -%}
-      <facet-filters-form class="facets facets-vertical-sort page-width small-hide no-js-hidden">
-        <form class="facets-vertical-form" id="FacetSortForm">
-          <div class="facet-filters sorting caption">
-            <div class="facet-filters__field">
-              <h2 class="facet-filters__label caption-large text-body">
-                <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
-              </h2>
-              <div class="select">
-                {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
-                <select name="sort_by" class="facet-filters__sort select__select caption-large" id="SortBy" aria-describedby="a11y-refresh-page-message">
-                  {%- for option in search.sort_options -%}
-                    <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
-                  {%- endfor -%}
-                </select>
-                {% render 'icon-caret' %}
-              </div>
-            </div>
-            <noscript>
-              <button type="submit" class="facets__button-no-js button button--secondary">{{ 'products.facets.sort_button' | t }}</button>
-            </noscript>
-          </div>
+</section>
 
-          <div class="product-count-vertical light" role="status">
-            <h2 class="product-count__text text-body">
-              <span id="ProductCountDesktop">
-                {%- if search.results_count -%}
-                  {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
-                {%- elsif search.products_count == search.all_products_count -%}
-                  {{ 'products.facets.product_count_simple' | t: count: search.products_count }}
-                {%- else -%}
-                  {{ 'products.facets.product_count' | t: product_count: search.products_count, count: search.all_products_count }}
-                {%- endif -%}
-              </span>
-            </h2>
-            <div class="loading-overlay__spinner">
-              <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
-                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-              </svg>
-            </div>
-          </div>  
-        </form>
-      </facet-filters-form>
-    {%- endif -%}
-    <div{% if section.settings.filter_type == 'vertical' %} class="facets-vertical page-width"{% endif %}>
-      {%- if search.filters != empty -%}
-        {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
-          <aside aria-labelledby="verticalTitle" class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="main-search-filters" data-id="{{ section.id }}">
-            {% render 'facets', results: search, enable_filtering: section.settings.enable_filtering, enable_sorting: section.settings.enable_sorting, filter_type: section.settings.filter_type %}
-          </aside>
-        {%- endif -%}
-      {%- endif -%}
-      <div class="product-grid-container" id="ProductGridContainer">
-        {%- if search.results.size == 0 and search.filters != empty -%}
-          <div class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="product-grid" data-id="{{ section.id }}">
-            <div class="loading-overlay gradient"></div>
-            <div class="title-wrapper center">
-              <h2 class="title title--primary">
-                {{ 'sections.collection_template.empty' | t }}<br>
-                {{ 'sections.collection_template.use_fewer_filters_html' | t: link: search_url, class: "underlined-link link" }}
-              </h2>
-            </div>
-          </div>
-        {%- else -%}
-          {% paginate search.results by 24 %}
-            <div class="template-search__results collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}" id="product-grid" data-id="{{ section.id }}">
-              <div class="loading-overlay gradient"></div>
-              <ul class="grid product-grid  grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop" role="list">
-                {%- for item in search.results -%}
-                  {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
-                    {%- assign lazy_load = true -%}
-                  {%- endif -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Search",
+        "item": {{ request.origin | append: routes.search_url | json }}
+      }
+    ]
+  }
+</script>
 
-                  <li class="grid__item">
-                    {%- case item.object_type -%}
-                      {%- when 'product' -%}
-                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
-                        {% render 'card-product',
-                          card_product: item,
-                          media_aspect_ratio: section.settings.image_ratio,
-                          show_secondary_image: section.settings.show_secondary_image,
-                          show_vendor: section.settings.show_vendor,
-                          show_rating: section.settings.show_rating,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'article' -%}
-                        {% render 'article-card',
-                          article: item,
-                          show_image: true,
-                          show_date: section.settings.article_show_date,
-                          show_author: section.settings.article_show_author,
-                          show_badge: true,
-                          media_aspect_ratio: 1,
-                          lazy_load: lazy_load
-                        %}
-                      {%- when 'page' -%}
-                        <div class="card-wrapper underline-links-hover">
-                          <div class="card card--card card--text ratio color-{{ settings.card_color_scheme }}" style="--ratio-percent: 100%;">
-                            <div class="card__content">
-                              <div class="card__information">
-                                <h3 class="card__heading">
-                                  <a href="{{ item.url }}" class="full-unstyled-link">
-                                    {{ item.title | truncate: 50 | escape }}
-                                  </a>
-                                </h3>
-                              </div>
-                              <div class="card__badge {{ settings.badge_position }}">
-                                <span class="badge color-background-1">{{ 'templates.search.page' | t }}</span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                    {%- endcase -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
-              {%- if paginate.pages > 1 -%}
-                {% render 'pagination', paginate: paginate %}
-              {%- endif -%}
-            </div>
-          {% endpaginate %}
-        {%- endif -%}
-      </div>
-    </div>
-  {%- endif -%}
-</div>
+{% stylesheet %}
+  .wt-search {
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-search__hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, #FDF2F7 0%, #FAF0F5 58%, #F4E2EB 100%);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 28px 34px;
+  }
+
+  .wt-search__ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .wt-search__glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .wt-search__glow--1 {
+    width: 320px;
+    height: 320px;
+    right: -40px;
+    top: -110px;
+    background: radial-gradient(circle, rgba(232, 74, 138, 0.14) 0%, rgba(252, 228, 238, 0) 70%);
+  }
+
+  .wt-search__glow--2 {
+    width: 210px;
+    height: 210px;
+    right: 16%;
+    bottom: -95px;
+    background: radial-gradient(circle, rgba(191, 168, 232, 0.2) 0%, rgba(250, 246, 248, 0) 70%);
+  }
+
+  .wt-search__sparkle {
+    position: absolute;
+    right: max(6%, 44px);
+    top: 22%;
+    color: rgba(232, 74, 138, 0.28);
+    transform: rotate(12deg);
+  }
+
+  .wt-search__sparkle svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wt-search__hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wt-search__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-search__breadcrumb a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .wt-search__breadcrumb a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-search__title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(32px, 3.8vw, 46px);
+    line-height: 1.08;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-search__heart svg {
+    width: 26px;
+    height: 24px;
+  }
+
+  .wt-search__status {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-search__bar-wrap {
+    display: block;
+    margin-top: 8px;
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .wt-search__input-group {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .wt-search__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid #D8CCD2;
+    background-color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: max(1rem, 15px);
+    color: var(--color-text-primary);
+    box-sizing: border-box;
+  }
+
+  .wt-search__input::placeholder {
+    color: #8A7F85;
+  }
+
+  .wt-search__submit {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wt-search__submit:hover {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+  }
+
+  .wt-search__submit svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wt-search__main {
+    padding-block: 36px 52px;
+  }
+
+  .wt-search__group + .wt-search__group {
+    margin-top: 44px;
+  }
+
+  .wt-search__group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wt-search__group-title {
+    font-size: clamp(22px, 2.3vw, 28px);
+    line-height: 1.15;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-search__group-count {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  /* Unified 4-Col Desktop / 2-Col Mobile Product Grid */
+  .wt-search__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wt-search__grid-item {
+    min-width: 0;
+  }
+
+  /* Editorial & Page Results */
+  .wt-search__text-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wt-search__text-card {
+    min-width: 0;
+  }
+
+  .wt-search__text-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 20px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-soft);
+    text-decoration: none;
+    color: var(--color-text-primary);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .wt-search__text-link:hover {
+    border-color: var(--color-accent-pink);
+    transform: translateY(-2px);
+  }
+
+  .wt-search__text-badge {
+    align-self: flex-start;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background-color: var(--color-accent-pink-soft);
+    color: var(--color-accent-pink);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .wt-search__text-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-search__text-excerpt {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-search__text-cta {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .wt-search__text-link:hover .wt-search__text-cta {
+    color: var(--color-accent-pink);
+  }
+
+  /* Pagination */
+  .wt-search__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 36px;
+  }
+
+  .wt-search__page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: #FFFFFF;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .wt-search__page-link:hover {
+    border-color: var(--color-accent-pink);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-search__page-link.is-current {
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+    color: #FFFFFF;
+  }
+
+  .wt-search__page-dots {
+    color: var(--color-text-secondary);
+    padding: 0 4px;
+  }
+
+  /* Empty / Initial Guidance Card */
+  .wt-search__empty {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 44px 28px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #FDF5F9 0%, #FAF0F5 100%);
+    border: 1px solid var(--color-border);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wt-search__empty-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-pink);
+  }
+
+  .wt-search__empty-title {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.12;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-search__empty-body {
+    margin: 0;
+    max-width: 460px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-search__pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 8px;
+  }
+
+  .wt-search__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid #E5D7DE;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .wt-search__pill:hover {
+    border-color: var(--color-accent-pink);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-search__pill--dark {
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+    color: #FFFFFF;
+  }
+
+  .wt-search__pill--dark:hover {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    color: #FFFFFF;
+  }
+
+  .wt-search__suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 14px;
+    margin-top: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+  }
+
+  .wt-search__suggestions-label {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+  }
+
+  .wt-search__sug-link {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+
+  .wt-search__sug-link:hover {
+    color: var(--color-accent-pink);
+  }
+
+  @media (max-width: 989px) {
+    .wt-search__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 14px;
+    }
+
+    .wt-search__text-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-search__hero {
+      padding-block: 22px 26px;
+    }
+
+    .wt-search__title {
+      font-size: 30px;
+      gap: 7px;
+    }
+
+    .wt-search__heart svg {
+      width: 22px;
+      height: 20px;
+    }
+
+    .wt-search__sparkle {
+      right: 16px;
+      top: 16px;
+    }
+
+    .wt-search__sparkle svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .wt-search__input-group {
+      flex-direction: column;
+    }
+
+    .wt-search__submit {
+      width: 100%;
+    }
+
+    .wt-search__main {
+      padding-block: 24px 36px;
+    }
+
+    .wt-search__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 12px;
+    }
+
+    .wt-search__text-list {
+      grid-template-columns: 1fr;
+    }
+
+    .wt-search__empty {
+      padding: 30px 18px;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:sections.main-search.name",
+  "name": "WANTORI Search",
   "tag": "section",
   "class": "section",
+  "max_blocks": 8,
   "settings": [
     {
+      "type": "text",
+      "id": "heading",
+      "label": "Default heading",
+      "default": "Search WANTORI"
+    },
+    {
+      "type": "text",
+      "id": "results_heading",
+      "label": "Results heading",
+      "default": "Search Results"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Default subtitle",
+      "default": "Discover press-on nails, color lenses, lashes and signature fragrances."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Search products, colors, shapes and scent notes…"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Search button label",
+      "default": "Search"
+    },
+    {
       "type": "range",
-      "id": "columns_desktop",
-      "min": 1,
-      "max": 5,
-      "step": 1,
-      "default": 4,
-      "label": "t:sections.main-search.settings.columns_desktop.label"
+      "id": "results_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "Results per page"
     },
     {
       "type": "header",
-      "content": "t:sections.main-search.settings.header__1.content"
+      "content": "Empty state"
     },
     {
-      "type": "select",
-      "id": "image_ratio",
-      "options": [
+      "type": "text",
+      "id": "start_heading",
+      "label": "Initial heading",
+      "default": "Explore the Beauty Playground"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "No results heading",
+      "default": "No matches this time."
+    },
+    {
+      "type": "textarea",
+      "id": "empty_body",
+      "label": "Empty state description",
+      "default": "Try another word, explore a category or start with one of our best sellers."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pill",
+      "name": "Quick pill",
+      "settings": [
         {
-          "value": "adapt",
-          "label": "t:sections.main-search.settings.image_ratio.options__1.label"
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Press-On Nails"
         },
         {
-          "value": "portrait",
-          "label": "t:sections.main-search.settings.image_ratio.options__2.label"
-        },
-        {
-          "value": "square",
-          "label": "t:sections.main-search.settings.image_ratio.options__3.label"
-        }
-      ],
-      "default": "adapt",
-      "label": "t:sections.main-search.settings.image_ratio.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_secondary_image",
-      "default": false,
-      "label": "t:sections.main-search.settings.show_secondary_image.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "default": false,
-      "label": "t:sections.main-search.settings.show_vendor.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_rating",
-      "default": false,
-      "label": "t:sections.main-search.settings.show_rating.label",
-      "info": "t:sections.main-search.settings.show_rating.info"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_filtering",
-      "default": true,
-      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
-      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
-    },
-    {
-      "type": "select",
-      "id": "filter_type",
-      "options": [
-        {
-          "value": "horizontal",
-          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__1.label"
-        },
-        {
-          "value": "vertical",
-          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
-        },
-        {
-          "value": "drawer",
-          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__3.label"
-        }
-      ],
-      "default": "horizontal",
-      "label": "t:sections.main-collection-product-grid.settings.filter_type.label",
-      "info": "t:sections.main-collection-product-grid.settings.filter_type.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_sorting",
-      "default": true,
-      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.main-search.settings.header__2.content"
-    },
-    {
-      "type": "checkbox",
-      "id": "article_show_date",
-      "default": true,
-      "label": "t:sections.main-search.settings.article_show_date.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "article_show_author",
-      "default": false,
-      "label": "t:sections.main-search.settings.article_show_author.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.main-search.settings.header_mobile.content"
-    },
-    {
-      "type": "select",
-      "id": "columns_mobile",
-      "default": "2",
-      "label": "t:sections.main-search.settings.columns_mobile.label",
-      "options": [
-        {
-          "value": "1",
-          "label": "t:sections.main-search.settings.columns_mobile.options__1.label"
-        },
-        {
-          "value": "2",
-          "label": "t:sections.main-search.settings.columns_mobile.options__2.label"
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
         }
       ]
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
     }
   ]
 }

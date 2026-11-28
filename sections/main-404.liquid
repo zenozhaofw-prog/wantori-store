@@ -1,23 +1,304 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
+<section class="wt-section wt-404" aria-labelledby="wt-404-heading-{{ section.id }}">
+  <div class="wt-404__ambient" aria-hidden="true">
+    <span class="wt-404__glow wt-404__glow--1"></span>
+    <span class="wt-404__glow wt-404__glow--2"></span>
+  </div>
+
+  <div class="wt-container wt-404__inner">
+    <p class="wt-eyebrow wt-404__eyebrow">{{ section.settings.eyebrow | default: 'PAGE NOT FOUND' | escape }}</p>
+
+    <div class="wt-404__code-wrap" aria-hidden="true">
+      <span class="wt-404__sketch wt-404__sketch--star">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+      <span class="wt-display-title wt-404__code">404</span>
+      <span class="wt-404__sketch wt-404__sketch--heart">
+        {% render 'wantori-icons', icon: 'heart-sketch' %}
+      </span>
+    </div>
+
+    <h1 id="wt-404-heading-{{ section.id }}" class="wt-display-title wt-404__title">
+      {{ section.settings.heading | default: 'Oops — This Look Stepped Out.' | escape }}
+    </h1>
+
+    <p class="wt-404__body">
+      {{ section.settings.body | default: "The page you're looking for may have moved, sold out, or vanished into the beauty playground. Let's find your next favorite instead." | escape }}
+    </p>
+
+    <div class="wt-404__actions">
+      <a
+        href="{{ section.settings.primary_url | default: '/collections/all' }}"
+        class="wt-btn wt-btn--dark wt-404__btn"
+      >
+        {{ section.settings.primary_label | default: 'Shop Best Sellers' | escape }}
+      </a>
+      <a
+        href="{{ section.settings.secondary_url | default: routes.root_url }}"
+        class="wt-btn wt-btn--outline wt-404__btn"
+      >
+        {{ section.settings.secondary_label | default: 'Back to Home' | escape }}
+      </a>
+    </div>
+
+    {%- if section.settings.show_category_links -%}
+      <nav class="wt-404__cats" aria-label="Shop by category">
+        <a href="/pages/nails">Nails</a>
+        <span aria-hidden="true">·</span>
+        <a href="/pages/lenses">Lenses</a>
+        <span aria-hidden="true">·</span>
+        <a href="/pages/lashes">Lashes</a>
+        <span aria-hidden="true">·</span>
+        <a href="/pages/fragrance">Fragrance</a>
+        <span aria-hidden="true">·</span>
+        <a href="/blogs/editorial">Editorial</a>
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-404 {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FDF3F8 0%, #FFFFFF 68%);
+    padding-block: 72px 84px;
   }
 
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
+  .wt-404__ambient {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .wt-404__glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .wt-404__glow--1 {
+    width: 420px;
+    height: 420px;
+    left: 50%;
+    top: -160px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(232, 74, 138, 0.14) 0%, rgba(252, 228, 238, 0) 70%);
+  }
+
+  .wt-404__glow--2 {
+    width: 280px;
+    height: 280px;
+    right: 8%;
+    bottom: -90px;
+    background: radial-gradient(circle, rgba(191, 168, 232, 0.2) 0%, rgba(250, 246, 248, 0) 70%);
+  }
+
+  .wt-404__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .wt-404__eyebrow {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-404__code-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-block: 2px 4px;
+  }
+
+  .wt-404__code {
+    font-size: clamp(92px, 14vw, 154px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--color-text-primary);
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-404__sketch {
+    display: inline-flex;
+    color: var(--color-accent-pink);
+    flex-shrink: 0;
+  }
+
+  .wt-404__sketch--star {
+    align-self: flex-start;
+    margin-top: 8px;
+    transform: rotate(-14deg);
+  }
+
+  .wt-404__sketch--star svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .wt-404__sketch--heart {
+    align-self: flex-end;
+    margin-bottom: 10px;
+    transform: rotate(12deg);
+  }
+
+  .wt-404__sketch--heart svg {
+    width: 36px;
+    height: 34px;
+  }
+
+  .wt-404__title {
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.14;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-404__body {
+    margin: 0;
+    max-width: 500px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-404__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .wt-404__btn {
+    min-width: 178px;
+    min-height: 46px;
+    padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .wt-404__cats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 12px;
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+    max-width: 440px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-404__cats a {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .wt-404__cats a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  @media (max-width: 749px) {
+    .wt-404 {
+      padding-block: 48px 56px;
+    }
+
+    .wt-404__code-wrap {
+      gap: 8px;
+    }
+
+    .wt-404__sketch--star svg,
+    .wt-404__sketch--heart svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .wt-404__body {
+      font-size: 14px;
+    }
+
+    .wt-404__actions {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .wt-404__btn {
+      width: 100%;
     }
   }
-</style>
+{% endstylesheet %}
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
-</div>
+{% schema %}
+{
+  "name": "WANTORI 404 Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "PAGE NOT FOUND"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Oops — This Look Stepped Out."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description",
+      "default": "The page you're looking for may have moved, sold out, or vanished into the beauty playground. Let's find your next favorite instead."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Shop Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "Back to Home"
+    },
+    {
+      "type": "url",
+      "id": "secondary_url",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_category_links",
+      "label": "Show quick category links",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,251 +1,208 @@
-<link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'section-product-recommendations.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- liquid
+  assign limit_count = section.settings.products_to_show | default: 4 | plus: 0
+  assign heading_text = section.settings.heading | default: 'Complete the Look'
 
-<noscript>{{ 'component-card.css' | asset_url | stylesheet_tag }}</noscript>
-<noscript>{{ 'component-price.css' | asset_url | stylesheet_tag }}</noscript>
-<noscript>{{ 'section-product-recommendations.css' | asset_url | stylesheet_tag }}</noscript>
+  assign current_id_token = ',' | append: product.id | append: ','
+  assign shown_ids = current_id_token
+  assign rendered_count = 0
 
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
+  assign primary_col = nil
+  for col in product.collections
+    assign h = col.handle | downcase
+    if h != 'all' and h != 'frontpage'
+      assign primary_col = col
+      break
+    endif
+  endfor
+-%}
 
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-{%- endstyle -%}
+<section class="wt-section wt-pdp-rec" aria-labelledby="wt-rec-heading-{{ section.id }}">
+  <div class="wt-container">
+    <product-recommendations
+      class="wt-pdp-rec__host"
+      data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ limit_count }}"
+    >
+      <div class="wt-pdp-rec__head">
+        <h2 id="wt-rec-heading-{{ section.id }}" class="wt-display-title wt-pdp-rec__heading">
+          <span>{{ heading_text | escape }}</span>
+          {%- if section.settings.show_star -%}
+            <span class="wt-inline-sketch" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'star-sketch' %}
+            </span>
+          {%- endif -%}
+        </h2>
+      </div>
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <product-recommendations class="product-recommendations page-width section-{{ section.id }}-padding isolate" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}">
-    {% if recommendations.performed and recommendations.products_count > 0 %}
-      <h2 class="product-recommendations__heading {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
-      <ul class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down" role="list">
-        {% for recommendation in recommendations.products %}
-          <li class="grid__item">
-            {% render 'card-product',
-              card_product: recommendation,
-              media_aspect_ratio: section.settings.image_ratio,
-              show_secondary_image: section.settings.show_secondary_image,
-              show_vendor: section.settings.show_vendor,
-              show_rating: section.settings.show_rating
-            %}
-          </li>
-        {% endfor %}
+      <ul class="wt-pdp-rec__grid" data-wt-rec-grid>
+        {%- if recommendations.performed and recommendations.products_count > 0 -%}
+          {%- for rec_product in recommendations.products limit: limit_count -%}
+            {%- assign rec_token = ',' | append: rec_product.id | append: ',' -%}
+            {%- unless shown_ids contains rec_token -%}
+              {%- assign shown_ids = shown_ids | append: rec_product.id | append: ',' -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+              <li class="wt-pdp-rec__item">
+                {% render 'wantori-product-card',
+                  card_product: rec_product,
+                  section_id: section.id
+                %}
+              </li>
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if rendered_count < limit_count and primary_col != blank -%}
+          {%- for candidate in primary_col.products -%}
+            {%- if rendered_count >= limit_count -%}{%- break -%}{%- endif -%}
+            {%- assign token = ',' | append: candidate.id | append: ',' -%}
+            {%- unless shown_ids contains token -%}
+              {%- if candidate.available -%}
+                {%- assign shown_ids = shown_ids | append: candidate.id | append: ',' -%}
+                {%- assign rendered_count = rendered_count | plus: 1 -%}
+                <li class="wt-pdp-rec__item">
+                  {% render 'wantori-product-card',
+                    card_product: candidate,
+                    section_id: section.id
+                  %}
+                </li>
+              {%- endif -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if rendered_count < limit_count and collections['all'] != blank -%}
+          {%- for candidate in collections['all'].products -%}
+            {%- if rendered_count >= limit_count -%}{%- break -%}{%- endif -%}
+            {%- assign token = ',' | append: candidate.id | append: ',' -%}
+            {%- unless shown_ids contains token -%}
+              {%- if candidate.available -%}
+                {%- assign shown_ids = shown_ids | append: candidate.id | append: ',' -%}
+                {%- assign rendered_count = rendered_count | plus: 1 -%}
+                <li class="wt-pdp-rec__item">
+                  {% render 'wantori-product-card',
+                    card_product: candidate,
+                    section_id: section.id
+                  %}
+                </li>
+              {%- endif -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
       </ul>
-    {% endif %}
-  </product-recommendations>
-</div>
+    </product-recommendations>
+  </div>
+</section>
 
 {% javascript %}
-  class ProductRecommendations extends HTMLElement {
-    constructor() {
-      super();
+  if (!customElements.get('product-recommendations')) {
+    class ProductRecommendations extends HTMLElement {
+      constructor() {
+        super();
+        const handleIntersection = (entries, observer) => {
+          if (!entries[0].isIntersecting) return;
+          observer.unobserve(this);
 
-      const handleIntersection = (entries, observer) => {
-        if (!entries[0].isIntersecting) return;
-        observer.unobserve(this);
+          fetch(this.dataset.url)
+            .then((response) => (response.ok ? response.text() : ''))
+            .then((text) => {
+              if (!text) return;
+              const doc = new DOMParser().parseFromString(text, 'text/html');
+              const incomingGrid = doc.querySelector('[data-wt-rec-grid]');
+              const currentGrid = this.querySelector('[data-wt-rec-grid]');
+              if (incomingGrid && currentGrid && incomingGrid.querySelectorAll('.wt-pdp-rec__item').length > 0) {
+                currentGrid.innerHTML = incomingGrid.innerHTML;
+              }
+            })
+            .catch(() => {});
+        };
 
-        fetch(this.dataset.url)
-          .then(response => response.text())
-          .then(text => {
-            const html = document.createElement('div');
-            html.innerHTML = text;
-            const recommendations = html.querySelector('product-recommendations');
-
-            if (recommendations && recommendations.innerHTML.trim().length) {
-              this.innerHTML = recommendations.innerHTML;
-            }
-
-            if (html.querySelector('.grid__item')) {
-              this.classList.add('product-recommendations--loaded');
-            }
-          })
-          .catch(e => {
-            console.error(e);
-          });
+        new IntersectionObserver(handleIntersection, { rootMargin: '0px 0px 240px 0px' }).observe(this);
       }
+    }
+    customElements.define('product-recommendations', ProductRecommendations);
+  }
+{% endjavascript %}
 
-      new IntersectionObserver(handleIntersection.bind(this), {rootMargin: '0px 0px 200px 0px'}).observe(this);
+{% stylesheet %}
+  .wt-pdp-rec {
+    background-color: var(--color-bg-primary);
+    padding-block: 6px 40px;
+  }
+
+  .wt-pdp-rec__host {
+    display: block;
+  }
+
+  .wt-pdp-rec__head {
+    margin-bottom: 18px;
+  }
+
+  .wt-pdp-rec__heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(26px, 2.5vw, 34px);
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-pdp-rec__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wt-pdp-rec__item {
+    min-width: 0;
+  }
+
+  @media (max-width: 989px) {
+    .wt-pdp-rec__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 14px;
     }
   }
 
-  customElements.define('product-recommendations', ProductRecommendations);
-{% endjavascript %}
+  @media (max-width: 749px) {
+    .wt-pdp-rec {
+      padding-block: 4px 28px;
+    }
+
+    .wt-pdp-rec__grid {
+      gap: 16px 12px;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:sections.product-recommendations.name",
+  "name": "Complete the Look",
   "tag": "section",
   "class": "section",
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:sections.product-recommendations.settings.paragraph__1.content"
-    },
-    {
       "type": "text",
       "id": "heading",
-      "default": "You may also like",
-      "label": "t:sections.product-recommendations.settings.heading.label"
+      "default": "Complete the Look",
+      "label": "Heading"
     },
     {
-      "type": "select",
-      "id": "heading_size",
-      "options": [
-        {
-          "value": "h2",
-          "label": "t:sections.all.heading_size.options__1.label"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.all.heading_size.options__2.label"
-        },
-        {
-          "value": "h0",
-          "label": "t:sections.all.heading_size.options__3.label"
-        }
-      ],
-      "default": "h1",
-      "label": "t:sections.all.heading_size.label"
+      "type": "checkbox",
+      "id": "show_star",
+      "default": true,
+      "label": "Show pink sketch star"
     },
     {
       "type": "range",
       "id": "products_to_show",
       "min": 2,
-      "max": 10,
+      "max": 8,
       "step": 1,
       "default": 4,
-      "label": "t:sections.product-recommendations.settings.products_to_show.label"
-    },
-    {
-      "type": "range",
-      "id": "columns_desktop",
-      "min": 1,
-      "max": 5,
-      "step": 1,
-      "default": 4,
-      "label": "t:sections.product-recommendations.settings.columns_desktop.label"
-    },
-    {
-      "type": "select",
-      "id": "color_scheme",
-      "options": [
-        {
-          "value": "accent-1",
-          "label": "t:sections.all.colors.accent_1.label"
-        },
-        {
-          "value": "accent-2",
-          "label": "t:sections.all.colors.accent_2.label"
-        },
-        {
-          "value": "background-1",
-          "label": "t:sections.all.colors.background_1.label"
-        },
-        {
-          "value": "background-2",
-          "label": "t:sections.all.colors.background_2.label"
-        },
-        {
-          "value": "inverse",
-          "label": "t:sections.all.colors.inverse.label"
-        }
-      ],
-      "default": "background-1",
-      "label": "t:sections.all.colors.label",
-      "info": "t:sections.all.colors.has_cards_info"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.product-recommendations.settings.header__2.content"
-    },
-    {
-      "type": "select",
-      "id": "image_ratio",
-      "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.product-recommendations.settings.image_ratio.options__1.label"
-        },
-        {
-          "value": "portrait",
-          "label": "t:sections.product-recommendations.settings.image_ratio.options__2.label"
-        },
-        {
-          "value": "square",
-          "label": "t:sections.product-recommendations.settings.image_ratio.options__3.label"
-        }
-      ],
-      "default": "adapt",
-      "label": "t:sections.product-recommendations.settings.image_ratio.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_secondary_image",
-      "default": false,
-      "label": "t:sections.product-recommendations.settings.show_secondary_image.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_vendor",
-      "default": false,
-      "label": "t:sections.product-recommendations.settings.show_vendor.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_rating",
-      "default": false,
-      "label": "t:sections.product-recommendations.settings.show_rating.label",
-      "info": "t:sections.product-recommendations.settings.show_rating.info"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.product-recommendations.settings.header_mobile.content"
-    },
-    {
-      "type": "select",
-      "id": "columns_mobile",
-      "default": "2",
-      "label": "t:sections.product-recommendations.settings.columns_mobile.label",
-      "options": [
-        {
-          "value": "1",
-          "label": "t:sections.product-recommendations.settings.columns_mobile.options__1.label"
-        },
-        {
-          "value": "2",
-          "label": "t:sections.product-recommendations.settings.columns_mobile.options__2.label"
-        }
-      ]
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
+      "label": "Products to show"
     }
   ]
 }

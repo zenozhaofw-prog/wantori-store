@@ -1,61 +1,389 @@
-<link rel="stylesheet" href="{{ 'section-main-page.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- liquid
+  assign page_heading = page.title | default: 'Information'
+  assign page_subtitle = section.settings.subtitle
+  if page_subtitle == blank and page.metafields.custom.subtitle != blank
+    assign page_subtitle = page.metafields.custom.subtitle.value | default: page.metafields.custom.subtitle
+  endif
+-%}
 
-<noscript>{{ 'section-main-page.css' | asset_url | stylesheet_tag }}</noscript>
-<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+<article class="wt-section wt-info-page" aria-labelledby="wt-info-title-{{ section.id }}">
+  <header class="wt-info-page__hero">
+    <div class="wt-info-page__ambient" aria-hidden="true">
+      <span class="wt-info-page__glow wt-info-page__glow--1"></span>
+      <span class="wt-info-page__glow wt-info-page__glow--2"></span>
+      <span class="wt-info-page__sparkle">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+    </div>
 
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    <div class="wt-container wt-info-page__hero-inner">
+      <nav class="wt-info-page__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ page_heading | escape }}</span>
+      </nav>
+
+      <h1 id="wt-info-title-{{ section.id }}" class="wt-display-title wt-info-page__title">
+        <span>{{ page_heading | escape }}</span>
+        {%- if section.settings.show_heart -%}
+          <span class="wt-inline-sketch wt-info-page__heart" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        {%- endif -%}
+      </h1>
+
+      {%- if page_subtitle != blank -%}
+        <p class="wt-info-page__subtitle">{{ page_subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <div class="wt-container wt-info-page__main">
+    <div class="wt-info-page__body rte">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <p class="wt-info-page__empty">
+          Information for this page is being updated. Need immediate help?
+          <a href="/pages/contact">Contact our customer care team</a> or browse our
+          <a href="/pages/faq">FAQs</a>.
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ page_heading | json }},
+        "item": {{ request.origin | append: page.url | json }}
+      }
+    ]
+  }
+</script>
+
+{% stylesheet %}
+  .wt-info-page {
+    background-color: var(--color-bg-primary);
   }
 
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
+  .wt-info-page__hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, #FDF2F7 0%, #FAF0F5 58%, #F4E2EB 100%);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 28px 32px;
+  }
+
+  .wt-info-page__ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .wt-info-page__glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .wt-info-page__glow--1 {
+    width: 320px;
+    height: 320px;
+    right: -40px;
+    top: -110px;
+    background: radial-gradient(circle, rgba(232, 74, 138, 0.14) 0%, rgba(252, 228, 238, 0) 70%);
+  }
+
+  .wt-info-page__glow--2 {
+    width: 210px;
+    height: 210px;
+    right: 16%;
+    bottom: -95px;
+    background: radial-gradient(circle, rgba(191, 168, 232, 0.2) 0%, rgba(250, 246, 248, 0) 70%);
+  }
+
+  .wt-info-page__sparkle {
+    position: absolute;
+    right: max(6%, 44px);
+    top: 24%;
+    color: rgba(232, 74, 138, 0.28);
+    transform: rotate(12deg);
+  }
+
+  .wt-info-page__sparkle svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wt-info-page__hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wt-info-page__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-info-page__breadcrumb a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .wt-info-page__breadcrumb a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-info-page__title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(32px, 3.8vw, 46px);
+    line-height: 1.08;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-info-page__heart svg {
+    width: 26px;
+    height: 24px;
+  }
+
+  .wt-info-page__subtitle {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    max-width: 640px;
+  }
+
+  .wt-info-page__main {
+    padding-block: 42px 54px;
+  }
+
+  /* 760px Centered Editorial Reading Column */
+  .wt-info-page__body {
+    max-width: 760px;
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+    font-family: var(--font-body);
+    font-size: 15.5px;
+    line-height: 1.76;
+    color: #242223;
+    overflow-wrap: break-word;
+  }
+
+  .wt-info-page__body > * + * {
+    margin-top: 1.15em;
+  }
+
+  .wt-info-page__body p {
+    margin-block: 0;
+  }
+
+  .wt-info-page__body h2,
+  .wt-info-page__body h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.18;
+    margin-top: 1.75em;
+    margin-bottom: 0.55em;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-info-page__body h2 {
+    font-size: clamp(23px, 2.4vw, 30px);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 6px;
+  }
+
+  .wt-info-page__body h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 88px;
+    height: 3px;
+    border-radius: 999px;
+    background-color: rgba(232, 74, 138, 0.45);
+  }
+
+  .wt-info-page__body h3 {
+    font-size: clamp(19px, 2vw, 23px);
+  }
+
+  .wt-info-page__body ul,
+  .wt-info-page__body ol {
+    padding-left: 1.45em;
+    margin-block: 0;
+  }
+
+  .wt-info-page__body li + li {
+    margin-top: 0.45em;
+  }
+
+  .wt-info-page__body a {
+    color: var(--color-accent-pink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .wt-info-page__body a:hover {
+    color: var(--color-accent-pink-hover);
+  }
+
+  .wt-info-page__body blockquote {
+    margin: 1.8em 0;
+    padding: 8px 0 8px 20px;
+    border-left: 3.5px solid var(--color-accent-pink);
+    background-color: var(--color-bg-soft);
+    border-radius: 0 10px 10px 0;
+    padding-right: 18px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(18px, 2.1vw, 23px);
+    line-height: 1.42;
+    color: var(--color-text-primary);
+  }
+
+  .wt-info-page__body table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+  }
+
+  .wt-info-page__body thead {
+    background-color: var(--color-bg-soft);
+  }
+
+  .wt-info-page__body th,
+  .wt-info-page__body td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+  }
+
+  .wt-info-page__body th {
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .wt-info-page__body tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .wt-info-page__body hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin-block: 2em;
+  }
+
+  .wt-info-page__body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+
+  .wt-info-page__empty {
+    padding: 24px 22px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 749px) {
+    .wt-info-page__hero {
+      padding-block: 22px 24px;
+    }
+
+    .wt-info-page__title {
+      font-size: 30px;
+      gap: 7px;
+    }
+
+    .wt-info-page__heart svg {
+      width: 22px;
+      height: 20px;
+    }
+
+    .wt-info-page__sparkle {
+      right: 16px;
+      top: 16px;
+    }
+
+    .wt-info-page__sparkle svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .wt-info-page__main {
+      padding-block: 28px 36px;
+    }
+
+    .wt-info-page__body {
+      font-size: 14.5px;
+      line-height: 1.7;
     }
   }
-{%- endstyle -%}
-
-<div class="page-width page-width--narrow section-{{ section.id }}-padding">
-  <h1 class="main-page-title page-title h0">
-    {{ page.title | escape }}
-  </h1>
-  <div class="rte">
-    {{ page.content }}
-  </div>
-</div>
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:sections.main-page.name",
+  "name": "WANTORI Info Page",
   "tag": "section",
   "class": "section",
   "settings": [
     {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "type": "checkbox",
+      "id": "show_heart",
+      "default": true,
+      "label": "Show pink sketch heart"
     },
     {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
+      "type": "text",
+      "id": "subtitle",
+      "label": "Optional header subtitle"
     }
   ]
 }

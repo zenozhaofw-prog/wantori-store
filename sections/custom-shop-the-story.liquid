@@ -1,0 +1,157 @@
+{%- liquid
+  assign source_products = nil
+  if section.settings.products != blank and section.settings.products.count > 0
+    assign source_products = section.settings.products
+  elsif section.settings.collection != blank and section.settings.collection.products.size > 0
+    assign source_products = section.settings.collection.products
+  elsif collections['all'] != blank and collections['all'].products.size > 0
+    assign source_products = collections['all'].products
+  endif
+
+  assign rendered = 0
+-%}
+
+{%- if section.settings.enable_section and source_products != blank -%}
+  {%- capture story_cards_html -%}
+    {%- for item in source_products -%}
+      {%- if rendered >= 3 -%}{%- break -%}{%- endif -%}
+      {%- if item.available -%}
+        {%- assign rendered = rendered | plus: 1 -%}
+        <li class="wt-story-shop__item">
+          {% render 'wantori-product-card',
+            card_product: item,
+            section_id: section.id
+          %}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if rendered > 0 -%}
+    <section class="wt-section wt-story-shop" aria-labelledby="wt-story-shop-title-{{ section.id }}">
+      <div class="wt-container">
+        <div class="wt-story-shop__box">
+          <h2 id="wt-story-shop-title-{{ section.id }}" class="wt-display-title wt-story-shop__heading">
+            <span>{{ section.settings.heading | default: 'Shop the Story' | escape }}</span>
+            {%- if section.settings.show_heart -%}
+              <span class="wt-inline-sketch" aria-hidden="true">
+                {% render 'wantori-icons', icon: 'heart-sketch' %}
+              </span>
+            {%- endif -%}
+          </h2>
+
+          <ul class="wt-story-shop__grid">
+            {{ story_cards_html }}
+          </ul>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .wt-story-shop {
+    background-color: var(--color-bg-primary);
+    padding-block: 4px 30px;
+  }
+
+  .wt-story-shop__box {
+    background-color: var(--color-bg-soft);
+    border: 1px solid #F1E3EB;
+    border-radius: 16px;
+    padding: 24px 28px 28px;
+  }
+
+  .wt-story-shop__heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(24px, 2.4vw, 30px);
+    margin-bottom: 18px;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-story-shop__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wt-story-shop__item {
+    min-width: 0;
+  }
+
+  .wt-story-shop__item .wt-product-card {
+    background-color: transparent;
+  }
+
+  @media (max-width: 989px) {
+    .wt-story-shop__box {
+      padding: 20px 18px 22px;
+    }
+
+    .wt-story-shop__grid {
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-story-shop__box {
+      padding: 18px 14px 20px;
+    }
+
+    .wt-story-shop__grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Shop the Story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "default": true,
+      "label": "Show Shop the Story"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Shop the Story",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heart",
+      "default": true,
+      "label": "Show pink sketch heart"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "limit": 3,
+      "label": "Featured products (optional)"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Fallback collection (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the Story"
+    }
+  ]
+}
+{% endschema %}

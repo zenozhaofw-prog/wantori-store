@@ -84,7 +84,10 @@ body {
 .wt-footer summary:focus-visible,
 .wt-section a:focus-visible,
 .wt-section button:focus-visible,
-.wt-section input:focus-visible {
+.wt-section summary:focus-visible,
+.wt-section input:focus-visible,
+.wt-section textarea:focus-visible,
+.wt-section select:focus-visible {
   outline: 2px solid var(--color-accent-pink);
   outline-offset: 2px;
 }
@@ -170,6 +173,18 @@ body {
 .wt-btn--pink:hover {
   background-color: var(--color-accent-pink-hover);
   border-color: var(--color-accent-pink-hover);
+  color: #FFFFFF;
+}
+
+.wt-btn--outline {
+  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.wt-btn--outline:hover {
+  background-color: var(--color-bg-dark);
+  border-color: var(--color-bg-dark);
   color: #FFFFFF;
 }
 

@@ -1,0 +1,716 @@
+{%- liquid
+  assign banner_title = section.settings.heading | default: page.title
+  assign crumb_label = section.settings.breadcrumb_label | default: banner_title
+  assign crumb_url = page.url | default: request.path
+  assign is_dark = false
+  if section.settings.banner_style == 'editorial_dark'
+    assign is_dark = true
+  endif
+  assign is_compact = section.settings.compact_height
+-%}
+
+<section
+  class="wt-section wt-page-hero{% if is_dark %} wt-page-hero--editorial-dark{% endif %}{% if is_compact %} wt-page-hero--compact{% endif %}"
+  aria-labelledby="wt-page-hero-title-{{ section.id }}"
+>
+  {%- if is_dark -%}
+    <div class="wt-page-hero__dark-ambient" aria-hidden="true">
+      <span class="wt-page-hero__dark-light"></span>
+      {%- unless section.settings.show_film_frame -%}
+        <span class="wt-page-hero__dark-corner wt-page-hero__dark-corner--tr"></span>
+        <span class="wt-page-hero__dark-corner wt-page-hero__dark-corner--br"></span>
+        <span class="wt-page-hero__dark-star">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+      {%- endunless -%}
+    </div>
+  {%- else -%}
+    <div class="wt-page-hero__ambient" aria-hidden="true">
+      <span class="wt-page-hero__glow wt-page-hero__glow--1"></span>
+      <span class="wt-page-hero__glow wt-page-hero__glow--2"></span>
+      <span class="wt-page-hero__sparkle">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+    </div>
+  {%- endif -%}
+
+  <div class="wt-container wt-page-hero__inner{% if is_dark and section.settings.show_film_frame %} wt-page-hero__inner--split{% endif %}">
+    <div class="wt-page-hero__content">
+      <nav class="wt-page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ crumb_label | escape }}</span>
+      </nav>
+
+      {%- if is_dark and section.settings.tape_label != blank -%}
+        <div class="wt-page-hero__tape-row">
+          <span class="wt-page-hero__tape">{{ section.settings.tape_label | escape }}</span>
+        </div>
+      {%- endif -%}
+
+      <h1 id="wt-page-hero-title-{{ section.id }}" class="wt-display-title wt-page-hero__title">
+        <span>{{ banner_title | escape }}</span>
+        {%- if section.settings.accent_icon == 'heart' -%}
+          <span class="wt-inline-sketch wt-page-hero__sketch" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        {%- elsif section.settings.accent_icon == 'star' -%}
+          <span class="wt-inline-sketch wt-page-hero__sketch" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'star-sketch' %}
+          </span>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="wt-page-hero__subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <nav class="wt-page-hero__pills" aria-label="Page sections">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.label != blank -%}
+              <a
+                href="{{ block.settings.url | default: '#' }}"
+                class="wt-page-pill{% if forloop.first and section.settings.highlight_first_pill %} is-accent{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label | escape }}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+
+    {%- if is_dark and section.settings.show_film_frame -%}
+      <div class="wt-page-hero__film-wrap" aria-hidden="true">
+        <div class="wt-page-hero__film">
+          {%- if section.settings.film_image != blank -%}
+            {{
+              section.settings.film_image
+              | image_url: width: 520
+              | image_tag:
+                class: 'wt-page-hero__film-img',
+                widths: '240, 400, 520',
+                sizes: '200px',
+                fetchpriority: 'high',
+                loading: 'eager',
+                alt: section.settings.film_image.alt | default: banner_title
+            }}
+          {%- else -%}
+            <div class="wt-page-hero__film-ph">
+              <span class="wt-page-hero__film-brand">WANTORI®</span>
+              <span class="wt-page-hero__film-cap">{{ section.settings.film_caption | default: 'B&W STUDIO FRAME' | escape }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <span class="wt-inline-sketch wt-page-hero__film-star">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ crumb_label | json }},
+        "item": {{ request.origin | append: crumb_url | json }}
+      }
+    ]
+  }
+</script>
+
+{% stylesheet %}
+  /* Default Soft Blush Style (Preserved 100% for FAQs & other blush pages) */
+  .wt-page-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, #FDF2F7 0%, #FAF0F5 58%, #F4E2EB 100%);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 28px 32px;
+  }
+
+  .wt-page-hero__ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .wt-page-hero__glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .wt-page-hero__glow--1 {
+    width: 340px;
+    height: 340px;
+    right: -40px;
+    top: -115px;
+    background: radial-gradient(circle, rgba(232, 74, 138, 0.14) 0%, rgba(252, 228, 238, 0) 70%);
+  }
+
+  .wt-page-hero__glow--2 {
+    width: 220px;
+    height: 220px;
+    right: 16%;
+    bottom: -95px;
+    background: radial-gradient(circle, rgba(191, 168, 232, 0.2) 0%, rgba(250, 246, 248, 0) 70%);
+  }
+
+  .wt-page-hero__sparkle {
+    position: absolute;
+    right: max(6%, 44px);
+    top: 24%;
+    color: rgba(232, 74, 138, 0.28);
+    transform: rotate(12deg);
+  }
+
+  .wt-page-hero__sparkle svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .wt-page-hero__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .wt-page-hero__inner--split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .wt-page-hero__content {
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .wt-page-hero__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-page-hero__breadcrumb a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .wt-page-hero__breadcrumb a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-page-hero__title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(32px, 3.8vw, 48px);
+    line-height: 1.08;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-page-hero__sketch svg {
+    width: 28px;
+    height: 26px;
+  }
+
+  .wt-page-hero__subtitle {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    max-width: 650px;
+  }
+
+  .wt-page-hero__pills {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .wt-page-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid #EADCE3;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wt-page-pill:hover {
+    border-color: var(--color-accent-pink);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-page-pill.is-accent {
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+    color: #FFFFFF;
+  }
+
+  .wt-page-pill.is-accent:hover {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    color: #FFFFFF;
+  }
+
+  /* ========================================================================
+     Editorial Dark Magazine Variant (06 Editorial Black-White-Hot-Pink)
+     ======================================================================== */
+  .wt-page-hero--editorial-dark {
+    background: #111111;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-block: 40px 44px;
+    color: #FFFFFF;
+  }
+
+  .wt-page-hero--editorial-dark.wt-page-hero--compact {
+    padding-block: 24px 28px;
+  }
+
+  .wt-page-hero__dark-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .wt-page-hero__dark-light {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 74% 38%, rgba(233, 30, 99, 0.14) 0%, rgba(17, 17, 17, 0) 44%),
+      radial-gradient(circle at 22% 15%, rgba(255, 255, 255, 0.06) 0%, rgba(17, 17, 17, 0) 48%);
+  }
+
+  .wt-page-hero__dark-corner {
+    position: absolute;
+    right: max(4%, 28px);
+    width: 20px;
+    height: 20px;
+    border-color: rgba(233, 30, 99, 0.78);
+    border-style: solid;
+  }
+
+  .wt-page-hero__dark-corner--tr {
+    top: 20px;
+    border-width: 1.5px 1.5px 0 0;
+  }
+
+  .wt-page-hero__dark-corner--br {
+    bottom: 20px;
+    border-width: 0 1.5px 1.5px 0;
+  }
+
+  .wt-page-hero__dark-star {
+    position: absolute;
+    right: max(7%, 56px);
+    top: 50%;
+    transform: translateY(-50%) rotate(12deg);
+    color: #E91E63;
+    opacity: 0.9;
+  }
+
+  .wt-page-hero__dark-star svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .wt-page-hero--editorial-dark .wt-page-hero__breadcrumb {
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .wt-page-hero--editorial-dark .wt-page-hero__breadcrumb a {
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .wt-page-hero--editorial-dark .wt-page-hero__breadcrumb a:hover {
+    color: #F58CB6;
+  }
+
+  .wt-page-hero__tape-row {
+    margin-top: 2px;
+  }
+
+  .wt-page-hero__tape {
+    display: inline-block;
+    padding: 4px 15px;
+    border-radius: 2px;
+    background-color: #E91E63;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .wt-page-hero--editorial-dark .wt-display-title.wt-page-hero__title,
+  .wt-page-hero--editorial-dark .wt-page-hero__title > span:not(.wt-inline-sketch) {
+    color: #FFFFFF;
+  }
+
+  .wt-page-hero--editorial-dark .wt-display-title.wt-page-hero__title {
+    font-size: clamp(36px, 4.4vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+
+  .wt-page-hero--editorial-dark.wt-page-hero--compact .wt-display-title.wt-page-hero__title {
+    font-size: clamp(32px, 3.6vw, 44px);
+  }
+
+  .wt-page-hero--editorial-dark .wt-page-hero__title .wt-page-hero__sketch {
+    color: #E91E63;
+  }
+
+  .wt-page-hero--editorial-dark .wt-page-hero__sketch svg {
+    width: 32px;
+    height: 30px;
+  }
+
+  .wt-page-hero--editorial-dark .wt-page-hero__subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    line-height: 1.58;
+    max-width: 580px;
+  }
+
+  .wt-page-hero--editorial-dark.wt-page-hero--compact .wt-page-hero__subtitle {
+    font-size: 14px;
+  }
+
+  /* 35mm B&W Film Strip Frame (matching 06 Editorial Cover) */
+  .wt-page-hero__film-wrap {
+    position: relative;
+    flex-shrink: 0;
+    padding: 6px 14px;
+  }
+
+  .wt-page-hero__film {
+    position: relative;
+    width: 196px;
+    height: 256px;
+    background-color: #161616;
+    padding: 13px 22px;
+    transform: rotate(-4.5deg);
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .wt-page-hero__film::before,
+  .wt-page-hero__film::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    width: 9px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #FFFFFF 0px,
+      #FFFFFF 8px,
+      transparent 8px,
+      transparent 18px
+    );
+    opacity: 0.86;
+  }
+
+  .wt-page-hero__film::before {
+    left: 6px;
+  }
+
+  .wt-page-hero__film::after {
+    right: 6px;
+  }
+
+  .wt-page-hero__film-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.1);
+  }
+
+  .wt-page-hero__film-ph {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #343434 0%, #1B1B1B 62%, #101010 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wt-page-hero__film-brand {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.06em;
+  }
+
+  .wt-page-hero__film-cap {
+    font-family: var(--font-body);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .wt-page-hero__film-star {
+    position: absolute;
+    left: -14px;
+    bottom: 16px;
+    z-index: 3;
+    color: #E91E63;
+  }
+
+  .wt-page-hero__film-star svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  @media (max-width: 989px) {
+    .wt-page-hero__film-wrap {
+      display: none;
+    }
+
+    .wt-page-hero--editorial-dark {
+      padding-block: 30px 34px;
+    }
+
+    .wt-page-hero--editorial-dark.wt-page-hero--compact {
+      padding-block: 22px 24px;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-page-hero {
+      padding-block: 22px 24px;
+    }
+
+    .wt-page-hero__title {
+      font-size: 30px;
+      gap: 7px;
+    }
+
+    .wt-page-hero--editorial-dark .wt-display-title.wt-page-hero__title {
+      font-size: 34px;
+    }
+
+    .wt-page-hero--editorial-dark.wt-page-hero--compact .wt-display-title.wt-page-hero__title {
+      font-size: 30px;
+    }
+
+    .wt-page-hero__sketch svg {
+      width: 22px;
+      height: 20px;
+    }
+
+    .wt-page-hero--editorial-dark .wt-page-hero__sketch svg {
+      width: 24px;
+      height: 22px;
+    }
+
+    .wt-page-hero__subtitle {
+      font-size: 13.5px;
+    }
+
+    .wt-page-hero__pills {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    .wt-page-hero__pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wt-page-hero__sparkle {
+      right: 16px;
+      top: 16px;
+    }
+
+    .wt-page-hero__sparkle svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .wt-page-hero__dark-corner {
+      right: 14px;
+      width: 14px;
+      height: 14px;
+    }
+
+    .wt-page-hero__dark-star {
+      right: 18px;
+      top: 22px;
+      transform: rotate(12deg);
+    }
+
+    .wt-page-hero__dark-star svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Page Header Banner",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "banner_style",
+      "label": "Visual style",
+      "default": "blush",
+      "options": [
+        { "value": "blush", "label": "Soft blush pink" },
+        { "value": "editorial_dark", "label": "Editorial dark magazine" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "compact_height",
+      "label": "Compact height (dark mode)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Breadcrumb label (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tape_label",
+      "label": "Tilted pink tape label (dark mode)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (defaults to page title)"
+    },
+    {
+      "type": "select",
+      "id": "accent_icon",
+      "label": "Heading sketch icon",
+      "default": "heart",
+      "options": [
+        { "value": "heart", "label": "Pink sketch heart" },
+        { "value": "star", "label": "Pink sketch star" },
+        { "value": "none", "label": "None" }
+      ]
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Slogan or short intro"
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight_first_pill",
+      "label": "Highlight first anchor pill",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Editorial dark right frame"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_film_frame",
+      "label": "Show B&W film frame",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "film_image",
+      "label": "B&W film frame photo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "film_caption",
+      "label": "Film frame placeholder caption",
+      "default": "B&W STUDIO FRAME"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "anchor_pill",
+      "name": "Anchor pill",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Orders & Shipping"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "label": "Anchor or URL (e.g. #faq-orders)",
+          "default": "#faq-orders"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Header Banner"
+    }
+  ]
+}
+{% endschema %}

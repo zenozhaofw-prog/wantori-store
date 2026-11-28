@@ -1,10 +1,34 @@
 {
   "sections": {
     "main": {
-      "type": "main-404"
+      "type": "main-404",
+      "settings": {
+        "eyebrow": "PAGE NOT FOUND",
+        "heading": "Oops — This Look Stepped Out.",
+        "body": "The page you're looking for may have moved, sold out, or vanished into the beauty playground. Let's find your next favorite instead.",
+        "primary_label": "Shop Best Sellers",
+        "primary_url": "/collections/all",
+        "secondary_label": "Back to Home",
+        "secondary_url": "/",
+        "show_category_links": true
+      }
+    },
+    "newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "A Little More Play?",
+        "body": "Get first looks, fresh edits, beauty notes and a little something special for your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
+        "tag_value": "newsletter,404",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "newsletter"
   ]
 }

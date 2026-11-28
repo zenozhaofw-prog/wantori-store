@@ -1,0 +1,428 @@
+{%- liquid
+  assign category_blocks = section.blocks | where: 'type', 'category'
+  assign faq_items = section.blocks | where: 'type', 'faq_item'
+-%}
+
+<div class="wt-section wt-faq-center">
+  <div class="wt-container">
+    <div class="wt-faq-center__wrap">
+      {%- for cat in category_blocks -%}
+        {%- liquid
+          assign cat_id = cat.settings.anchor_id | default: cat.settings.title | handleize
+          assign heading_id = 'wt-faq-cat-' | append: section.id | append: '-' | append: forloop.index
+          assign has_matches = false
+          for item in faq_items
+            assign item_cat = item.settings.category_id | handleize
+            if item_cat == cat_id
+              assign has_matches = true
+              break
+            endif
+          endfor
+        -%}
+        {%- if has_matches -%}
+          <section
+            id="{{ cat_id }}"
+            class="wt-faq-group"
+            aria-labelledby="{{ heading_id }}"
+            {{ cat.shopify_attributes }}
+          >
+            <div class="wt-faq-group__head">
+              <h2 id="{{ heading_id }}" class="wt-display-title wt-faq-group__title">
+                {{ cat.settings.title | escape }}
+              </h2>
+              {%- if cat.settings.subtitle != blank -%}
+                <p class="wt-faq-group__sub">{{ cat.settings.subtitle | escape }}</p>
+              {%- endif -%}
+            </div>
+            <div class="wt-faq-group__list">
+              {%- for item in faq_items -%}
+                {%- assign item_cat = item.settings.category_id | handleize -%}
+                {%- if item_cat == cat_id -%}
+                  <details class="wt-faq-row" {{ item.shopify_attributes }}>
+                    <summary class="wt-faq-row__summary">
+                      <span class="wt-faq-row__question">{{ item.settings.question | escape }}</span>
+                      <span class="wt-faq-row__icon" aria-hidden="true">+</span>
+                    </summary>
+                    <div class="wt-faq-row__answer">
+                      <p>{{ item.settings.answer | escape }}</p>
+                    </div>
+                  </details>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </section>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if category_blocks.size == 0 and faq_items.size > 0 -%}
+        <section class="wt-faq-group" aria-label="Frequently Asked Questions">
+          <div class="wt-faq-group__list">
+            {%- for item in faq_items -%}
+              <details class="wt-faq-row" {{ item.shopify_attributes }}>
+                <summary class="wt-faq-row__summary">
+                  <span class="wt-faq-row__question">{{ item.settings.question | escape }}</span>
+                  <span class="wt-faq-row__icon" aria-hidden="true">+</span>
+                </summary>
+                <div class="wt-faq-row__answer">
+                  <p>{{ item.settings.answer | escape }}</p>
+                </div>
+              </details>
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_contact_cta -%}
+      <aside class="wt-faq-cta" aria-labelledby="wt-faq-cta-title-{{ section.id }}">
+        <div class="wt-faq-cta__left">
+          <span class="wt-faq-cta__icon" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'headset' %}
+          </span>
+          <div>
+            <h2 id="wt-faq-cta-title-{{ section.id }}" class="wt-display-title wt-faq-cta__title">
+              {{ section.settings.cta_heading | default: 'Still Have Questions?' | escape }}
+            </h2>
+            {%- if section.settings.cta_body != blank -%}
+              <p class="wt-faq-cta__body">{{ section.settings.cta_body | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+        <a
+          href="{{ section.settings.cta_url | default: '/pages/contact' }}"
+          class="wt-btn wt-btn--dark wt-faq-cta__btn"
+        >
+          {{ section.settings.cta_label | default: 'Contact Us →' | escape }}
+        </a>
+      </aside>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if faq_items.size > 0 -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for item in faq_items -%}
+        {
+          "@type": "Question",
+          "name": {{ item.settings.question | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.settings.answer | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .wt-faq-center {
+    background-color: var(--color-bg-primary);
+    padding-block: 40px 52px;
+  }
+
+  .wt-faq-center__wrap {
+    max-width: 900px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+  }
+
+  .wt-faq-group {
+    scroll-margin-top: 96px;
+  }
+
+  .wt-faq-group__head {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wt-faq-group__title {
+    font-size: clamp(24px, 2.5vw, 31px);
+    line-height: 1.14;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-faq-group__sub {
+    margin: 5px 0 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  /* Frameless Thin-Line Native <details>/<summary> Accordion */
+  .wt-faq-group__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wt-faq-row {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wt-faq-row__summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 2px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    transition: color 0.18s ease;
+  }
+
+  .wt-faq-row__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .wt-faq-row__summary:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-faq-row__question {
+    min-width: 0;
+  }
+
+  .wt-faq-row__icon {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-text-primary);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .wt-faq-row[open] .wt-faq-row__icon {
+    transform: rotate(45deg);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-faq-row::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .wt-faq-row:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-faq-row::details-content {
+      transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .wt-faq-row__answer {
+    padding: 0 2px 18px;
+  }
+
+  .wt-faq-row__answer p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: var(--color-text-secondary);
+    max-width: 78ch;
+  }
+
+  /* Bottom Soft-Pink "Still Have Questions?" CTA Bar */
+  .wt-faq-cta {
+    max-width: 900px;
+    margin: 44px auto 0;
+    padding: 24px 28px;
+    border-radius: var(--radius-card);
+    background: linear-gradient(95deg, #FDF2F7 0%, #FAF0F5 60%, #F5E5EE 100%);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .wt-faq-cta__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .wt-faq-cta__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-pink);
+    flex-shrink: 0;
+  }
+
+  .wt-faq-cta__title {
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.15;
+    margin-bottom: 4px;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-faq-cta__body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-faq-cta__btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 749px) {
+    .wt-faq-center {
+      padding-block: 28px 36px;
+    }
+
+    .wt-faq-center__wrap {
+      gap: 32px;
+    }
+
+    .wt-faq-row__summary {
+      font-size: 14.5px;
+      padding: 14px 0;
+    }
+
+    .wt-faq-row__answer p {
+      font-size: 14px;
+    }
+
+    .wt-faq-cta {
+      margin-top: 32px;
+      padding: 20px 18px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    .wt-faq-cta__btn {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "FAQ Help Center",
+  "class": "section",
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Bottom contact CTA strip"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_cta",
+      "label": "Show Still Have Questions bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "CTA heading",
+      "default": "Still Have Questions?"
+    },
+    {
+      "type": "text",
+      "id": "cta_body",
+      "label": "CTA description",
+      "default": "Our customer care team is happy to help with orders, sizing or product details."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Contact Us →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "FAQ category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "anchor_id",
+          "label": "Anchor ID (e.g. faq-orders)",
+          "default": "faq-orders"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title",
+          "default": "Orders & Shipping"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Short category note (optional)"
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_id",
+          "label": "Category anchor ID",
+          "default": "faq-orders"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Does WANTORI offer free shipping?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Yes. WANTORI offers free shipping on qualifying orders over $49."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Help Center"
+    }
+  ]
+}
+{% endschema %}

@@ -3,12 +3,26 @@
     "main": {
       "type": "main-page",
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "show_heart": true,
+        "subtitle": ""
+      }
+    },
+    "newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "A Little More Play?",
+        "body": "Get first looks, fresh edits, beauty notes and a little something special for your inbox.",
+        "placeholder": "Your email address",
+        "button_label": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
+        "tag_value": "newsletter,info-page",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
       }
     }
   },
   "order": [
-    "main"
+    "main",
+    "newsletter"
   ]
 }
