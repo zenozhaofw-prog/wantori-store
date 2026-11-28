@@ -65,7 +65,7 @@
             </div>
 
             <span class="wt-shape-pill__name">{{ block.settings.title | escape }}</span>
-            {%- if block.settings.description != blank -%}
+            {%- if section.settings.show_descriptions and block.settings.description != blank -%}
               <span class="wt-shape-pill__desc">{{ block.settings.description | escape }}</span>
             {%- endif -%}
 
@@ -81,19 +81,19 @@
 
 {% stylesheet %}
   .wt-shape-pills {
-    padding-block: 36px 28px;
+    padding-block: 30px 24px;
     background-color: var(--color-bg-primary);
   }
 
   .wt-shape-pills__layout {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 195px 1fr;
     gap: 24px;
     align-items: center;
   }
 
   .wt-shape-pills__heading {
-    font-size: clamp(28px, 2.8vw, 36px);
+    font-size: clamp(28px, 2.8vw, 35px);
     line-height: 1.08;
     display: flex;
     flex-direction: column;
@@ -101,7 +101,7 @@
   }
 
   .wt-shape-pills__intro {
-    margin: 12px 0 0;
+    margin: 10px 0 0;
     font-size: 13px;
     line-height: 1.5;
     color: var(--color-text-secondary);
@@ -117,9 +117,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 20px 12px 18px;
-    border-radius: 56px;
+    padding: 18px 10px 16px;
+    border-radius: 50px;
     background-color: var(--color-bg-soft);
     border: 1px solid var(--color-border);
     text-decoration: none;
@@ -254,6 +255,12 @@
       "id": "intro",
       "label": "Intro copy",
       "default": "The silhouette sets the mood. Find the shape that feels right on your hands."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_descriptions",
+      "label": "Show micro-descriptions inside pills",
+      "default": false
     }
   ],
   "blocks": [

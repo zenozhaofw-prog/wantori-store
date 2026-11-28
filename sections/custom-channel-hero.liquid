@@ -204,19 +204,19 @@
   .wt-ch-hero__eyebrow {
     color: var(--color-text-secondary);
     letter-spacing: 0.2em;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .wt-ch-hero__body {
-    margin: 14px 0 8px;
-    font-size: 14px;
-    line-height: 1.55;
+    margin: 10px 0 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
     color: var(--color-text-secondary);
-    max-width: 390px;
+    max-width: 410px;
   }
 
   .wt-ch-hero__micro {
-    margin: 0 0 20px;
+    margin: 0 0 14px;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.03em;
@@ -224,17 +224,16 @@
   }
 
   .wt-ch-hero__cta {
-    padding: 11px 24px;
+    padding: 10px 24px;
     font-size: 13px;
   }
 
-  /* ---- Nails Variant ---- */
+  /* ---- Nails Variant (100% Full-Bleed Desktop) ---- */
   .wt-ch-hero__nails-stage {
-    max-width: 1440px;
-    margin-inline: auto;
+    width: 100%;
     display: grid;
-    grid-template-columns: 0.92fr 1.58fr;
-    min-height: 410px;
+    grid-template-columns: minmax(410px, 1.04fr) 1.56fr;
+    min-height: 365px;
     background: linear-gradient(125deg, #FBF6F8 0%, #F7EDF2 60%, #F3E5EC 100%);
   }
 
@@ -242,30 +241,38 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 44px 36px 44px clamp(24px, 5vw, 72px);
+    padding: 32px 20px 32px max(24px, calc((100vw - var(--wt-container)) / 2 + var(--wt-gutter)));
     position: relative;
-    z-index: 3;
+    z-index: 2;
   }
 
   .wt-ch-hero__title--nails {
-    font-size: clamp(38px, 4.4vw, 58px);
-    line-height: 1.02;
+    font-size: clamp(36px, 3.6vw, 52px);
+    line-height: 1.04;
+    max-width: 8.2em;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 0;
   }
 
   .wt-ch-hero__underline {
     display: block;
-    max-width: 100%;
+    width: 4.9em;
+    max-width: 245px;
+    height: auto;
+    margin-top: -1px;
+    margin-left: 2px;
   }
 
   .wt-ch-hero__nails-collage {
     position: relative;
     display: grid;
     grid-template-columns: 0.36fr 1fr;
-    min-height: 410px;
+    min-height: 365px;
     overflow: hidden;
   }
 
@@ -291,21 +298,20 @@
     bottom: 8%;
     width: 240px;
     height: auto;
-    z-index: 4;
+    z-index: 3;
     pointer-events: none;
   }
 
-  /* ---- Lenses Variant ---- */
+  /* ---- Lenses Variant (100% Full-Bleed Desktop) ---- */
   .wt-ch-hero--lenses {
     background: linear-gradient(100deg, #F5EEF8 0%, #FFFFFF 48%, #EFE8F6 100%);
   }
 
   .wt-ch-hero__lenses-stage {
-    max-width: 1440px;
-    margin-inline: auto;
+    width: 100%;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr 0.95fr;
-    min-height: 400px;
+    grid-template-columns: 1.08fr 0.92fr 1fr;
+    min-height: 385px;
     align-items: stretch;
   }
 
@@ -313,7 +319,7 @@
   .wt-ch-hero__lenses-right {
     position: relative;
     overflow: hidden;
-    min-height: 400px;
+    min-height: 385px;
   }
 
   .wt-ch-hero__lenses-left {
@@ -329,9 +335,9 @@
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    padding: 36px 24px;
+    padding: 32px 24px;
     position: relative;
-    z-index: 3;
+    z-index: 2;
   }
 
   .wt-ch-hero__brand-mark {
@@ -391,18 +397,19 @@
     }
 
     .wt-ch-hero__nails-copy {
-      padding: 28px 16px 22px;
+      padding: 24px 16px 20px;
       order: 1;
     }
 
     .wt-ch-hero__nails-collage {
       order: 2;
-      min-height: 230px;
-      height: 230px;
+      min-height: 225px;
+      height: 225px;
     }
 
     .wt-ch-hero__title--nails {
       font-size: 36px;
+      max-width: 8.2em;
     }
 
     .wt-ch-hero__ribbon-svg {

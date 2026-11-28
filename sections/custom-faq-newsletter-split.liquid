@@ -55,15 +55,19 @@
                 name="contact[email]"
                 class="wt-input wt-faq-nl__input"
                 value="{{ form.email }}"
-                placeholder="{{ section.settings.newsletter_placeholder | default: 'Your email address' | escape }}"
+                placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email' | escape }}"
                 autocomplete="email"
                 required
                 aria-required="true"
                 aria-invalid="{% if form.errors %}true{% else %}false{% endif %}"
                 data-error="{{ error_id }}"
               >
-              <button type="submit" class="wt-btn wt-btn--dark wt-faq-nl__submit">
-                {{ section.settings.newsletter_button | default: 'Join the List' | escape }}
+              <button
+                type="submit"
+                class="wt-btn wt-btn--dark wt-faq-nl__submit"
+                aria-label="{{ section.settings.newsletter_button | default: 'Join the List' | escape }}"
+              >
+                {% render 'wantori-icons', icon: 'arrow-right' %}
               </button>
             </div>
             <p id="{{ error_id }}" class="wt-field-error">
@@ -111,34 +115,36 @@
 
 {% stylesheet %}
   .wt-faq-nl {
-    padding-block: 8px 34px;
+    padding-block: 10px 30px;
     background-color: var(--color-bg-primary);
   }
 
   .wt-faq-nl__grid {
     display: grid;
-    grid-template-columns: 1.35fr 0.95fr;
-    gap: 18px;
+    grid-template-columns: 1.42fr 0.88fr;
+    gap: 24px;
     align-items: start;
   }
 
   .wt-faq-nl__faq-wrap {
     display: grid;
-    grid-template-columns: 155px 1fr;
+    grid-template-columns: 150px 1fr;
     gap: 18px;
     align-items: start;
   }
 
   .wt-faq-nl__heading {
-    font-size: clamp(24px, 2.4vw, 30px);
+    font-size: clamp(24px, 2.3vw, 29px);
     padding-top: 8px;
   }
 
   .wt-faq-nl__list {
-    background-color: var(--color-bg-soft);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    padding: 4px 18px;
+    background-color: transparent;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 0;
   }
 
   .wt-faq-nl__item {
@@ -155,9 +161,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    padding: 13px 0;
+    padding: 10px 2px;
     font-family: var(--font-body);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--color-text-primary);
     cursor: pointer;
@@ -224,21 +230,21 @@
     background: linear-gradient(135deg, #FAF3F6 0%, #F7E9F0 100%);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    padding: 22px 24px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .wt-faq-nl__nl-top {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 
   .wt-faq-nl__mail-icon {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: var(--radius-pill);
     background: #FFFFFF;
     border: 1px solid var(--color-border);
@@ -250,32 +256,33 @@
   }
 
   .wt-faq-nl__nl-heading {
-    margin: 0 0 3px;
+    margin: 0 0 2px;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--color-text-primary);
   }
 
   .wt-faq-nl__nl-body {
     margin: 0;
-    font-size: 12.5px;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 1.4;
     color: var(--color-text-secondary);
   }
 
   .wt-faq-nl__input-row {
     display: flex;
-    gap: 8px;
+    gap: 0;
   }
 
   .wt-faq-nl__input {
     flex: 1;
     min-width: 0;
-    height: 40px;
-    padding: 0 13px;
+    height: 38px;
+    padding: 0 12px;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-btn);
+    border-right: 0;
+    border-radius: var(--radius-btn) 0 0 var(--radius-btn);
     background: #FFFFFF;
     font-family: var(--font-body);
     font-size: 13px;
@@ -283,21 +290,22 @@
   }
 
   .wt-faq-nl__submit {
-    height: 40px;
-    padding: 0 18px;
-    white-space: nowrap;
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
     flex-shrink: 0;
   }
 
   .wt-faq-nl__consent {
-    margin: 8px 0 0;
-    font-size: 11px;
-    line-height: 1.4;
+    margin: 6px 0 0;
+    font-size: 10.5px;
+    line-height: 1.35;
     color: var(--color-text-secondary);
   }
 
   .wt-faq-nl__status {
-    margin: 8px 0 0;
+    margin: 7px 0 0;
     font-size: 12px;
     font-weight: 600;
   }
@@ -324,15 +332,7 @@
 
   @media (max-width: 749px) {
     .wt-faq-nl__nl-card {
-      padding: 18px 16px;
-    }
-
-    .wt-faq-nl__input-row {
-      flex-direction: column;
-    }
-
-    .wt-faq-nl__submit {
-      width: 100%;
+      padding: 16px;
     }
   }
 {% endstylesheet %}

@@ -80,7 +80,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Brown",
-            "mood": "Warm, soft and naturally defined.",
+            "mood": "Natural & Warm",
             "outer_color": "#8E6E56",
             "inner_color": "#DEC3A9",
             "link": "/collections/lenses?filter.v.option.color=Brown"
@@ -90,7 +90,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Gray",
-            "mood": "Cool-toned with a little mystery.",
+            "mood": "Cool & Modern",
             "outer_color": "#7E848E",
             "inner_color": "#D4D9E0",
             "link": "/collections/lenses?filter.v.option.color=Gray"
@@ -100,7 +100,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Olive",
-            "mood": "Earthy, unexpected and quietly striking.",
+            "mood": "Soft & Unique",
             "outer_color": "#838564",
             "inner_color": "#D2D3B8",
             "link": "/collections/lenses?filter.v.option.color=Olive"
@@ -110,7 +110,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Green",
-            "mood": "A fresh color story with presence.",
+            "mood": "Fresh & Bright",
             "outer_color": "#6F8A6E",
             "inner_color": "#C5DAC3",
             "link": "/collections/lenses?filter.v.option.color=Green"
@@ -120,7 +120,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Blue",
-            "mood": "Bright, cool and made to be noticed.",
+            "mood": "Clear & Radiant",
             "outer_color": "#6D85A4",
             "inner_color": "#C7D8EB",
             "link": "/collections/lenses?filter.v.option.color=Blue"
@@ -130,7 +130,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Hazel",
-            "mood": "A warm blend with dimensional character.",
+            "mood": "Subtle & Dimensional",
             "outer_color": "#9B7B54",
             "inner_color": "#E4C99E",
             "link": "/collections/lenses?filter.v.option.color=Hazel"
@@ -140,7 +140,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Violet",
-            "mood": "A playful twist on the everyday.",
+            "mood": "Dreamy & Chic",
             "outer_color": "#8E7A9E",
             "inner_color": "#DCD0E7",
             "link": "/collections/lenses?filter.v.option.color=Violet"
@@ -150,7 +150,7 @@
           "type": "lens_color",
           "settings": {
             "title": "Pink",
-            "mood": "A little fantasy, a lot of personality.",
+            "mood": "Soft & Playful",
             "outer_color": "#BD8798",
             "inner_color": "#F0D2DC",
             "link": "/collections/lenses?filter.v.option.color=Pink"
@@ -235,10 +235,10 @@
     "guide_banner": {
       "type": "custom-guide-banner",
       "settings": {
-        "kicker": "First-Timer Essentials",
-        "headline": "Lens Guide: First Time Wearing Colored Contacts?",
-        "body": "New to colored contacts? Start with a proper eye exam, a valid prescription and a lens that has been fitted for your eyes. Then get to know the product details and care instructions before you wear.",
-        "safety_note": "In the United States, decorative and colored contact lenses require a prescription, even when they do not correct vision.",
+        "kicker": "Lens Guide",
+        "headline": "First Time Wearing Colored Contacts?",
+        "body": "Start with a proper eye exam, a valid prescription and a lens fitted for your eyes, then review product care instructions before you wear.",
+        "safety_note": "US Notice: Decorative and colored contact lenses require a valid prescription, even when they do not correct vision.",
         "cta_label": "Read the Guide →",
         "cta_url": "/blogs/editorial"
       }
@@ -250,7 +250,7 @@
           "type": "matrix_card",
           "settings": {
             "title": "By Effect",
-            "body": "Want a subtle enhancement, a defined iris or a more noticeable color change? Compare the actual lens pattern and product imagery. Results vary with your natural eye color and lighting.",
+            "body": "Compare lens patterns and product imagery; results vary with your natural eye color and lighting.",
             "tag_1_label": "Subtle Enhancement",
             "tag_1_url": "/collections/lenses",
             "tag_2_label": "Defined Iris",
@@ -265,10 +265,10 @@
           "type": "matrix_card",
           "settings": {
             "title": "By Eye Shape",
-            "body": "A lens must fit your eyes, not just your aesthetic. Ask your eye-care professional to assess the lens brand, base curve and diameter for your eyes.",
-            "tag_1_label": "Check Base Curve (B.C.)",
+            "body": "Ask your eye-care professional to assess the lens brand, base curve and diameter for your eyes.",
+            "tag_1_label": "Base Curve (B.C.)",
             "tag_1_url": "/blogs/editorial",
-            "tag_2_label": "Compare Diameter (DIA)",
+            "tag_2_label": "Lens Diameter (DIA)",
             "tag_2_url": "/blogs/editorial",
             "tag_3_label": "Professional Fitting",
             "tag_3_url": "/blogs/editorial",
@@ -280,10 +280,10 @@
           "type": "matrix_card",
           "settings": {
             "title": "By Occasion",
-            "body": "Think about the look you want, but never extend wear time or change the replacement schedule for an event. Follow the exact instructions for your prescribed lens.",
+            "body": "Follow the exact wear time and replacement schedule for your prescribed lens.",
             "tag_1_label": "Everyday Looks",
             "tag_1_url": "/collections/lenses",
-            "tag_2_label": "Evening & Events",
+            "tag_2_label": "Special Events",
             "tag_2_url": "/collections/lenses",
             "tag_3_label": "Editorial & Photo",
             "tag_3_url": "/collections/lenses",
@@ -299,7 +299,9 @@
       ],
       "settings": {
         "heading": "How to Choose Your Lenses",
-        "intro": "Start with the look you love, then check the fit and technical details with your eye-care professional."
+        "intro": "Start with the look you love, then check fit and specs with your eye-care professional.",
+        "show_body": false,
+        "show_cta": false
       }
     },
     "lookbook_4col": {
@@ -402,16 +404,16 @@
         "lfaq_5"
       ],
       "settings": {
-        "heading": "Lens Questions, Answered",
-        "subtitle": "Safety, prescriptions, fit and daily care."
+        "heading": "FAQ",
+        "subtitle": "Answers about WANTORI lenses."
       }
     },
     "lenses_newsletter": {
       "type": "custom-newsletter-bar",
       "settings": {
-        "heading": "Your Next Look Starts Here",
+        "heading": "Join Our Newsletter",
         "body": "Get color edits, beauty notes and new-season inspiration in your inbox.",
-        "placeholder": "Your email address",
+        "placeholder": "Enter your email",
         "button_label": "Join the List",
         "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
         "tag_value": "newsletter,lenses"

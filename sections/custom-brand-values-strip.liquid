@@ -32,7 +32,7 @@
       </div>
 
       <div class="wt-values-strip__copy">
-        {%- if section.settings.eyebrow != blank -%}
+        {%- if section.settings.show_eyebrow and section.settings.eyebrow != blank -%}
           <p class="wt-eyebrow wt-values-strip__eyebrow">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
         <h2 id="wt-values-heading-{{ section.id }}" class="wt-display-title wt-values-strip__heading">
@@ -50,7 +50,7 @@
               {% render 'wantori-icons', icon: block.settings.icon %}
             </span>
             <h3 class="wt-values-strip__pillar-title">{{ block.settings.title | escape }}</h3>
-            {%- if block.settings.description != blank -%}
+            {%- if section.settings.show_pillar_desc and block.settings.description != blank -%}
               <p class="wt-values-strip__pillar-desc">{{ block.settings.description | escape }}</p>
             {%- endif -%}
           </div>
@@ -68,7 +68,7 @@
 
   .wt-values-strip__card {
     display: grid;
-    grid-template-columns: 270px 1.2fr 0.95fr;
+    grid-template-columns: 260px 1.35fr 0.72fr;
     align-items: stretch;
     background-color: var(--color-bg-soft);
     border: 1px solid var(--color-border);
@@ -78,7 +78,7 @@
 
   .wt-values-strip__media {
     position: relative;
-    min-height: 150px;
+    min-height: 124px;
     overflow: hidden;
     background-color: #E5DFE2;
   }
@@ -120,11 +120,11 @@
   }
 
   .wt-values-strip__copy {
-    padding: 22px 26px;
+    padding: 16px 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .wt-values-strip__eyebrow {
@@ -132,14 +132,14 @@
   }
 
   .wt-values-strip__heading {
-    font-size: clamp(22px, 2.2vw, 28px);
+    font-size: clamp(22px, 2.2vw, 27px);
     line-height: 1.15;
   }
 
   .wt-values-strip__body {
     margin: 2px 0 0;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 12.5px;
+    line-height: 1.5;
     color: var(--color-text-secondary);
   }
 
@@ -147,7 +147,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    padding: 18px 14px;
+    padding: 14px 10px;
     border-left: 1px solid var(--color-border);
   }
 
@@ -254,6 +254,18 @@
       "id": "eyebrow",
       "label": "Eyebrow",
       "default": "WANTORI® NAIL NOTES"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "Show eyebrow above headline",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pillar_desc",
+      "label": "Show pillar descriptions",
+      "default": false
     },
     {
       "type": "text",

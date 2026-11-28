@@ -131,7 +131,8 @@
       ],
       "settings": {
         "heading": "Shop by Shape",
-        "intro": "The silhouette sets the mood. Find the shape that feels right on your hands."
+        "intro": "The silhouette sets the mood. Find the shape that feels right on your hands.",
+        "show_descriptions": false
       }
     },
     "dual_feature": {
@@ -144,7 +145,7 @@
             "eyebrow": "THE SHINE FILE",
             "headline_kicker": "THE",
             "headline_main": "Chrome Edit",
-            "body": "Mirror-like finishes, light-catching details and a little extra main-character energy. For days when subtle just isn't the assignment.",
+            "body": "Mirror-like finishes and light-catching details for a bold, modern look.",
             "cta_label": "Shop Chrome Nails →",
             "cta_url": "/collections/nails"
           }
@@ -156,7 +157,7 @@
             "eyebrow": "THE SOFT SIDE",
             "headline_kicker": "SOFT GIRL",
             "headline_main": "Energy",
-            "body": "Sheer tones, delicate details and effortlessly pretty finishes. Your soft-focus moment starts at your fingertips.",
+            "body": "Sheer tones and delicate details for an effortlessly soft, pretty finish.",
             "cta_label": "Shop Soft Nails →",
             "cta_url": "/collections/nails"
           }
@@ -166,7 +167,9 @@
         "chrome_edit",
         "soft_girl"
       ],
-      "settings": {}
+      "settings": {
+        "show_eyebrow": false
+      }
     },
     "nails_best_sellers": {
       "type": "custom-product-grid-full",
@@ -333,7 +336,8 @@
         "heading": "Nail Inspiration",
         "body": "Save the look. Find the set. Make it your own.",
         "cta_label": "Explore Looks →",
-        "cta_url": "/collections/nails"
+        "cta_url": "/collections/nails",
+        "show_tags": false
       }
     },
     "brand_values": {
@@ -372,6 +376,8 @@
       "settings": {
         "tape_label": "WANTORI®",
         "eyebrow": "WANTORI® NAIL NOTES",
+        "show_eyebrow": false,
+        "show_pillar_desc": false,
         "headline": "Your Nails, Your Little Signature.",
         "body": "A set can be a finishing touch, a conversation starter or simply a tiny reason to feel put together. Choose what makes you smile, then make it yours."
       }

@@ -567,6 +567,47 @@
     });
   };
 
+  /* ------------------------------------------------------------------------
+     10. Horizontal FAQ Bar Disclosure (Desktop Single-Row + Find-in-Page)
+     ------------------------------------------------------------------------ */
+  const initHorizontalFaq = () => {
+    document.querySelectorAll('[data-wt-horiz-faq]').forEach((group) => {
+      if (group.dataset.wtBound === 'true') return;
+      group.dataset.wtBound = 'true';
+
+      const triggers = Array.from(group.querySelectorAll('[data-wt-horiz-faq-trigger]'));
+      const panels = Array.from(group.querySelectorAll('[data-wt-horiz-faq-panel]'));
+
+      const closeAll = () => {
+        triggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+        panels.forEach((p) => p.setAttribute('hidden', 'until-found'));
+      };
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const id = trigger.getAttribute('aria-controls');
+          const panel = id ? document.getElementById(id) : null;
+          if (!panel) return;
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          closeAll();
+          if (!isOpen) {
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.hidden = false;
+          }
+        });
+      });
+
+      panels.forEach((panel) => {
+        panel.addEventListener('beforematch', () => {
+          closeAll();
+          panel.hidden = false;
+          const btn = group.querySelector(`[aria-controls="${panel.id}"]`);
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        });
+      });
+    });
+  };
+
   const bootWantori = () => {
     const tasks = [
       initDesktopNav,
@@ -578,6 +619,7 @@
       initBeforeAfter,
       initMarquee,
       initPlaceholderAddToast,
+      initHorizontalFaq,
     ];
     tasks.forEach((fn) => {
       try {

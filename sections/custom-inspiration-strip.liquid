@@ -45,7 +45,9 @@
             {%- endif -%}
 
             {%- if block.settings.tag != blank -%}
-              <span class="wt-inspo-tile__tag">{{ block.settings.tag | escape }}</span>
+              <span class="wt-inspo-tile__tag{% unless section.settings.show_tags %} wt-inspo-tile__tag--hover{% endunless %}">
+                {{ block.settings.tag | escape }}
+              </span>
             {%- endif -%}
           </a>
         {%- endfor -%}
@@ -85,7 +87,7 @@
   .wt-inspo-strip__gallery {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
 
   .wt-inspo-tile {
@@ -130,6 +132,16 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    transition: opacity 0.2s ease;
+  }
+
+  .wt-inspo-tile__tag--hover {
+    opacity: 0;
+  }
+
+  .wt-inspo-tile:hover .wt-inspo-tile__tag--hover,
+  .wt-inspo-tile:focus-visible .wt-inspo-tile__tag--hover {
+    opacity: 1;
   }
 
   @media (max-width: 989px) {
@@ -191,6 +203,12 @@
       "type": "url",
       "id": "cta_url",
       "label": "CTA button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Always show photo tags",
+      "default": false
     }
   ],
   "blocks": [

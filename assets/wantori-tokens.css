@@ -97,6 +97,9 @@ body {
   color: var(--color-text-primary);
   line-height: 1.12;
   letter-spacing: -0.015em;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
   margin: 0;
 }
 

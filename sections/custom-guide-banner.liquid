@@ -27,7 +27,7 @@
             <span class="wt-display-title wt-guide-banner__kicker">{{ section.settings.kicker | escape }}</span>
           {%- endif -%}
           <h2 id="wt-guide-heading-{{ section.id }}" class="wt-display-title wt-guide-banner__heading">
-            {{ section.settings.headline | default: 'Lens Guide: First Time Wearing Colored Contacts?' | escape }}
+            {{ section.settings.headline | default: 'First Time Wearing Colored Contacts?' | escape }}
           </h2>
         </div>
 
@@ -36,12 +36,7 @@
         {%- endif -%}
 
         {%- if section.settings.safety_note != blank -%}
-          <p class="wt-guide-banner__safety" role="note">
-            <span class="wt-guide-banner__safety-icon" aria-hidden="true">
-              {% render 'wantori-icons', icon: 'info-circle' %}
-            </span>
-            <span>{{ section.settings.safety_note | escape }}</span>
-          </p>
+          <p class="wt-guide-banner__safety" role="note">{{ section.settings.safety_note | escape }}</p>
         {%- endif -%}
       </div>
 
@@ -58,25 +53,26 @@
 
 {% stylesheet %}
   .wt-guide-banner {
-    padding-block: 10px 26px;
+    padding-block: 8px 22px;
     background-color: var(--color-bg-primary);
   }
 
   .wt-guide-banner__card {
     display: grid;
-    grid-template-columns: 270px 1fr auto;
+    grid-template-columns: 260px 1fr auto;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
+    min-height: 152px;
     border-radius: var(--radius-card);
     overflow: hidden;
     border: 1px solid #E5DCEB;
     background: linear-gradient(100deg, #EAE2F3 0%, #F7EFF7 48%, #EFE5F2 100%);
-    padding-right: 32px;
+    padding-right: 28px;
   }
 
   .wt-guide-banner__left {
     height: 100%;
-    min-height: 176px;
+    min-height: 152px;
     overflow: hidden;
   }
 
@@ -88,58 +84,46 @@
   }
 
   .wt-guide-banner__center {
-    padding-block: 22px;
+    padding-block: 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .wt-guide-banner__title-row {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
   }
 
   .wt-guide-banner__kicker {
-    font-size: 14px;
-    color: var(--color-accent-pink);
+    font-size: clamp(24px, 2.4vw, 32px);
+    color: var(--color-text-primary);
     font-weight: 700;
+    line-height: 1.05;
   }
 
   .wt-guide-banner__heading {
-    font-size: clamp(22px, 2.2vw, 28px);
+    font-size: clamp(19px, 1.9vw, 24px);
     line-height: 1.18;
   }
 
   .wt-guide-banner__body {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 12.5px;
+    line-height: 1.48;
     color: var(--color-text-secondary);
-    max-width: 600px;
+    max-width: 580px;
   }
 
   .wt-guide-banner__safety {
-    margin: 4px 0 0;
-    padding: 8px 12px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.85);
-    border-left: 3px solid var(--color-accent-pink);
-    display: inline-flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--color-text-primary);
-    max-width: 600px;
-  }
-
-  .wt-guide-banner__safety-icon {
-    color: var(--color-accent-pink);
-    display: inline-flex;
-    margin-top: 1px;
-    flex-shrink: 0;
+    margin: 2px 0 0;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #6B6270;
+    max-width: 620px;
   }
 
   .wt-guide-banner__right {
