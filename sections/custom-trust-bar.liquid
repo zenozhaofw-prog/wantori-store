@@ -1,4 +1,4 @@
-<section class="wt-section wt-trust-bar" aria-label="Store highlights">
+<section class="wt-section wt-trust-bar{% if section.settings.boxed_style %} wt-trust-bar--boxed{% endif %}" aria-label="Store highlights">
   <div class="wt-container">
     <div class="wt-trust-bar__grid">
       {%- for block in section.blocks -%}
@@ -21,6 +21,19 @@
     background-color: var(--color-bg-soft);
     border-bottom: 1px solid var(--color-border);
     padding-block: 16px;
+  }
+
+  .wt-trust-bar--boxed {
+    background-color: var(--color-bg-primary);
+    border-bottom: 0;
+    padding-block: 6px 18px;
+  }
+
+  .wt-trust-bar--boxed .wt-trust-bar__grid {
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding-block: 10px;
   }
 
   .wt-trust-bar__grid {
@@ -118,6 +131,14 @@
 {
   "name": "Trust Bar (4 Columns)",
   "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "boxed_style",
+      "label": "Render inside rounded container box",
+      "default": false
+    }
+  ],
   "blocks": [
     {
       "type": "trust_item",
@@ -133,7 +154,11 @@
             { "value": "trust-shipping", "label": "Shipping Truck" },
             { "value": "trust-returns", "label": "Easy Returns Box" },
             { "value": "trust-perks", "label": "Member Perks Crown" },
-            { "value": "trust-nails", "label": "Salon Nails Sparkle" }
+            { "value": "trust-nails", "label": "Salon Nails Sparkle" },
+            { "value": "lash-feather", "label": "Feather (Lightweight)" },
+            { "value": "lash-diamond", "label": "Diamond (Reusable)" },
+            { "value": "lash-clock", "label": "Clock (Easy Apply)" },
+            { "value": "about-playful", "label": "Heart (Cruelty-Free)" }
           ]
         },
         {

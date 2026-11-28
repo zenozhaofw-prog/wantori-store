@@ -1,0 +1,173 @@
+<section class="wt-section wt-ed-filter" aria-label="{{ section.settings.aria_label | default: 'Filter editorial articles by category' | escape }}">
+  <div class="wt-container">
+    <nav class="wt-ed-filter__bar" data-wt-editorial-filter aria-label="{{ section.settings.aria_label | default: 'Filter editorial articles by category' | escape }}">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="wt-ed-filter__tab"
+          data-wt-filter-tag="{{ block.settings.tag | default: 'all' | downcase | escape }}"
+          aria-current="false"
+          {{ block.shopify_attributes }}
+        >
+          <span class="wt-ed-filter__icon" aria-hidden="true">
+            {% render 'wantori-icons', icon: block.settings.icon %}
+          </span>
+          <span class="wt-ed-filter__label">{{ block.settings.label | escape }}</span>
+        </button>
+      {%- endfor -%}
+    </nav>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-ed-filter {
+    padding-block: 4px 18px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-ed-filter__bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    background-color: #F9EFF4;
+    border: 1px solid #F0DFEA;
+    border-radius: 10px;
+    padding: 8px 6px;
+  }
+
+  .wt-ed-filter__tab {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    position: relative;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .wt-ed-filter__tab + .wt-ed-filter__tab::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background-color: #E5D4DE;
+  }
+
+  .wt-ed-filter__tab:hover {
+    background-color: rgba(255, 255, 255, 0.72);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-filter__tab.is-active {
+    background-color: #FFFFFF;
+    color: var(--color-accent-pink);
+    box-shadow: 0 2px 8px rgba(232, 74, 138, 0.14);
+  }
+
+  .wt-ed-filter__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .wt-ed-filter__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 989px) {
+    .wt-ed-filter {
+      padding-block: 2px 14px;
+    }
+
+    .wt-ed-filter__bar {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 4px;
+      padding: 6px 8px;
+      scrollbar-width: none;
+    }
+
+    .wt-ed-filter__bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wt-ed-filter__tab {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .wt-ed-filter__tab + .wt-ed-filter__tab::before {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial Filter Bar",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Accessible nav label",
+      "default": "Filter editorial articles by category"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "filter_tab",
+      "name": "Filter tab",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Fine-line icon",
+          "default": "editorial-beauty",
+          "options": [
+            { "value": "editorial-beauty", "label": "Beauty Guide" },
+            { "value": "editorial-trends", "label": "Trends" },
+            { "value": "editorial-runway", "label": "Runway" },
+            { "value": "editorial-eye", "label": "Lens Guide" },
+            { "value": "editorial-lash", "label": "Lash Guide" },
+            { "value": "editorial-scent", "label": "Fragrance Stories" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Category label",
+          "default": "Beauty Guide"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Filter tag slug",
+          "default": "beauty-guide"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Filter Bar"
+    }
+  ]
+}
+{% endschema %}

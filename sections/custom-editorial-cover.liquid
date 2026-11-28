@@ -1,0 +1,465 @@
+{%- liquid
+  assign cover_url = section.settings.cta_url
+  if cover_url == blank and blog != blank and blog.articles.size > 0
+    assign cover_url = blog.articles.first.url
+  endif
+  assign cover_url = cover_url | default: '#editorial-featured'
+-%}
+
+<section class="wt-section wt-ed-cover" aria-labelledby="wt-ed-cover-heading-{{ section.id }}">
+  <div class="wt-ed-cover__stage">
+    <div class="wt-ed-cover__bg" aria-hidden="true">
+      {%- if section.settings.cover_image != blank -%}
+        {{
+          section.settings.cover_image
+          | image_url: width: 1600
+          | image_tag:
+            class: 'wt-ed-cover__bg-img',
+            widths: '640, 1024, 1440, 1600',
+            sizes: '100vw',
+            fetchpriority: 'high',
+            alt: section.settings.cover_image.alt | default: section.settings.headline
+        }}
+      {%- else -%}
+        <div class="wt-ed-cover__ph">
+          <span class="wt-ed-cover__ph-label">B&amp;W Editorial Cover Portrait</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="wt-ed-cover__scrim" aria-hidden="true"></div>
+
+    <div class="wt-container wt-ed-cover__inner">
+      <div class="wt-ed-cover__copy">
+        <div class="wt-ed-cover__meta-row">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="wt-ed-cover__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.tape_label != blank -%}
+            <span class="wt-ed-cover__tape">{{ section.settings.tape_label | escape }}</span>
+          {%- endif -%}
+        </div>
+
+        <h1 id="wt-ed-cover-heading-{{ section.id }}" class="wt-display-title wt-ed-cover__title">
+          <span class="wt-ed-cover__title-line">{{ section.settings.headline_line_1 | default: 'THE' | escape }}</span>
+          <span class="wt-ed-cover__title-line">{{ section.settings.headline_line_2 | default: 'BEAUTY' | escape }}</span>
+          <span class="wt-ed-cover__title-line wt-ed-cover__title-line--heart">
+            <span>{{ section.settings.headline_line_3 | default: 'OF PLAY' | escape }}</span>
+            <span class="wt-inline-sketch wt-ed-cover__heart" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'heart-sketch' %}
+            </span>
+          </span>
+        </h1>
+
+        {%- if section.settings.supporting_line != blank -%}
+          <p class="wt-ed-cover__sub">{{ section.settings.supporting_line | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-ed-cover__cta-wrap">
+          <a href="{{ cover_url }}" class="wt-btn wt-ed-cover__cta">
+            {{ section.settings.cta_label | default: 'Read the Cover Story →' | escape }}
+          </a>
+        </div>
+      </div>
+
+      <div class="wt-ed-cover__film-wrap" aria-hidden="true">
+        <div class="wt-ed-cover__film">
+          {%- if section.settings.film_image != blank -%}
+            {{
+              section.settings.film_image
+              | image_url: width: 520
+              | image_tag:
+                class: 'wt-ed-cover__film-img',
+                widths: '240, 400, 520',
+                sizes: '220px',
+                loading: 'eager',
+                alt: section.settings.film_image.alt | default: 'Runway film strip frame'
+            }}
+          {%- else -%}
+            <div class="wt-ed-cover__film-ph">
+              <span>Runway Film Frame</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <span class="wt-inline-sketch wt-ed-cover__star">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": {{ shop.url | json }}
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ section.settings.breadcrumb_label | default: blog.title | default: 'Editorial' | json }},
+      "item": {{ shop.url | append: request.path | json }}
+    }
+  ]
+}
+</script>
+
+{% stylesheet %}
+  .wt-ed-cover {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    width: 100%;
+    background-color: #111111;
+    overflow: hidden;
+  }
+
+  .wt-ed-cover__stage {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+  }
+
+  .wt-ed-cover__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .wt-ed-cover__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .wt-ed-cover__ph {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 52% 40%, rgba(255, 255, 255, 0.14) 0%, rgba(45, 45, 45, 0.55) 42%, #111111 76%),
+      linear-gradient(120deg, #161616 0%, #2C2C2C 50%, #111111 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+  }
+
+  .wt-ed-cover__ph-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .wt-ed-cover__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(17, 17, 17, 0.88) 0%,
+      rgba(17, 17, 17, 0.62) 38%,
+      rgba(17, 17, 17, 0.18) 64%,
+      rgba(17, 17, 17, 0.45) 100%
+    );
+  }
+
+  .wt-ed-cover__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-block: 34px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .wt-ed-cover__copy {
+    max-width: 470px;
+    color: #FFFFFF;
+  }
+
+  .wt-ed-cover__meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .wt-ed-cover__eyebrow {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .wt-ed-cover__tape {
+    display: inline-block;
+    background-color: #F5A3C7;
+    color: #111111;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    transform: rotate(-4deg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
+
+  .wt-ed-cover .wt-display-title.wt-ed-cover__title,
+  .wt-ed-cover .wt-ed-cover__title-line {
+    color: #FFFFFF;
+  }
+
+  .wt-ed-cover .wt-display-title.wt-ed-cover__title {
+    font-size: clamp(38px, 4.4vw, 60px);
+    line-height: 0.96;
+    letter-spacing: 0.01em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-ed-cover__title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .wt-ed-cover__title-line--heart {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0.55em;
+  }
+
+  .wt-ed-cover__heart svg {
+    width: 34px;
+    height: 31px;
+  }
+
+  .wt-ed-cover__sub {
+    margin: 14px 0 18px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.42;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 360px;
+  }
+
+  .wt-ed-cover .wt-btn.wt-ed-cover__cta {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .wt-ed-cover .wt-btn.wt-ed-cover__cta:hover {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    color: #FFFFFF;
+  }
+
+  .wt-ed-cover__film-wrap {
+    position: relative;
+    flex-shrink: 0;
+    padding: 8px 10px;
+  }
+
+  .wt-ed-cover__film {
+    position: relative;
+    width: 210px;
+    height: 310px;
+    background-color: #161616;
+    padding: 14px 24px;
+    transform: rotate(-5deg);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.82);
+  }
+
+  .wt-ed-cover__film::before,
+  .wt-ed-cover__film::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    width: 10px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #FFFFFF 0px,
+      #FFFFFF 9px,
+      transparent 9px,
+      transparent 20px
+    );
+    opacity: 0.88;
+  }
+
+  .wt-ed-cover__film::before {
+    left: 7px;
+  }
+
+  .wt-ed-cover__film::after {
+    right: 7px;
+  }
+
+  .wt-ed-cover__film-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .wt-ed-cover__film-ph {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #3A3A3A 0%, #1F1F1F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .wt-ed-cover__star {
+    position: absolute;
+    left: -20px;
+    bottom: 34px;
+    z-index: 3;
+  }
+
+  .wt-ed-cover__star svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  @media (max-width: 989px) {
+    .wt-ed-cover__stage {
+      min-height: 310px;
+    }
+
+    .wt-ed-cover__scrim {
+      background: linear-gradient(180deg, rgba(17, 17, 17, 0.56) 0%, rgba(17, 17, 17, 0.88) 100%);
+    }
+
+    .wt-ed-cover__inner {
+      padding-block: 28px 30px;
+    }
+
+    .wt-ed-cover__film-wrap {
+      display: none;
+    }
+
+    .wt-ed-cover .wt-display-title.wt-ed-cover__title {
+      font-size: clamp(32px, 9.5vw, 44px);
+    }
+
+    .wt-ed-cover__title-line--heart {
+      padding-left: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial Cover Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Breadcrumb label",
+      "default": "Editorial"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "Main B&W editorial portrait"
+    },
+    {
+      "type": "image_picker",
+      "id": "film_image",
+      "label": "Right film-strip photo"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Editorial eyebrow",
+      "default": "WANTORI EDITORIAL"
+    },
+    {
+      "type": "text",
+      "id": "tape_label",
+      "label": "Pink tape label",
+      "default": "COVER STORY"
+    },
+    {
+      "type": "text",
+      "id": "headline_line_1",
+      "label": "Headline line 1",
+      "default": "THE"
+    },
+    {
+      "type": "text",
+      "id": "headline_line_2",
+      "label": "Headline line 2",
+      "default": "BEAUTY"
+    },
+    {
+      "type": "text",
+      "id": "headline_line_3",
+      "label": "Headline line 3",
+      "default": "OF PLAY"
+    },
+    {
+      "type": "textarea",
+      "id": "supporting_line",
+      "label": "Supporting line",
+      "default": "Beauty notes for curious minds, changing moods and the joy of trying something new."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Read the Cover Story →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Cover Hero"
+    }
+  ]
+}
+{% endschema %}

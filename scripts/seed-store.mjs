@@ -7,6 +7,7 @@
  *   2. 4 channel pages (nails, lenses, lashes, fragrance) with templateSuffix binding
  *   3. 4 category collections (nails, lenses, lashes, fragrance) published to Online Store
  *   4. 16 representative products (4 per category) via productSet (ACTIVE, priced, in collection, published)
+ *   5. 1 editorial blog (handle: "editorial", templateSuffix: "editorial") + 7 launch articles
  *
  * Usage:
  *   node scripts/seed-store.mjs
@@ -273,6 +274,85 @@ const M_PUBLISHABLE_PUBLISH = `
         }
       }
       userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+const Q_FIND_BLOGS = `
+  query FindBlogsByQuery($query: String!) {
+    blogs(first: 10, query: $query) {
+      nodes {
+        id
+        handle
+        title
+        templateSuffix
+      }
+    }
+  }
+`;
+
+const M_BLOG_CREATE = `
+  mutation BlogCreate($blog: BlogCreateInput!) {
+    blogCreate(blog: $blog) {
+      blog {
+        id
+        handle
+        title
+        templateSuffix
+      }
+      userErrors {
+        code
+        field
+        message
+      }
+    }
+  }
+`;
+
+const M_BLOG_UPDATE = `
+  mutation BlogUpdate($id: ID!, $blog: BlogUpdateInput!) {
+    blogUpdate(id: $id, blog: $blog) {
+      blog {
+        id
+        handle
+        title
+        templateSuffix
+      }
+      userErrors {
+        code
+        field
+        message
+      }
+    }
+  }
+`;
+
+const Q_FIND_ARTICLES = `
+  query FindArticlesByQuery($query: String!) {
+    articles(first: 20, query: $query) {
+      nodes {
+        id
+        handle
+        title
+      }
+    }
+  }
+`;
+
+const M_ARTICLE_CREATE = `
+  mutation ArticleCreate($article: ArticleCreateInput!) {
+    articleCreate(article: $article) {
+      article {
+        id
+        handle
+        title
+        tags
+      }
+      userErrors {
+        code
         field
         message
       }
@@ -551,6 +631,71 @@ const PRODUCTS = [
   },
 ];
 
+const EDITORIAL_BLOG = {
+  handle: 'editorial',
+  title: 'Editorial',
+  templateSuffix: 'editorial',
+};
+
+const EDITORIAL_ARTICLES = [
+  {
+    handle: 'the-beauty-of-play',
+    title: 'The Beauty of Play: Expressive Everyday Style',
+    tags: ['Runway', 'Beauty Guide', 'Trends'],
+    summary:
+      'There is no final version of your look. There is only the next idea, the next detail and the next way to make it yours.',
+    body: '<p>Beauty notes for curious minds, changing moods and the joy of trying something new. From fashion-week beauty cues to effortless everyday rituals across nails, lenses, lashes and fragrance, explore how playful details turn personal style into self-expression.</p>',
+  },
+  {
+    handle: 'the-art-of-a-look-that-feels-like-you',
+    title: 'The Art of a Look That Feels Like You',
+    tags: ['Beauty Guide', 'Trends'],
+    summary:
+      'Beauty is more fun when it starts with your mood. Build a look around one detail you love, experiment with texture and color, and leave room for the unexpected.',
+    body: '<p>Forget the rulebook. Start with the mood you want, choose one detail to play with and build a look that feels natural to you. Whether it is a soft-focus French manicure, an airy wispy lash or a signature scent ritual, personal style starts with curiosity.</p>',
+  },
+  {
+    handle: 'how-to-choose-your-nail-shape',
+    title: 'Square, Almond or Oval? Find Your Nail Shape',
+    tags: ['Trends', 'Beauty Guide'],
+    summary:
+      'Your nail shape changes the feel of a manicure. Get to know six popular silhouettes, compare their profiles and learn how to choose a shape that suits your style and daily routine.',
+    body: '<p>Square brings a clean, structured outline; squoval softens the corners; round stays naturally balanced; oval offers a gentle taper; almond elongates the fingertips; and coffin delivers a bold statement silhouette. Compare product lengths and sizing before choosing your next set.</p>',
+  },
+  {
+    handle: 'beginners-guide-to-colored-contact-lenses',
+    title: "A Beginner's Guide to Colored Contact Lenses",
+    tags: ['Lens Guide', 'Beauty Guide'],
+    summary:
+      'Color is only one part of choosing contact lenses. Learn why a professional eye exam, a valid prescription, proper fitting and the exact lens specifications matter before you choose a shade.',
+    body: '<p>In the United States, decorative and colored contact lenses require a valid prescription even when they do not correct vision. Always consult a licensed eye-care professional for an eye exam and fitting, and verify the exact lens brand, base curve (B.C.), diameter (DIA) and replacement schedule before wearing.</p>',
+  },
+  {
+    handle: 'natural-wispy-volume-lash-styles',
+    title: 'Natural, Wispy or Volume? Find Your Lash Style',
+    tags: ['Lash Guide', 'Beauty Guide'],
+    summary:
+      'Not sure which lash look to try? Compare natural, wispy, volume, cat-eye and cluster styles, then use the product dimensions and application instructions to find your fit.',
+    body: '<p>Choose natural lashes for subtle everyday definition, wispy lashes for airy flutter, volume styles for fuller impact, cat-eye silhouettes for outer-corner lift, or clusters to customize your lash line in smaller sections. Always follow the product and adhesive label instructions.</p>',
+  },
+  {
+    handle: 'top-heart-base-fragrance-notes',
+    title: 'Top, Heart and Base Notes: How Fragrance Unfolds',
+    tags: ['Fragrance Stories', 'Beauty Guide'],
+    summary:
+      'A fragrance is more than its first impression. Explore the role of top, heart and base notes, and learn how a scent story can develop from the first spray to its later stages.',
+    body: '<p>Top notes create the bright opening moments right after application. Heart notes emerge as the opening settles to define the fragrance character. Base notes form the deeper foundation that lingers over time. Check each fragrance page for confirmed notes and full ingredient details.</p>',
+  },
+  {
+    handle: 'fragrance-wardrobe-scent-families',
+    title: 'The Fragrance Wardrobe: Choose a Scent for Your Mood',
+    tags: ['Fragrance Stories', 'Runway'],
+    summary:
+      'Floral, musky, woody, citrus, sweet or fresh? Get to know six scent families and explore how different fragrance moods can become part of your everyday rituals.',
+    body: '<p>Building a fragrance wardrobe starts with how you want a scent to feel. Explore floral petals, close-to-skin musks, grounded woods, crisp citrus, comforting sweet accords and airy fresh compositions—or experiment carefully with scent layering.</p>',
+  },
+];
+
 /* ============================================================================
    5. Seeding Workflow Steps
    ============================================================================ */
@@ -801,6 +946,94 @@ async function seedProducts(collectionMap, publicationId) {
   }
 }
 
+async function seedEditorialBlog() {
+  console.log('\n[5/5] Seeding Editorial blog (/blogs/editorial) + 7 launch articles...');
+
+  const blogLookup = await adminGraphQL('FindBlogsByQuery', Q_FIND_BLOGS, {
+    query: `handle:${EDITORIAL_BLOG.handle}`,
+  });
+  let blogNode = (blogLookup?.blogs?.nodes || []).find((b) => b.handle === EDITORIAL_BLOG.handle);
+
+  if (blogNode) {
+    if (blogNode.templateSuffix !== EDITORIAL_BLOG.templateSuffix) {
+      const upd = await adminGraphQL('BlogUpdate', M_BLOG_UPDATE, {
+        id: blogNode.id,
+        blog: {
+          title: blogNode.title || EDITORIAL_BLOG.title,
+          templateSuffix: EDITORIAL_BLOG.templateSuffix,
+        },
+      });
+      if (logUserErrors('BlogUpdate /blogs/editorial', upd?.blogUpdate?.userErrors)) {
+        console.log('  -> [HINT] Publish templates/blog.editorial.json first, then re-run to bind templateSuffix.');
+      } else {
+        blogNode = upd.blogUpdate.blog;
+        console.log(`[UPDATED] Blog /blogs/${blogNode.handle} -> templateSuffix="${blogNode.templateSuffix}"`);
+      }
+    } else {
+      console.log(`[SKIPPED] Blog /blogs/${blogNode.handle} already exists (${blogNode.id}) with template "blog.${blogNode.templateSuffix}"`);
+    }
+  } else {
+    const createRes = await adminGraphQL('BlogCreate', M_BLOG_CREATE, {
+      blog: {
+        title: EDITORIAL_BLOG.title,
+        handle: EDITORIAL_BLOG.handle,
+        templateSuffix: EDITORIAL_BLOG.templateSuffix,
+      },
+    });
+    if (logUserErrors('BlogCreate /blogs/editorial', createRes?.blogCreate?.userErrors)) {
+      const fbRes = await adminGraphQL('BlogCreate', M_BLOG_CREATE, {
+        blog: {
+          title: EDITORIAL_BLOG.title,
+          handle: EDITORIAL_BLOG.handle,
+        },
+      });
+      if (!logUserErrors('BlogCreate fallback /blogs/editorial', fbRes?.blogCreate?.userErrors)) {
+        blogNode = fbRes?.blogCreate?.blog;
+        console.log(
+          `[CREATED] Blog /blogs/${blogNode.handle} (${blogNode.id}) with default template (re-run after publishing blog.editorial.json to bind suffix)`
+        );
+      }
+    } else {
+      blogNode = createRes?.blogCreate?.blog;
+      console.log(`[CREATED] Blog /blogs/${blogNode.handle} (${blogNode.id}) -> templateSuffix="${blogNode.templateSuffix}"`);
+    }
+  }
+
+  if (!blogNode?.id) {
+    console.error('[ERROR] Could not resolve editorial blog ID; skipping articles.');
+    return;
+  }
+
+  for (const spec of EDITORIAL_ARTICLES) {
+    const artLookup = await adminGraphQL('FindArticlesByQuery', Q_FIND_ARTICLES, {
+      query: `blog_id:${blogNode.id.split('/').pop()}`,
+    });
+    const existing = (artLookup?.articles?.nodes || []).find((a) => a.handle === spec.handle);
+
+    if (existing) {
+      console.log(`[SKIPPED] Article "${spec.title}" (/blogs/editorial/${spec.handle}) already exists (${existing.id})`);
+      continue;
+    }
+
+    const createArt = await adminGraphQL('ArticleCreate', M_ARTICLE_CREATE, {
+      article: {
+        blogId: blogNode.id,
+        title: spec.title,
+        handle: spec.handle,
+        author: { name: 'WANTORI Editorial' },
+        summary: spec.summary,
+        body: spec.body,
+        tags: spec.tags,
+        isPublished: true,
+      },
+    });
+    const payload = createArt?.articleCreate;
+    if (!logUserErrors(`ArticleCreate ${spec.handle}`, payload?.userErrors) && payload?.article) {
+      console.log(`[CREATED] Article "${payload.article.title}" (/blogs/editorial/${payload.article.handle})`);
+    }
+  }
+}
+
 async function main() {
   console.log('====================================================================');
   console.log(`WANTORI® Store Seeder — Target: ${STORE_DOMAIN} (API ${API_VERSION})`);
@@ -810,6 +1043,7 @@ async function main() {
   await seedChannelPages();
   const collectionMap = await seedCollections(publicationId);
   await seedProducts(collectionMap, publicationId);
+  await seedEditorialBlog();
 
   console.log('\n====================================================================');
   console.log('Seeding finished. Safe to re-run anytime (idempotent by handle).');

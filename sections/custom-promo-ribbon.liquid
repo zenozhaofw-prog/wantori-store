@@ -18,7 +18,21 @@
         <span class="wt-promo-ribbon__sub">{{ section.settings.supporting_copy | escape }}</span>
       {%- endif -%}
 
-      {%- if section.settings.cta_label != blank -%}
+      {%- if section.settings.promo_code != blank -%}
+        <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
+        <span class="wt-promo-ribbon__code-group">
+          <span class="wt-promo-ribbon__code-label">{{ section.settings.promo_code_label | default: 'Use Code:' | escape }}</span>
+          <button
+            type="button"
+            class="wt-promo-ribbon__code-btn"
+            data-wt-copy-code="{{ section.settings.promo_code | escape }}"
+            aria-label="Copy promo code {{ section.settings.promo_code | escape }}"
+          >
+            <span data-wt-copy-text>{{ section.settings.promo_code | escape }}</span>
+            {% render 'wantori-icons', icon: 'copy' %}
+          </button>
+        </span>
+      {%- elsif section.settings.cta_label != blank -%}
         <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
         <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="wt-promo-ribbon__link">
           {{ section.settings.cta_label | escape }}
@@ -142,6 +156,39 @@
     border-color: var(--color-accent-pink);
   }
 
+  .wt-promo-ribbon__code-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wt-promo-ribbon__code-label {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .wt-promo-ribbon__code-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .wt-promo-ribbon__code-btn:hover {
+    background: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+  }
+
   .wt-promo-ribbon__terms {
     margin: 0;
     font-size: 11px;
@@ -205,6 +252,17 @@
       "type": "url",
       "id": "cta_url",
       "label": "CTA link URL"
+    },
+    {
+      "type": "text",
+      "id": "promo_code_label",
+      "label": "Promo code prefix",
+      "default": "Use Code:"
+    },
+    {
+      "type": "text",
+      "id": "promo_code",
+      "label": "Copyable promo code (optional)"
     },
     {
       "type": "text",

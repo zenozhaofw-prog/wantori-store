@@ -1,0 +1,391 @@
+{%- assign dialog_id = 'wt-tutorial-dialog-' | append: section.id -%}
+
+<section class="wt-section wt-tut-steps" aria-labelledby="wt-tut-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-tut-steps__layout">
+      <div class="wt-tut-steps__aside">
+        <h2 id="wt-tut-heading-{{ section.id }}" class="wt-display-title wt-tut-steps__heading">
+          {{ section.settings.heading | default: 'How to Apply Lashes' | escape }}
+        </h2>
+        {%- if section.settings.intro != blank -%}
+          <p class="wt-tut-steps__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-tut-steps__cta">
+          <button
+            type="button"
+            class="wt-btn wt-btn--dark wt-tut-steps__btn"
+            data-wt-video-open="{{ dialog_id }}"
+            data-step-title="{{ section.settings.heading | default: 'How to Apply Lashes' | escape }}"
+            data-step-desc="{{ section.settings.modal_intro | default: 'Follow these four simple steps to measure, apply adhesive, place close to your lash line, and blend gently.' | escape }}"
+          >
+            {{ section.settings.cta_label | default: 'Watch Full Tutorial →' | escape }}
+          </button>
+        </div>
+      </div>
+
+      <div class="wt-tut-steps__grid">
+        {%- for block in section.blocks -%}
+          {%- assign step_num = block.settings.step_number | default: forloop.index | prepend: '0' | slice: -2, 2 -%}
+          <article class="wt-step-card" {{ block.shopify_attributes }}>
+            <button
+              type="button"
+              class="wt-step-card__media-btn"
+              data-wt-video-open="{{ dialog_id }}"
+              data-step-title="{{ step_num }} · {{ block.settings.title | escape }}"
+              data-step-desc="{{ block.settings.description | escape }}"
+              aria-label="Play Tutorial: {{ step_num }} {{ block.settings.title | escape }}"
+            >
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 560
+                  | image_tag:
+                    class: 'wt-step-card__img',
+                    widths: '240, 400, 560',
+                    sizes: '(min-width: 990px) 20vw, 46vw',
+                    loading: 'lazy',
+                    alt: block.settings.image.alt | default: block.settings.title
+                }}
+              {%- else -%}
+                <div class="wt-placeholder wt-placeholder--lashes">
+                  {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                  <span class="wt-placeholder__label">Step {{ step_num }} Video</span>
+                </div>
+              {%- endif -%}
+
+              <span class="wt-step-card__play" aria-hidden="true">
+                {% render 'wantori-icons', icon: 'play' %}
+              </span>
+            </button>
+
+            <div class="wt-step-card__caption">
+              <span class="wt-step-card__num">{{ step_num | escape }}</span>
+              <h3 class="wt-step-card__title">{{ block.settings.title | escape }}</h3>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    id="{{ dialog_id }}"
+    class="wt-tut-dialog"
+    data-wt-tutorial-dialog
+    closedby="any"
+    aria-labelledby="{{ dialog_id }}-title"
+  >
+    <div class="wt-tut-dialog__inner">
+      <div class="wt-tut-dialog__head">
+        <h1 id="{{ dialog_id }}-title" class="wt-display-title wt-tut-dialog__title" data-wt-modal-title>
+          {{ section.settings.heading | default: 'How to Apply Lashes' | escape }}
+        </h1>
+        <form method="dialog">
+          <button type="submit" class="wt-tut-dialog__close" aria-label="Close Tutorial" autofocus>
+            {% render 'wantori-icons', icon: 'close' %}
+          </button>
+        </form>
+      </div>
+
+      <div class="wt-tut-dialog__media">
+        {%- if section.settings.tutorial_video != blank -%}
+          {{ section.settings.tutorial_video | video_tag: controls: true, playsinline: true, class: 'wt-tut-dialog__video' }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lashes wt-tut-dialog__placeholder">
+            {% render 'wantori-icons', icon: 'play', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Upload Tutorial Video in Theme Editor</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <p class="wt-tut-dialog__body" data-wt-modal-body>
+        {{ section.settings.modal_intro | default: 'Follow each step gently and check your lash adhesive instructions before applying.' | escape }}
+      </p>
+    </div>
+  </dialog>
+</section>
+
+{% stylesheet %}
+  .wt-tut-steps {
+    padding-block: 10px 26px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-tut-steps__layout {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .wt-tut-steps__heading {
+    font-size: clamp(24px, 2.3vw, 31px);
+    line-height: 1.1;
+  }
+
+  .wt-tut-steps__intro {
+    margin: 8px 0 14px;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-tut-steps__btn {
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+
+  .wt-tut-steps__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .wt-step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .wt-step-card__media-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-bg-soft);
+    cursor: pointer;
+  }
+
+  .wt-step-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .wt-step-card__media-btn:hover .wt-step-card__img {
+    transform: scale(1.04);
+  }
+
+  .wt-step-card__play {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 17, 17, 0.52);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .wt-step-card__media-btn:hover .wt-step-card__play {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    transform: scale(1.06);
+  }
+
+  .wt-step-card__caption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wt-step-card__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent-pink-soft);
+    color: var(--color-accent-pink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .wt-step-card__title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.25;
+  }
+
+  /* Native Top-Layer Modal <dialog> */
+  .wt-tut-dialog {
+    width: min(92vw, 680px);
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: #FFFFFF;
+    box-shadow: 0 24px 60px rgba(17, 17, 17, 0.28);
+  }
+
+  .wt-tut-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .wt-tut-dialog::backdrop {
+    background: rgba(17, 17, 17, 0.62);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .wt-tut-dialog__inner {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .wt-tut-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wt-tut-dialog__title {
+    font-size: 24px;
+  }
+
+  .wt-tut-dialog__close {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    border: 0;
+    background: var(--color-bg-soft);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .wt-tut-dialog__close:hover {
+    background: var(--color-accent-pink-soft);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-tut-dialog__media {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #111111;
+  }
+
+  .wt-tut-dialog__video,
+  .wt-tut-dialog__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .wt-tut-dialog__body {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 989px) {
+    .wt-tut-steps__layout {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .wt-tut-steps__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lash Tutorial Steps",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to Apply Lashes"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Short intro",
+      "default": "Four little steps. One big finishing touch."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Tutorial button label",
+      "default": "Watch Full Tutorial →"
+    },
+    {
+      "type": "video",
+      "id": "tutorial_video",
+      "label": "Shopify tutorial video (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "modal_intro",
+      "label": "Modal fallback instructions",
+      "default": "Measure the strip against your lash line, apply a thin layer of lash adhesive if required, position close to your natural lashes, and let set as directed."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step_card",
+      "name": "Step card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step video poster image"
+        },
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Measure & Fit"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step instructions (shown in modal)",
+          "default": "Hold the lash against your natural lash line. If needed, trim from the outer end in small amounts."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lash Tutorial Steps"
+    }
+  ]
+}
+{% endschema %}

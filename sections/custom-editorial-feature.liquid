@@ -1,0 +1,246 @@
+<section class="wt-section wt-ed-feature" aria-labelledby="wt-edfeature-heading-{{ section.id }}">
+  <div class="wt-ed-feature__stage">
+    <div class="wt-ed-feature__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1100
+          | image_tag:
+            class: 'wt-ed-feature__img',
+            widths: '420, 760, 1100',
+            sizes: '(min-width: 990px) 48vw, 100vw',
+            loading: 'lazy',
+            alt: section.settings.image.alt | default: section.settings.headline_line_1
+        }}
+      {%- else -%}
+        <div class="wt-placeholder wt-placeholder--editorial-dark">
+          {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+          <span class="wt-placeholder__label">B&amp;W Editorial Eye Closeup</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.tape_label != blank -%}
+        <span class="wt-ed-feature__tape" aria-hidden="true">{{ section.settings.tape_label | escape }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="wt-ed-feature__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="wt-ed-feature__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h2 id="wt-edfeature-heading-{{ section.id }}" class="wt-display-title wt-ed-feature__heading">
+        <span>{{ section.settings.headline_line_1 | default: 'PLAYFUL BEAUTY,' | escape }}</span>
+        <span class="wt-ed-feature__line-2">
+          <span>{{ section.settings.headline_line_2 | default: 'REAL EXPRESSION' | escape }}</span>
+          <span class="wt-inline-sketch wt-ed-feature__heart" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        </span>
+      </h2>
+
+      {%- if section.settings.body != blank -%}
+        <p class="wt-ed-feature__body">{{ section.settings.body | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <div class="wt-ed-feature__cta">
+          <a href="{{ section.settings.cta_url | default: '/blogs/editorial' }}" class="wt-btn wt-btn--dark wt-ed-feature__btn">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-ed-feature {
+    width: 100%;
+    padding-block: 14px 10px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-ed-feature__stage {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    min-height: 256px;
+    background: linear-gradient(115deg, #FBF6F8 0%, #F7EDF2 66%, #F5D5E4 100%);
+    overflow: hidden;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wt-ed-feature__media {
+    position: relative;
+    min-height: 256px;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    background-color: #1D1D1D;
+  }
+
+  .wt-ed-feature__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .wt-ed-feature__tape {
+    position: absolute;
+    right: 6%;
+    bottom: 18px;
+    z-index: 2;
+    background-color: #FFFFFF;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    padding: 8px 26px;
+    transform: rotate(-7deg);
+    box-shadow: 0 8px 18px rgba(17, 17, 17, 0.16);
+  }
+
+  .wt-ed-feature__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px max(24px, calc((100vw - var(--wt-container)) / 2 + var(--wt-gutter))) 28px 26px;
+  }
+
+  .wt-ed-feature__eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent-pink);
+  }
+
+  .wt-ed-feature__heading {
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.04;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-ed-feature__line-2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .wt-ed-feature__heart svg {
+    width: 28px;
+    height: 26px;
+  }
+
+  .wt-ed-feature__body {
+    margin: 10px 0 16px;
+    font-size: 13px;
+    line-height: 1.52;
+    color: var(--color-text-secondary);
+    max-width: 470px;
+  }
+
+  .wt-ed-feature__btn {
+    padding: 10px 20px;
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 989px) {
+    .wt-ed-feature__stage {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .wt-ed-feature__media {
+      min-height: 210px;
+      height: 210px;
+      clip-path: none;
+    }
+
+    .wt-ed-feature__tape {
+      font-size: 16px;
+      padding: 6px 18px;
+      right: 14px;
+      bottom: 12px;
+    }
+
+    .wt-ed-feature__copy {
+      padding: 22px 16px 24px;
+    }
+
+    .wt-ed-feature__heading {
+      font-size: clamp(24px, 7vw, 32px);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Editorial Feature",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left B&W editorial photo"
+    },
+    {
+      "type": "text",
+      "id": "tape_label",
+      "label": "Tilted tape label",
+      "default": "WANTORI®"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE EDITORIAL"
+    },
+    {
+      "type": "text",
+      "id": "headline_line_1",
+      "label": "Headline line 1",
+      "default": "PLAYFUL BEAUTY,"
+    },
+    {
+      "type": "text",
+      "id": "headline_line_2",
+      "label": "Headline line 2",
+      "default": "REAL EXPRESSION"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Feature dek",
+      "default": "Beauty is not a checklist. It is a language you get to speak in your own way — where fashion, mood and personal style come together."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "Read the Full Feature →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Feature"
+    }
+  ]
+}
+{% endschema %}

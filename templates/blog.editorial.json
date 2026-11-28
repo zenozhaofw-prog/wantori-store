@@ -1,0 +1,264 @@
+{
+  "sections": {
+    "editorial_cover": {
+      "type": "custom-editorial-cover",
+      "settings": {
+        "breadcrumb_label": "Editorial",
+        "eyebrow": "WANTORI EDITORIAL",
+        "tape_label": "COVER STORY",
+        "headline_line_1": "THE",
+        "headline_line_2": "BEAUTY",
+        "headline_line_3": "OF PLAY",
+        "supporting_line": "Beauty notes for curious minds, changing moods and the joy of trying something new.",
+        "cta_label": "Read the Cover Story →",
+        "cta_url": "/blogs/editorial/the-beauty-of-play"
+      }
+    },
+    "featured_stories": {
+      "type": "custom-featured-articles",
+      "blocks": {
+        "fs_1": {
+          "type": "featured_story",
+          "settings": {
+            "badge": "BEAUTY GUIDE",
+            "title": "The Art of a Look That Feels Like You",
+            "excerpt": "Forget the rulebook. Start with the mood you want and build a look that feels natural to you.",
+            "link": "/blogs/editorial/the-art-of-a-look-that-feels-like-you"
+          }
+        },
+        "fs_2": {
+          "type": "featured_story",
+          "settings": {
+            "badge": "RUNWAY",
+            "title": "From the Runway to Your Everyday",
+            "excerpt": "A closer look at the shapes, finishes and beauty details moving from fashion week into daily routines.",
+            "link": "/blogs/editorial/the-beauty-of-play"
+          }
+        },
+        "fs_3": {
+          "type": "featured_story",
+          "settings": {
+            "badge": "FRAGRANCE STORIES",
+            "title": "A Fragrance Wardrobe for Every Mood",
+            "excerpt": "Explore scent families, note pyramids and the small rituals that make fragrance feel personal.",
+            "link": "/blogs/editorial/fragrance-wardrobe-scent-families"
+          }
+        }
+      },
+      "block_order": [
+        "fs_1",
+        "fs_2",
+        "fs_3"
+      ],
+      "settings": {
+        "heading": "Featured Stories"
+      }
+    },
+    "article_filter_bar": {
+      "type": "custom-article-filter-bar",
+      "blocks": {
+        "ft_1": {
+          "type": "filter_tab",
+          "settings": {
+            "icon": "editorial-beauty",
+            "label": "Beauty Guide",
+            "tag": "beauty-guide"
+          }
+        },
+        "ft_2": {
+          "type": "filter_tab",
+          "settings": {
+            "icon": "editorial-trends",
+            "label": "Trends",
+            "tag": "trends"
+          }
+        },
+        "ft_3": {
+          "type": "filter_tab",
+          "settings": {
+            "icon": "editorial-runway",
+            "label": "Runway",
+            "tag": "runway"
+          }
+        },
+        "ft_4": {
+          "type": "filter_tab",
+          "settings": {
+            "icon": "editorial-eye",
+            "label": "Lens Guide",
+            "tag": "lens-guide"
+          }
+        },
+        "ft_5": {
+          "type": "filter_tab",
+          "settings": {
+            "icon": "editorial-lash",
+            "label": "Lash Guide",
+            "tag": "lash-guide"
+          }
+        },
+        "ft_6": {
+          "type": "filter_tab",
+          "settings": {
+            "icon": "editorial-scent",
+            "label": "Fragrance Stories",
+            "tag": "fragrance-stories"
+          }
+        }
+      },
+      "block_order": [
+        "ft_1",
+        "ft_2",
+        "ft_3",
+        "ft_4",
+        "ft_5",
+        "ft_6"
+      ],
+      "settings": {
+        "aria_label": "Filter editorial articles by category"
+      }
+    },
+    "runway_strip": {
+      "type": "custom-runway-strip",
+      "blocks": {
+        "rw_1": {
+          "type": "runway_photo",
+          "settings": {
+            "caption": "Runway Look 01"
+          }
+        },
+        "rw_2": {
+          "type": "runway_photo",
+          "settings": {
+            "caption": "Street Style 02"
+          }
+        },
+        "rw_3": {
+          "type": "runway_photo",
+          "settings": {
+            "caption": "Runway Look 03"
+          }
+        },
+        "rw_4": {
+          "type": "runway_photo",
+          "settings": {
+            "caption": "Street Style 04"
+          }
+        },
+        "rw_5": {
+          "type": "runway_photo",
+          "settings": {
+            "caption": "Detail Shot 05"
+          }
+        }
+      },
+      "block_order": [
+        "rw_1",
+        "rw_2",
+        "rw_3",
+        "rw_4",
+        "rw_5"
+      ],
+      "settings": {
+        "heading": "RUNWAY & STREET STYLE",
+        "cta_label": "FASHION WEEK REPORT",
+        "cta_url": "/blogs/editorial/the-beauty-of-play"
+      }
+    },
+    "editorial_feature": {
+      "type": "custom-editorial-feature",
+      "settings": {
+        "tape_label": "WANTORI®",
+        "eyebrow": "THE EDITORIAL",
+        "headline_line_1": "PLAYFUL BEAUTY,",
+        "headline_line_2": "REAL EXPRESSION",
+        "body": "Beauty is not a checklist. It is a language you get to speak in your own way — celebrating the details, experiments and everyday rituals that make personal style feel personal.",
+        "cta_label": "Read the Full Feature →",
+        "cta_url": "/blogs/editorial/the-art-of-a-look-that-feels-like-you"
+      }
+    },
+    "more_editorial_reads": {
+      "type": "custom-article-grid-4col",
+      "blocks": {
+        "rd_1": {
+          "type": "story_fallback",
+          "settings": {
+            "tone": "lenses",
+            "badge": "LENS GUIDE",
+            "filter_tags": "lens-guide,beauty-guide",
+            "title": "A Beginner's Guide to Colored Contact Lenses",
+            "excerpt": "Learn why a professional eye exam, valid prescription and proper fitting matter before choosing a shade.",
+            "link": "/blogs/editorial/beginners-guide-to-colored-contact-lenses"
+          }
+        },
+        "rd_2": {
+          "type": "story_fallback",
+          "settings": {
+            "tone": "nails",
+            "badge": "TRENDS",
+            "filter_tags": "trends,beauty-guide",
+            "title": "Square, Almond or Oval? Find Your Nail Shape",
+            "excerpt": "Compare six popular silhouettes and learn how to choose a press-on shape that suits your routine.",
+            "link": "/blogs/editorial/how-to-choose-your-nail-shape"
+          }
+        },
+        "rd_3": {
+          "type": "story_fallback",
+          "settings": {
+            "tone": "lashes",
+            "badge": "LASH GUIDE",
+            "filter_tags": "lash-guide,beauty-guide",
+            "title": "Natural, Wispy or Volume? Find Your Lash Style",
+            "excerpt": "Compare natural, wispy, volume, cat-eye and cluster lash styles to find your everyday finish.",
+            "link": "/blogs/editorial/natural-wispy-volume-lash-styles"
+          }
+        },
+        "rd_4": {
+          "type": "story_fallback",
+          "settings": {
+            "tone": "fragrance",
+            "badge": "FRAGRANCE STORIES",
+            "filter_tags": "fragrance-stories,runway",
+            "title": "Top, Heart and Base Notes: How Fragrance Unfolds",
+            "excerpt": "Explore how a scent story develops from its bright first impression to its lasting foundation.",
+            "link": "/blogs/editorial/top-heart-base-fragrance-notes"
+          }
+        }
+      },
+      "block_order": [
+        "rd_1",
+        "rd_2",
+        "rd_3",
+        "rd_4"
+      ],
+      "settings": {
+        "heading": "More Editorial Reads",
+        "intro": "The guides, ideas and little obsessions worth bookmarking.",
+        "show_intro": false,
+        "empty_state": "No stories in this edit just yet. Try another category."
+      }
+    },
+    "editorial_newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "Join Our Newsletter",
+        "body": "A fresh edit of beauty ideas, new stories and first looks — delivered with a little WANTORI energy.",
+        "placeholder": "Enter your email",
+        "button_label": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
+        "tag_value": "newsletter,editorial",
+        "show_editorial_thumb": true,
+        "show_heading_star": true
+      }
+    }
+  },
+  "order": [
+    "editorial_cover",
+    "featured_stories",
+    "article_filter_bar",
+    "runway_strip",
+    "editorial_feature",
+    "more_editorial_reads",
+    "editorial_newsletter"
+  ]
+}

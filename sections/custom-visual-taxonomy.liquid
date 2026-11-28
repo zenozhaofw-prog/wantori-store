@@ -1,0 +1,278 @@
+<section class="wt-section wt-tax-6" aria-labelledby="wt-tax6-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-tax-6__layout">
+      <div class="wt-tax-6__aside">
+        <h2 id="wt-tax6-heading-{{ section.id }}" class="wt-display-title wt-tax-6__heading">
+          <span>{{ section.settings.heading | default: 'Shop by Lash Type' | escape }}</span>
+          <svg class="wt-tax-6__underline" viewBox="0 0 120 10" width="92" height="8" fill="none" aria-hidden="true" focusable="false">
+            <path d="M3 6.5C34 2.5 84 2.5 117 6" stroke="#E84A8A" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          </svg>
+        </h2>
+        {%- if section.settings.show_intro and section.settings.intro != blank -%}
+          <p class="wt-tax-6__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-tax-6__track" role="list" aria-label="{{ section.settings.heading | default: 'Categories' | escape }}">
+        {%- for block in section.blocks -%}
+          {%- assign tile_url = block.settings.link | default: '/collections/all' -%}
+          <a href="{{ tile_url }}" class="wt-tax-tile" role="listitem" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 420
+                | image_tag:
+                  class: 'wt-tax-tile__img',
+                  widths: '180, 300, 420',
+                  sizes: '(min-width: 990px) 13vw, 34vw',
+                  loading: 'lazy',
+                  alt: block.settings.image.alt | default: block.settings.title
+              }}
+            {%- else -%}
+              <div class="wt-placeholder wt-placeholder--{{ block.settings.tone | default: 'lashes' }}">
+                {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+                <span class="wt-placeholder__label">{{ block.settings.title | escape }}</span>
+              </div>
+            {%- endif -%}
+
+            <div class="wt-tax-tile__scrim" aria-hidden="true"></div>
+
+            <div class="wt-tax-tile__foot">
+              <span class="wt-tax-tile__title{% if section.settings.uppercase_labels %} wt-tax-tile__title--upper{% endif %}">
+                {{ block.settings.title | escape }}
+              </span>
+              <span class="wt-tax-tile__arrow" aria-hidden="true">
+                {% render 'wantori-icons', icon: 'arrow-right' %}
+              </span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-tax-6 {
+    padding-block: 26px 20px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-tax-6__layout {
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .wt-tax-6__heading {
+    font-size: clamp(24px, 2.3vw, 31px);
+    line-height: 1.08;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wt-tax-6__intro {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-tax-6__track {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wt-tax-tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 0.88;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    text-decoration: none;
+    background-color: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+  }
+
+  .wt-tax-tile__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .wt-tax-tile:hover .wt-tax-tile__img {
+    transform: scale(1.05);
+  }
+
+  .wt-tax-tile__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.02) 45%, rgba(17, 17, 17, 0.72) 100%);
+    pointer-events: none;
+  }
+
+  .wt-tax-tile__foot {
+    position: absolute;
+    left: 11px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wt-tax-tile__title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.15;
+    color: #FFFFFF;
+    word-break: normal;
+  }
+
+  .wt-tax-tile__title--upper {
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .wt-tax-tile__arrow {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wt-tax-tile:hover .wt-tax-tile__arrow {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+  }
+
+  .wt-tax-tile__arrow svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Mobile (390px): Native horizontal scroll-snap showing ~2.8 tiles */
+  @media (max-width: 989px) {
+    .wt-tax-6 {
+      padding-block: 20px 16px;
+    }
+
+    .wt-tax-6__layout {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .wt-tax-6__track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 10px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .wt-tax-6__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wt-tax-tile {
+      flex: 0 0 calc((100% - 20px) / 2.75);
+      min-width: 122px;
+      scroll-snap-align: start;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Visual Taxonomy 6-Col",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Lash Type"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Optional intro copy"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_intro",
+      "label": "Show intro below heading",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase_labels",
+      "label": "Use uppercase sans-serif labels",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_tile",
+      "name": "Category tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Tile photo"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Placeholder tone",
+          "default": "lashes",
+          "options": [
+            { "value": "lashes", "label": "Lashes Rose" },
+            { "value": "fragrance", "label": "Fragrance Blush" },
+            { "value": "nails", "label": "Nails Pink" },
+            { "value": "lenses", "label": "Lenses Lavender" },
+            { "value": "editorial-light", "label": "Editorial Neutral" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category label",
+          "default": "Natural"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Visual Taxonomy 6-Col"
+    }
+  ]
+}
+{% endschema %}

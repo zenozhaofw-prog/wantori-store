@@ -1,0 +1,310 @@
+<section class="wt-section wt-compact-3" aria-labelledby="wt-c3-heading-{{ section.id }}">
+  <div class="wt-container">
+    <div class="wt-compact-3__layout">
+      <div class="wt-compact-3__aside">
+        <h2 id="wt-c3-heading-{{ section.id }}" class="wt-display-title wt-compact-3__heading">
+          {{ section.settings.heading | default: 'Find Your Scent Mood' | escape }}
+        </h2>
+        {%- if section.settings.intro != blank -%}
+          <p class="wt-compact-3__intro">{{ section.settings.intro | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <div class="wt-compact-3__cta">
+            <a href="{{ section.settings.cta_url | default: '/collections/fragrance' }}" class="wt-btn wt-btn--dark wt-compact-3__btn">
+              {{ section.settings.cta_label | escape }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-compact-3__grid">
+        {%- for block in section.blocks -%}
+          {%- assign card_url = block.settings.link | default: section.settings.cta_url | default: '/collections/fragrance' -%}
+          <a href="{{ card_url }}" class="wt-focus-card" {{ block.shopify_attributes }}>
+            <div class="wt-focus-card__bg" aria-hidden="true">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 640
+                  | image_tag:
+                    class: 'wt-focus-card__img',
+                    widths: '260, 440, 640',
+                    sizes: '(min-width: 990px) 26vw, 80vw',
+                    loading: 'lazy',
+                    alt: block.settings.image.alt | default: block.settings.title
+                }}
+              {%- else -%}
+                <div class="wt-placeholder wt-placeholder--{{ block.settings.tone | default: 'fragrance' }} wt-focus-card__ph">
+                  <span class="wt-placeholder__label">{{ block.settings.title | escape }} Photo</span>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="wt-focus-card__scrim" aria-hidden="true"></div>
+
+            <div class="wt-focus-card__content">
+              <h3 class="wt-display-title wt-focus-card__title">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.subtitle != blank -%}
+                <p class="wt-focus-card__sub">{{ block.settings.subtitle | escape }}</p>
+              {%- endif -%}
+            </div>
+
+            <span class="wt-focus-card__arrow" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'arrow-right' %}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-compact-3 {
+    padding-block: 14px 24px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-compact-3__layout {
+    display: grid;
+    grid-template-columns: 222px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .wt-compact-3__heading {
+    font-size: clamp(24px, 2.3vw, 31px);
+    line-height: 1.1;
+  }
+
+  .wt-compact-3__intro {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-compact-3__cta {
+    margin-top: 12px;
+  }
+
+  .wt-compact-3 .wt-btn.wt-compact-3__btn {
+    padding: 9px 13px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .wt-compact-3__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .wt-focus-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 144px;
+    max-height: 162px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-soft);
+    text-decoration: none;
+    color: var(--color-text-primary);
+  }
+
+  .wt-focus-card__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .wt-focus-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .wt-focus-card:hover .wt-focus-card__img {
+    transform: scale(1.04);
+  }
+
+  .wt-focus-card__ph {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 12px;
+  }
+
+  .wt-focus-card__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.78) 46%, rgba(255, 255, 255, 0.08) 78%);
+  }
+
+  .wt-focus-card__content {
+    position: relative;
+    z-index: 2;
+    padding: 18px 18px 16px;
+    max-width: 68%;
+  }
+
+  .wt-focus-card__title {
+    font-size: 20px;
+    line-height: 1.12;
+  }
+
+  .wt-focus-card__sub {
+    margin: 5px 0 0;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    line-height: 1.3;
+  }
+
+  .wt-focus-card__arrow {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(17, 17, 17, 0.25);
+    color: var(--color-text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .wt-focus-card:hover .wt-focus-card__arrow {
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+    color: #FFFFFF;
+  }
+
+  .wt-focus-card__arrow svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Mobile (390px): Horizontal scroll-snap showing ~1.25 cards */
+  @media (max-width: 989px) {
+    .wt-compact-3 {
+      padding-block: 14px 18px;
+    }
+
+    .wt-compact-3__layout {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .wt-compact-3__grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 12px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .wt-compact-3__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wt-focus-card {
+      flex: 0 0 80%;
+      min-width: 260px;
+      scroll-snap-align: start;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Compact Cards 3-Col",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your Scent Mood"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Short intro",
+      "default": "Explore fragrances by notes to match your vibe."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Optional button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Optional button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "focus_card",
+      "name": "Focus card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background editorial photo"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Placeholder tone",
+          "default": "fragrance",
+          "options": [
+            { "value": "fragrance", "label": "Blush Fragrance" },
+            { "value": "lashes", "label": "Warm Rose" },
+            { "value": "nails", "label": "Soft Pink" },
+            { "value": "editorial-light", "label": "Warm Neutral" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Top Notes"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Short uppercase subtitle",
+          "default": "THE FIRST IMPRESSION"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compact Cards 3-Col"
+    }
+  ]
+}
+{% endschema %}

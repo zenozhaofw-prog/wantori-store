@@ -81,6 +81,141 @@
         {%- endif -%}
       </div>
     </div>
+  {%- elsif variant == 'lashes' -%}
+    <div class="wt-ch-hero__tri-stage wt-ch-hero__tri-stage--lashes">
+      <div class="wt-ch-hero__tri-left">
+        {%- if section.settings.primary_image != blank -%}
+          {{
+            section.settings.primary_image
+            | image_url: width: 1100
+            | image_tag:
+              class: 'wt-ch-hero__img',
+              widths: '420, 720, 1100',
+              sizes: '(min-width: 990px) 38vw, 100vw',
+              fetchpriority: 'high',
+              alt: section.settings.primary_image.alt | default: section.settings.headline
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lashes">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Left · Lashes Portrait</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-ch-hero__tri-center wt-ch-hero__tri-center--lashes">
+        {%- if section.settings.brand_eyebrow != blank -%}
+          <span class="wt-ch-hero__tape-brand">{{ section.settings.brand_eyebrow | escape }}</span>
+        {%- endif -%}
+
+        <h1 class="wt-display-title wt-ch-hero__giant">
+          {{ section.settings.display_tag | default: 'LASHES' | escape }}
+        </h1>
+
+        <p class="wt-ch-hero__pink-line">
+          <span>{{ section.settings.headline | default: 'Lifts, Defines, Transforms.' | escape }}</span>
+        </p>
+
+        {%- if section.settings.body != blank -%}
+          <p class="wt-ch-hero__body wt-ch-hero__body--tri">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-ch-hero__cta-wrap">
+          <a href="{{ cta_url }}" class="wt-btn wt-btn--dark wt-ch-hero__cta">
+            {{ section.settings.cta_label | default: 'SHOP LASHES →' | escape }}
+          </a>
+        </div>
+      </div>
+
+      <div class="wt-ch-hero__tri-right">
+        {%- if section.settings.secondary_image != blank -%}
+          {{
+            section.settings.secondary_image
+            | image_url: width: 960
+            | image_tag:
+              class: 'wt-ch-hero__img',
+              widths: '360, 640, 960',
+              sizes: '(min-width: 990px) 34vw, 100vw',
+              alt: section.settings.secondary_image.alt | default: 'WANTORI Lashes tray and applicator'
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--lashes">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Right · Lash Tray &amp; Tweezers</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- elsif variant == 'fragrance' -%}
+    <div class="wt-ch-hero__tri-stage wt-ch-hero__tri-stage--fragrance">
+      <div class="wt-ch-hero__tri-left">
+        {%- if section.settings.primary_image != blank -%}
+          {{
+            section.settings.primary_image
+            | image_url: width: 1100
+            | image_tag:
+              class: 'wt-ch-hero__img',
+              widths: '420, 720, 1100',
+              sizes: '(min-width: 990px) 36vw, 100vw',
+              fetchpriority: 'high',
+              alt: section.settings.primary_image.alt | default: section.settings.headline
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--fragrance">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Left · Petal Portrait</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wt-ch-hero__tri-center wt-ch-hero__tri-center--fragrance">
+        {%- if section.settings.brand_eyebrow != blank -%}
+          <p class="wt-ch-hero__brand-mark wt-ch-hero__brand-mark--center">{{ section.settings.brand_eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <h1 class="wt-display-title wt-ch-hero__giant wt-ch-hero__giant--frag">
+          {{ section.settings.display_tag | default: 'FRAGRANCE' | escape }}
+        </h1>
+
+        <p class="wt-ch-hero__script-row">
+          <span class="wt-script-text wt-ch-hero__script-sub">{{ section.settings.headline | default: 'A Curated Scent Hall' | escape }}</span>
+          {%- if section.settings.show_heart -%}
+            <span class="wt-inline-sketch wt-ch-hero__heart" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'heart-sketch' %}
+            </span>
+          {%- endif -%}
+        </p>
+
+        {%- if section.settings.supporting_line != blank -%}
+          <p class="wt-eyebrow wt-ch-hero__frag-kicker">{{ section.settings.supporting_line | escape }}</p>
+        {%- endif -%}
+
+        <div class="wt-ch-hero__cta-wrap">
+          <a href="{{ cta_url }}" class="wt-btn wt-btn--dark wt-ch-hero__cta">
+            {{ section.settings.cta_label | default: 'SHOP FRAGRANCE →' | escape }}
+          </a>
+        </div>
+      </div>
+
+      <div class="wt-ch-hero__tri-right">
+        {%- if section.settings.secondary_image != blank -%}
+          {{
+            section.settings.secondary_image
+            | image_url: width: 960
+            | image_tag:
+              class: 'wt-ch-hero__img',
+              widths: '360, 640, 960',
+              sizes: '(min-width: 990px) 34vw, 100vw',
+              alt: section.settings.secondary_image.alt | default: 'WANTORI Eau de Parfum bottle'
+          }}
+        {%- else -%}
+          <div class="wt-placeholder wt-placeholder--fragrance">
+            {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
+            <span class="wt-placeholder__label">Hero Right · Perfume Bottle</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
   {%- else -%}
     <div class="wt-ch-hero__nails-stage">
       <div class="wt-ch-hero__nails-copy">
@@ -389,6 +524,129 @@
     max-width: 360px;
   }
 
+  /* ---- Lashes & Fragrance 3-Part Full-Bleed Variants ---- */
+  .wt-ch-hero__tri-stage {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr 0.95fr;
+    min-height: 365px;
+    align-items: stretch;
+  }
+
+  .wt-ch-hero__tri-stage--lashes {
+    background: linear-gradient(100deg, #F6E9EB 0%, #FBF3F5 50%, #F2DFE4 100%);
+  }
+
+  .wt-ch-hero__tri-stage--fragrance {
+    background: linear-gradient(100deg, #F6E4EA 0%, #FBEFF3 50%, #F2DCE4 100%);
+  }
+
+  .wt-ch-hero__tri-left,
+  .wt-ch-hero__tri-right {
+    position: relative;
+    overflow: hidden;
+    min-height: 365px;
+  }
+
+  .wt-ch-hero__tri-left {
+    clip-path: polygon(0 0, 96% 0, 88% 100%, 0 100%);
+  }
+
+  .wt-ch-hero__tri-right {
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .wt-ch-hero__tri-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .wt-ch-hero__tri-center--lashes {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .wt-ch-hero__tri-center--fragrance {
+    align-items: center;
+    text-align: center;
+  }
+
+  .wt-ch-hero__tape-brand {
+    display: inline-block;
+    padding: 4px 14px;
+    background: #FFFFFF;
+    color: var(--color-text-primary);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    transform: rotate(-4deg);
+    box-shadow: 0 5px 14px rgba(17, 17, 17, 0.09);
+    margin-bottom: 6px;
+  }
+
+  .wt-ch-hero__brand-mark--center {
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .wt-ch-hero__giant {
+    font-size: clamp(42px, 4.4vw, 62px);
+    line-height: 0.98;
+    letter-spacing: 0.02em;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-ch-hero__giant--frag {
+    font-size: clamp(36px, 3.8vw, 54px);
+    letter-spacing: 0.04em;
+  }
+
+  .wt-ch-hero__pink-line {
+    margin: 6px 0 4px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.15;
+    color: var(--color-accent-pink);
+    border-bottom: 2px solid rgba(232, 74, 138, 0.35);
+    padding-bottom: 2px;
+    word-break: normal;
+  }
+
+  .wt-ch-hero__body--tri {
+    margin: 8px 0 16px;
+    max-width: 340px;
+  }
+
+  .wt-ch-hero__script-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0 6px;
+  }
+
+  .wt-ch-hero__script-sub {
+    font-size: clamp(24px, 2.5vw, 34px);
+    border-bottom: 2px solid rgba(232, 74, 138, 0.35);
+    padding-bottom: 1px;
+  }
+
+  .wt-ch-hero__frag-kicker {
+    color: var(--color-text-secondary);
+    letter-spacing: 0.16em;
+    margin: 4px 0 16px;
+  }
+
   /* ---- Responsive (Mobile 390px) ---- */
   @media (max-width: 989px) {
     .wt-ch-hero__nails-stage {
@@ -442,6 +700,33 @@
     .wt-ch-hero__lenses-right {
       display: none;
     }
+
+    .wt-ch-hero__tri-stage {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .wt-ch-hero__tri-center {
+      order: 1;
+      padding: 26px 16px 20px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .wt-ch-hero__body--tri {
+      margin-inline: auto;
+    }
+
+    .wt-ch-hero__tri-left {
+      order: 2;
+      min-height: 205px;
+      height: 205px;
+      clip-path: none;
+    }
+
+    .wt-ch-hero__tri-right {
+      display: none;
+    }
   }
 {% endstylesheet %}
 
@@ -456,7 +741,9 @@
       "default": "nails",
       "options": [
         { "value": "nails", "label": "Nails (Left Text + Collage)" },
-        { "value": "lenses", "label": "Lenses (3-Part Editorial)" }
+        { "value": "lenses", "label": "Lenses (3-Part Editorial)" },
+        { "value": "lashes", "label": "Lashes (3-Part Silk Rose)" },
+        { "value": "fragrance", "label": "Fragrance (3-Part Scent Hall)" }
       ]
     },
     {

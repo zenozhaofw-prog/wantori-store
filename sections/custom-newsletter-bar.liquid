@@ -1,13 +1,41 @@
-<section class="wt-section wt-nl-bar" aria-labelledby="wt-nlbar-heading-{{ section.id }}">
+<section class="wt-section wt-nl-bar{% if section.settings.show_editorial_thumb %} wt-nl-bar--editorial{% endif %}" aria-labelledby="wt-nlbar-heading-{{ section.id }}">
   <div class="wt-container">
     <div class="wt-nl-bar__box">
+      {%- if section.settings.show_editorial_thumb -%}
+        <div class="wt-nl-bar__thumb">
+          {%- if section.settings.editorial_image != blank -%}
+            {{
+              section.settings.editorial_image
+              | image_url: width: 480
+              | image_tag:
+                class: 'wt-nl-bar__thumb-img',
+                widths: '200, 340, 480',
+                sizes: '200px',
+                loading: 'lazy',
+                alt: section.settings.editorial_image.alt | default: 'WANTORI Editorial'
+            }}
+          {%- else -%}
+            <div class="wt-placeholder wt-placeholder--editorial-dark">
+              <span class="wt-placeholder__label">WANTORI® B&amp;W</span>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
       <div class="wt-nl-bar__left">
-        <span class="wt-nl-bar__icon" aria-hidden="true">
-          {% render 'wantori-icons', icon: 'mail' %}
-        </span>
+        {%- unless section.settings.show_editorial_thumb -%}
+          <span class="wt-nl-bar__icon" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'mail' %}
+          </span>
+        {%- endunless -%}
         <div>
-          <h2 id="wt-nlbar-heading-{{ section.id }}" class="wt-nl-bar__heading">
-            {{ section.settings.heading | default: 'Your Next Look Starts Here' | escape }}
+          <h2 id="wt-nlbar-heading-{{ section.id }}" class="{% if section.settings.show_editorial_thumb %}wt-display-title {% endif %}wt-nl-bar__heading">
+            <span>{{ section.settings.heading | default: 'Your Next Look Starts Here' | escape }}</span>
+            {%- if section.settings.show_heading_star -%}
+              <span class="wt-inline-sketch" aria-hidden="true">
+                {% render 'wantori-icons', icon: 'star-sketch' %}
+              </span>
+            {%- endif -%}
           </h2>
           {%- if section.settings.body != blank -%}
             <p class="wt-nl-bar__body">{{ section.settings.body | escape }}</p>
@@ -138,11 +166,33 @@
     color: var(--color-text-primary);
   }
 
-  .wt-nl-bar__submit {
-    width: 40px;
+  .wt-nl-bar .wt-btn.wt-nl-bar__submit {
+    width: 42px;
+    min-width: 42px;
     height: 36px;
     padding: 0;
     border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+    background-color: var(--color-bg-dark);
+    border-color: var(--color-bg-dark);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .wt-nl-bar .wt-btn.wt-nl-bar__submit:hover {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    color: #FFFFFF;
+  }
+
+  .wt-nl-bar .wt-nl-bar__submit svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    color: #FFFFFF;
+    stroke: #FFFFFF;
     flex-shrink: 0;
   }
 
@@ -167,11 +217,57 @@
     color: #C81E5A;
   }
 
+  .wt-nl-bar--editorial .wt-nl-bar__box {
+    grid-template-columns: 220px 1fr 0.9fr;
+    padding: 0 22px 0 0;
+    overflow: hidden;
+  }
+
+  .wt-nl-bar__thumb {
+    height: 100%;
+    min-height: 92px;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  }
+
+  .wt-nl-bar__thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.08);
+  }
+
+  .wt-nl-bar--editorial .wt-nl-bar__left {
+    padding-block: 14px;
+  }
+
+  .wt-nl-bar--editorial .wt-nl-bar__heading {
+    font-size: clamp(22px, 2.2vw, 27px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wt-nl-bar--editorial .wt-nl-bar__right {
+    padding-block: 14px;
+  }
+
   @media (max-width: 989px) {
-    .wt-nl-bar__box {
+    .wt-nl-bar__box,
+    .wt-nl-bar--editorial .wt-nl-bar__box {
       grid-template-columns: 1fr;
       gap: 12px;
       padding: 14px 16px;
+    }
+
+    .wt-nl-bar__thumb {
+      display: none;
+    }
+
+    .wt-nl-bar--editorial .wt-nl-bar__left,
+    .wt-nl-bar--editorial .wt-nl-bar__right {
+      padding-block: 0;
     }
   }
 {% endstylesheet %}
@@ -215,6 +311,23 @@
       "id": "tag_value",
       "label": "Customer subscriber tags",
       "default": "newsletter,lenses"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editorial_thumb",
+      "label": "Show left B&W editorial image",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "editorial_image",
+      "label": "Left editorial thumbnail"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading_star",
+      "label": "Show pink sketch star on heading",
+      "default": false
     }
   ],
   "presets": [

@@ -1,0 +1,276 @@
+<section class="wt-section wt-layer-banner" aria-labelledby="wt-layer-heading-{{ section.id }}">
+  <div class="wt-layer-banner__stage">
+    <div class="wt-layer-banner__bg" aria-hidden="true">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            class: 'wt-layer-banner__img',
+            widths: '640, 1024, 1440, 1600',
+            sizes: '100vw',
+            loading: 'lazy',
+            alt: section.settings.image.alt | default: section.settings.headline
+        }}
+      {%- else -%}
+        <div class="wt-layer-banner__ph">
+          <span class="wt-layer-banner__ph-tag">Full-Bleed Scent Layering Banner Photo</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="wt-layer-banner__scrim" aria-hidden="true"></div>
+
+    <div class="wt-container wt-layer-banner__inner">
+      <div class="wt-layer-banner__spacer" aria-hidden="true"></div>
+
+      <div class="wt-layer-banner__copy">
+        {%- if section.settings.show_eyebrow and section.settings.eyebrow != blank -%}
+          <p class="wt-eyebrow wt-layer-banner__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        <h2 id="wt-layer-heading-{{ section.id }}" class="wt-display-title wt-layer-banner__heading">
+          <span>{{ section.settings.headline | default: 'The Art of Scent Layering' | escape }}</span>
+          {%- if section.settings.show_heart -%}
+            <span class="wt-inline-sketch wt-layer-banner__heart" aria-hidden="true">
+              {% render 'wantori-icons', icon: 'heart-sketch' %}
+            </span>
+          {%- endif -%}
+        </h2>
+
+        {%- if section.settings.body != blank -%}
+          <p class="wt-layer-banner__body">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.cta_label != blank -%}
+        <div class="wt-layer-banner__cta">
+          <a href="{{ section.settings.cta_url | default: '/blogs/editorial' }}" class="wt-btn wt-layer-banner__btn">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .wt-layer-banner {
+    width: 100%;
+    padding-block: 6px 14px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .wt-layer-banner__stage {
+    position: relative;
+    width: 100%;
+    min-height: 204px;
+    overflow: hidden;
+    background-color: #2B1A22;
+    display: flex;
+    align-items: center;
+  }
+
+  .wt-layer-banner__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .wt-layer-banner__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .wt-layer-banner__ph {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 26% 52%, rgba(217, 134, 166, 0.45) 0%, rgba(74, 41, 56, 0.25) 38%, transparent 66%),
+      linear-gradient(100deg, #4B2C39 0%, #3A222D 45%, #2B1A22 76%, #4F2D3C 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 14px 24px;
+  }
+
+  .wt-layer-banner__ph-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .wt-layer-banner__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(22, 12, 17, 0.18) 0%,
+      rgba(28, 15, 21, 0.56) 44%,
+      rgba(28, 15, 21, 0.78) 74%,
+      rgba(28, 15, 21, 0.58) 100%
+    );
+  }
+
+  .wt-layer-banner__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-block: 26px;
+    display: grid;
+    grid-template-columns: minmax(140px, 0.85fr) minmax(320px, 1.15fr) auto;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .wt-layer-banner__copy {
+    color: #FFFFFF;
+    max-width: 470px;
+  }
+
+  .wt-layer-banner__eyebrow {
+    color: #F7A8C9;
+    margin-bottom: 6px;
+  }
+
+  .wt-layer-banner .wt-display-title.wt-layer-banner__heading,
+  .wt-layer-banner .wt-layer-banner__heading > span:first-child {
+    color: #FFFFFF;
+  }
+
+  .wt-layer-banner .wt-display-title.wt-layer-banner__heading {
+    font-size: clamp(26px, 2.7vw, 36px);
+    line-height: 1.08;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-layer-banner__heart {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .wt-layer-banner__heart svg {
+    width: 24px;
+    height: 22px;
+  }
+
+  .wt-layer-banner__body {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 430px;
+  }
+
+  .wt-layer-banner__cta {
+    justify-self: end;
+  }
+
+  .wt-layer-banner .wt-btn.wt-layer-banner__btn {
+    background-color: #FFFFFF;
+    color: var(--color-text-primary);
+    border: 1px solid #FFFFFF;
+    padding: 11px 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .wt-layer-banner .wt-btn.wt-layer-banner__btn:hover {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 989px) {
+    .wt-layer-banner__stage {
+      min-height: 0;
+    }
+
+    .wt-layer-banner__scrim {
+      background: linear-gradient(180deg, rgba(28, 15, 21, 0.52) 0%, rgba(28, 15, 21, 0.82) 100%);
+    }
+
+    .wt-layer-banner__inner {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-block: 24px;
+    }
+
+    .wt-layer-banner__spacer {
+      display: none;
+    }
+
+    .wt-layer-banner__cta {
+      justify-self: start;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Scent Layering Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Full-bleed background photo"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Optional eyebrow",
+      "default": "MAKE IT YOURS"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_eyebrow",
+      "label": "Show eyebrow",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "The Art of Scent Layering"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heart",
+      "label": "Show pink sketch heart",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Short description",
+      "default": "Two scents. A new signature. Start with a lighter fragrance, add a complementary note and experiment in small steps."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Explore Layering Guide →"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scent Layering Banner"
+    }
+  ]
+}
+{% endschema %}

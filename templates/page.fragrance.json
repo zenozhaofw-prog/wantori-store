@@ -1,0 +1,339 @@
+{
+  "sections": {
+    "fragrance_hero": {
+      "type": "custom-channel-hero",
+      "settings": {
+        "layout_variant": "fragrance",
+        "breadcrumb_label": "Fragrance",
+        "brand_eyebrow": "WANTORI®",
+        "display_tag": "FRAGRANCE",
+        "headline": "A Curated Scent Hall",
+        "show_heart": true,
+        "supporting_line": "SIGNATURE SCENTS FOR EVERY MOOD",
+        "cta_label": "SHOP FRAGRANCE →",
+        "cta_url": "/collections/fragrance"
+      }
+    },
+    "scent_families": {
+      "type": "custom-visual-taxonomy",
+      "blocks": {
+        "sf_floral": {
+          "type": "category_tile",
+          "settings": {
+            "tone": "fragrance",
+            "title": "FLORAL",
+            "link": "/collections/fragrance?filter.p.tag=floral"
+          }
+        },
+        "sf_musky": {
+          "type": "category_tile",
+          "settings": {
+            "tone": "lashes",
+            "title": "MUSKY",
+            "link": "/collections/fragrance?filter.p.tag=musky"
+          }
+        },
+        "sf_woody": {
+          "type": "category_tile",
+          "settings": {
+            "tone": "editorial-light",
+            "title": "WOODY",
+            "link": "/collections/fragrance?filter.p.tag=woody"
+          }
+        },
+        "sf_citrus": {
+          "type": "category_tile",
+          "settings": {
+            "tone": "nails",
+            "title": "CITRUS",
+            "link": "/collections/fragrance?filter.p.tag=citrus"
+          }
+        },
+        "sf_sweet": {
+          "type": "category_tile",
+          "settings": {
+            "tone": "fragrance",
+            "title": "SWEET",
+            "link": "/collections/fragrance?filter.p.tag=sweet"
+          }
+        },
+        "sf_fresh": {
+          "type": "category_tile",
+          "settings": {
+            "tone": "lenses",
+            "title": "FRESH",
+            "link": "/collections/fragrance?filter.p.tag=fresh"
+          }
+        }
+      },
+      "block_order": [
+        "sf_floral",
+        "sf_musky",
+        "sf_woody",
+        "sf_citrus",
+        "sf_sweet",
+        "sf_fresh"
+      ],
+      "settings": {
+        "heading": "Discover by Scent Family",
+        "show_intro": false,
+        "uppercase_labels": true
+      }
+    },
+    "fragrance_best_sellers": {
+      "type": "custom-product-row",
+      "blocks": {
+        "frag_1": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Rose Static Eau de Parfum",
+            "fallback_price": "$42.00",
+            "fallback_badge": "FLORAL EDIT"
+          }
+        },
+        "frag_2": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Skin Afterglow Eau de Parfum",
+            "fallback_price": "$46.00",
+            "fallback_badge": "MUSKY EDIT"
+          }
+        },
+        "frag_3": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "Citrus Theory Eau de Parfum",
+            "fallback_price": "$36.00",
+            "fallback_badge": "FRESH EDIT"
+          }
+        },
+        "frag_4": {
+          "type": "fallback_item",
+          "settings": {
+            "fallback_title": "The Layering Wardrobe Gift Set",
+            "fallback_price": "$56.00",
+            "fallback_badge": "GIFT EDIT"
+          }
+        }
+      },
+      "block_order": [
+        "frag_1",
+        "frag_2",
+        "frag_3",
+        "frag_4"
+      ],
+      "settings": {
+        "heading": "Best-Selling Fragrances",
+        "accent_icon": "star",
+        "intro": "Meet the scent stories to know. Explore the notes, choose your format and find the mood you want to wear.",
+        "cta_label": "Shop All Fragrance →",
+        "mobile_cta_label": "View All →",
+        "cta_url": "/collections/fragrance",
+        "cta_style": "dark_btn",
+        "collection": "fragrance",
+        "show_lens_macro": false,
+        "placeholder_tone": "fragrance"
+      }
+    },
+    "scent_mood_notes": {
+      "type": "custom-compact-cards-3col",
+      "blocks": {
+        "note_top": {
+          "type": "focus_card",
+          "settings": {
+            "tone": "nails",
+            "title": "Top Notes",
+            "subtitle": "THE FIRST IMPRESSION",
+            "link": "/collections/fragrance?filter.p.tag=citrus"
+          }
+        },
+        "note_heart": {
+          "type": "focus_card",
+          "settings": {
+            "tone": "fragrance",
+            "title": "Heart Notes",
+            "subtitle": "THE HEART OF THE SCENT",
+            "link": "/collections/fragrance?filter.p.tag=floral"
+          }
+        },
+        "note_base": {
+          "type": "focus_card",
+          "settings": {
+            "tone": "editorial-light",
+            "title": "Base Notes",
+            "subtitle": "THE LASTING SIGNATURE",
+            "link": "/collections/fragrance?filter.p.tag=musky"
+          }
+        }
+      },
+      "block_order": [
+        "note_top",
+        "note_heart",
+        "note_base"
+      ],
+      "settings": {
+        "heading": "Find Your Scent Mood",
+        "intro": "Explore fragrances by notes to match your vibe."
+      }
+    },
+    "scent_layering": {
+      "type": "custom-layering-banner",
+      "settings": {
+        "eyebrow": "MAKE IT YOURS",
+        "show_eyebrow": false,
+        "headline": "The Art of Scent Layering",
+        "show_heart": true,
+        "body": "Two scents. A new signature. Start with a lighter fragrance, add a complementary note and experiment in small steps.",
+        "cta_label": "Explore Layering Guide →",
+        "cta_url": "/blogs/editorial"
+      }
+    },
+    "gift_discovery_sets": {
+      "type": "custom-compact-cards-3col",
+      "blocks": {
+        "set_discovery": {
+          "type": "focus_card",
+          "settings": {
+            "tone": "fragrance",
+            "title": "Discovery Set",
+            "subtitle": "EXPLORE MULTIPLE SCENTS",
+            "link": "/collections/fragrance?filter.p.tag=gift-sets"
+          }
+        },
+        "set_gift": {
+          "type": "focus_card",
+          "settings": {
+            "tone": "lashes",
+            "title": "Gift Set",
+            "subtitle": "THE PERFECT PRESENT",
+            "link": "/collections/fragrance?filter.p.tag=gift-sets"
+          }
+        },
+        "set_layering": {
+          "type": "focus_card",
+          "settings": {
+            "tone": "nails",
+            "title": "Layering Set",
+            "subtitle": "CREATE YOUR SIGNATURE",
+            "link": "/collections/fragrance?filter.p.tag=layering"
+          }
+        }
+      },
+      "block_order": [
+        "set_discovery",
+        "set_gift",
+        "set_layering"
+      ],
+      "settings": {
+        "heading": "Gift Sets & Discovery",
+        "intro": "Curated sets to discover, layer, and gift.",
+        "cta_label": "Shop Gift & Discovery Sets →",
+        "cta_url": "/collections/fragrance?filter.p.tag=gift-sets"
+      }
+    },
+    "scent_story": {
+      "type": "custom-brand-values-strip",
+      "blocks": {
+        "val_1": {
+          "type": "value_item",
+          "settings": {
+            "icon": "lash-diamond",
+            "title": "Discover",
+            "description": "Follow the notes that catch your attention."
+          }
+        },
+        "val_2": {
+          "type": "value_item",
+          "settings": {
+            "icon": "values-layers",
+            "title": "Layer",
+            "description": "Try a new combination, one step at a time."
+          }
+        },
+        "val_3": {
+          "type": "value_item",
+          "settings": {
+            "icon": "about-playful",
+            "title": "Remember",
+            "description": "Make a little ritual your signature."
+          }
+        }
+      },
+      "block_order": [
+        "val_1",
+        "val_2",
+        "val_3"
+      ],
+      "settings": {
+        "image_bw": false,
+        "show_heart": false,
+        "placeholder_tone": "fragrance",
+        "placeholder_label": "Fragrance Story Photo",
+        "tape_label": "",
+        "show_eyebrow": false,
+        "show_pillar_desc": false,
+        "headline": "The WANTORI Scent Story",
+        "body": "Scent is personal. It can bring back a place, set a mood or become the detail people remember. Our fragrance edit is built around exploration: discover a family, follow the notes and find the story that feels like yours.",
+        "cta_label": "Our Fragrance Philosophy →",
+        "cta_url": "/blogs/editorial"
+      }
+    },
+    "fragrance_faq": {
+      "type": "custom-faq-accordion",
+      "blocks": {
+        "ffaq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I choose a fragrance family?",
+            "answer": "Start with the mood you enjoy. Floral fragrances are often built around petal-like notes; musky scents tend to feel warm or close to the skin; woody profiles are grounded and textured; citrus scents are bright; sweet fragrances lean comforting; and fresh scents feel airy. Check the actual note list on each product page."
+          }
+        },
+        "ffaq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What does Eau de Parfum mean?",
+            "answer": "Eau de Parfum is a fragrance concentration category. The exact concentration and composition vary by product and manufacturer, so check the product label and specifications for the fragrance you are considering."
+          }
+        },
+        "ffaq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How can I layer fragrances?",
+            "answer": "Start by trying each fragrance on its own so you understand its character. If the product guidance supports layering, apply small amounts and experiment with complementary scent families or notes. Follow each product's application and ingredient guidance."
+          }
+        }
+      },
+      "block_order": [
+        "ffaq_1",
+        "ffaq_2",
+        "ffaq_3"
+      ],
+      "settings": {
+        "heading": "FAQ",
+        "subtitle": "Find answers to common fragrance questions."
+      }
+    },
+    "fragrance_newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "Join Our Newsletter",
+        "body": "Get fragrance stories, note guides and first looks at new arrivals.",
+        "placeholder": "Enter your email",
+        "button_label": "Join the List",
+        "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
+        "tag_value": "newsletter,fragrance"
+      }
+    }
+  },
+  "order": [
+    "fragrance_hero",
+    "scent_families",
+    "fragrance_best_sellers",
+    "scent_mood_notes",
+    "scent_layering",
+    "gift_discovery_sets",
+    "scent_story",
+    "fragrance_faq",
+    "fragrance_newsletter"
+  ]
+}

@@ -101,8 +101,10 @@
     const supportsInitialTarget = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('scroll-initial-target', 'nearest');
 
     let closeTimer = null;
+    let openToken = 0;
 
     const finalizeClosed = () => {
+      openToken += 1;
       if (closeTimer) {
         window.clearTimeout(closeTimer);
         closeTimer = null;
@@ -119,6 +121,7 @@
     };
 
     const openDrawer = async () => {
+      const token = ++openToken;
       if (closeTimer) {
         window.clearTimeout(closeTimer);
         closeTimer = null;
@@ -143,12 +146,14 @@
           await new Promise((resolve) =>
             window.requestAnimationFrame(() => window.requestAnimationFrame(resolve))
           );
+          if (token !== openToken || !drawer.open) return;
         }
         scroller.scrollTo({ left: 0, behavior: prefersReduced ? 'instant' : 'auto' });
       }
     };
 
     const closeDrawer = () => {
+      openToken += 1;
       if (!drawer.open && !drawer.hasAttribute('open')) return;
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!scroller || prefersReduced || scroller.offsetWidth === 0) {
@@ -608,6 +613,121 @@
     });
   };
 
+  /* ------------------------------------------------------------------------
+     11. Copy Promo Code Button (e.g., LASH10)
+     ------------------------------------------------------------------------ */
+  const initCopyCode = () => {
+    if (document.documentElement.dataset.wtCopyBound === 'true') return;
+    document.documentElement.dataset.wtCopyBound = 'true';
+
+    document.addEventListener('click', async (event) => {
+      const btn = event.target.closest('[data-wt-copy-code]');
+      if (!btn) return;
+      const code = btn.dataset.wtCopyCode;
+      if (!code) return;
+      const textEl = btn.querySelector('[data-wt-copy-text]');
+      const original = textEl ? textEl.textContent : code;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        }
+      } catch (e) {
+        // Fallback silently if clipboard permission is unavailable
+      }
+      if (textEl) textEl.textContent = 'Copied!';
+      window.setTimeout(() => {
+        if (textEl) textEl.textContent = original;
+      }, 1600);
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     12. Native <dialog> Tutorial Video Modal (with closedby="any" fallback)
+     ------------------------------------------------------------------------ */
+  const initTutorialModal = () => {
+    if (document.documentElement.dataset.wtModalBound === 'true') return;
+    document.documentElement.dataset.wtModalBound = 'true';
+
+    const supportsClosedBy = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;
+
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-wt-video-open]');
+      if (!trigger) return;
+      const modalId = trigger.dataset.wtVideoOpen;
+      const dialog = modalId ? document.getElementById(modalId) : null;
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+
+      const titleEl = dialog.querySelector('[data-wt-modal-title]');
+      const bodyEl = dialog.querySelector('[data-wt-modal-body]');
+      if (titleEl && trigger.dataset.stepTitle) {
+        titleEl.textContent = trigger.dataset.stepTitle;
+      }
+      if (bodyEl && trigger.dataset.stepDesc) {
+        bodyEl.textContent = trigger.dataset.stepDesc;
+      }
+      if (!dialog.open) dialog.showModal();
+    });
+
+    document.querySelectorAll('dialog[data-wt-tutorial-dialog]').forEach((dialog) => {
+      dialog.addEventListener('close', () => {
+        dialog.returnValue = '';
+        dialog.querySelectorAll('video').forEach((v) => v.pause());
+      });
+
+      if (!supportsClosedBy) {
+        let pressedOutside = false;
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = outside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e) && dialog.open) dialog.close();
+        });
+      }
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     13. Editorial Filter Bar Client-Side Fallback Filtering
+     ------------------------------------------------------------------------ */
+  const initEditorialFilter = () => {
+    document.querySelectorAll('[data-wt-editorial-filter]').forEach((bar) => {
+      if (bar.dataset.wtBound === 'true') return;
+      bar.dataset.wtBound = 'true';
+
+      bar.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-wt-filter-tag]');
+        if (!btn) return;
+        const grid = document.querySelector('[data-wt-editorial-grid]');
+        if (!grid) return;
+        event.preventDefault();
+
+        const wasActive = btn.classList.contains('is-active');
+        const selected = wasActive ? 'all' : (btn.dataset.wtFilterTag || 'all').toLowerCase();
+        bar.querySelectorAll('[data-wt-filter-tag]').forEach((el) => {
+          const isNowActive = !wasActive && el === btn;
+          el.classList.toggle('is-active', isNowActive);
+          el.setAttribute('aria-current', isNowActive ? 'true' : 'false');
+        });
+
+        let visibleCount = 0;
+        grid.querySelectorAll('[data-wt-article-tags]').forEach((card) => {
+          const tags = (card.dataset.wtArticleTags || '').toLowerCase();
+          const show = selected === 'all' || tags.includes(selected);
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        const emptyEl = grid.querySelector('[data-wt-editorial-empty]');
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+      });
+    });
+  };
+
   const bootWantori = () => {
     const tasks = [
       initDesktopNav,
@@ -620,6 +740,9 @@
       initMarquee,
       initPlaceholderAddToast,
       initHorizontalFaq,
+      initCopyCode,
+      initTutorialModal,
+      initEditorialFilter,
     ];
     tasks.forEach((fn) => {
       try {

@@ -2,7 +2,7 @@
 
 - 项目名称：WANTORI® Shopify 独立站
 - 本地路径：`E:\wanroti-spy\wantori-store`
-- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A、M3-B 已完成，待验收后进入 M3-C）  [ ] Codex 审查  [ ] 已上线
+- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A / M3-B / M3-C 全部 6 页已完成并推送线上主题 `#190540775491`，下一阶段 M3-D）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表
 | 页面 | 对应效果图 | 架构拆解 | 文案就绪 | 代码开发 | 视觉对比 QA | Codex 审查 |
@@ -10,9 +10,9 @@
 | 01 首页（含 Phase A 全局底座） | `01_Homepage_首页.png` | [x] | [x] | [x] | [x] | [ ] |
 | 02 穿戴甲频道 | `02_Nails_穿戴甲.png` | [x] | [x] | [x] | [x] | [ ] |
 | 03 美瞳频道 | `03_Lenses_美瞳.png` | [x] | [x] | [x] | [x] | [ ] |
-| 04 假睫毛频道 | `04_Lashes_假睫毛.png` | [x] | [x] | [ ] | [ ] | [ ] |
-| 05 香氛频道 | `05_Fragrance_香氛.png` | [x] | [x] | [ ] | [ ] | [ ] |
-| 06 编辑部杂志 | `06_Editorial_编辑部.png` | [x] | [x] | [ ] | [ ] | [ ] |
+| 04 假睫毛频道 | `04_Lashes_假睫毛.png` | [x] | [x] | [x] | [x] | [ ] |
+| 05 香氛频道 | `05_Fragrance_香氛.png` | [x] | [x] | [x] | [x] | [ ] |
+| 06 编辑部杂志 | `06_Editorial_编辑部.png` | [x] | [x] | [x] | [x] | [ ] |
 | 扩展交易层 | 4 类目 PDP + 抽屉购物车 + 移动端 | [x] | [x] | [ ] | [ ] | [ ] |
 
 ---
@@ -126,6 +126,65 @@
   - `sections/custom-faq-newsletter-split.liquid`、`sections/custom-faq-horizontal.liquid` 的 `FAQPage` JSON-LD 与可见答案 1:1 一致性及 Shopify `customer` 表单提交流程。
   - 03 美瞳频道所有合规提示文案（美区处方要求、非均码提示、严禁直接渲染任何未经供应商核验的度数/材质/含水量数值）。
   - 后续 M3-C / M3-D 将依次开发 04–06 页及 4 类目 PDP + 抽屉购物车升级。
+
+### [棒次 3C - Antigravity 主题开发与视觉自检（M3-C：04 假睫毛 + 05 香氛 + 06 编辑部杂志）]
+- 状态：M3-C 已完成验收并推送同步至线上发布主题 `WANTORI Store`（`#190540775491`），全部 23 个新建/修改主题文件均通过 `shopify-dev-mcp` `validate_theme` 校验（0 Error），所有 schema `name`（含 blocks/presets）≤ 25 字符，0 处 `[VERIFY ...]` / `[CONCEPT ...]` / 硬编码星级泄漏；通过 1440px / 1200px / 390px 三视口视觉与交互自检（含深色区块纯白标题、订阅条纯白 `→` 箭头、`Runway & Street Style` 三列居中防裁切布局、按钮防折行、`LASH10` 复制、原生 `<dialog>` 教程弹窗、互斥 FAQ 手风琴、Editorial 分类筛选及移动端 Top-Layer 抽屉开关）。
+- 本次新建/修改的文件列表：
+  - **共享组件与脚本升级**：
+    - `snippets/wantori-icons.liquid`（修改：新增 `lash-feather`、`lash-diamond`、`lash-clock`、`editorial-beauty`、`editorial-trends`、`editorial-runway`、`editorial-eye`、`editorial-lash`、`editorial-scent`、`copy` 矢量 SVG 图标）
+    - `sections/custom-channel-hero.liquid`（修改：新增 100% 全宽通栏 `lashes` 与 `fragrance` 三段式首屏变体，强制 `word-break: normal; overflow-wrap: normal; hyphens: none;`）
+    - `sections/custom-trust-bar.liquid`（修改：新增 `boxed_style` 柔粉圆角卡片样式及假睫毛图标选项）
+    - `sections/custom-promo-ribbon.liquid`（修改：支持右侧可点击一键复制的 `LASH10` 优惠码框 `data-wt-copy-code`）
+    - `sections/custom-brand-values-strip.liquid`（修改：新增 `image_bw` 黑白/彩色切换、`show_heart` 开关及可选黑色 `cta_label`/`cta_url` 按钮）
+    - `sections/custom-newsletter-bar.liquid`（修改：新增 Editorial 杂志变体——左侧斜切黑白时尚缩略图 + 斜体主标配粉色手绘五角星）
+    - `assets/wantori-global.js`（修改：新增优惠码复制、原生 `<dialog closedby="any">` 教程视频弹窗、Editorial 分类筛选与开关重置、移动端抽屉快速开关竞态保护 `openToken`）
+    - `scripts/seed-store.mjs`（修改：新增 Step 5 幂等创建/更新 `editorial` 博客并绑定 `templateSuffix: "editorial"` + 写入 7 篇英文测试文章，含封面故事 `the-beauty-of-play` 及 `02_COPYWRITING.md` 第 14 节 6 篇上线文章）
+  - **跨页复用新区块（2 个）**：
+    - `sections/custom-visual-taxonomy.liquid`（新建，schema `Visual Taxonomy 6-Col`：左标题+粉下划线 + 右 6 列方图分类卡，复用于 04 假睫毛 6 款睫毛类型与 05 香氛 6 大香调家族，390px 横向 `scroll-snap`）
+    - `sections/custom-compact-cards-3col.liquid`（新建，schema `Compact Cards 3-Col`：左标题+可选单行黑底按钮 + 右 3 张扁平紧凑横卡，在 05 香氛页复用两次：`Find Your Scent Mood` 与 `Gift Sets & Discovery`）
+  - **04 假睫毛频道（`templates/page.lashes.json`，9 模块完整组装，热销区直连 `lashes` 集合）**：
+    - `sections/custom-tutorial-steps.liquid`（新建，schema `Lash Tutorial Steps`：4 张 16:10 教程步骤卡 + 原生 `<dialog closedby="any">` 视频弹窗，关闭自动暂停 `<video>`）
+    - `sections/custom-bundle-showcase.liquid`（新建，schema `Lash Bundles Showcase`：左文 + 中宽幅礼盒展示图 + 右 2 张紧凑套组卡配全宽黑色 `Add to Bag` 按钮，仅真实商品含 `compare_at_price` 时才展示划线价）
+    - `sections/custom-blog-faq-split.liquid`（新建，schema `Guide & FAQ Split`：左 70% `The Lash Guide ☆` 3 篇文章卡 + 右 30% 无框细线 4 条 FAQ 手风琴与 `FAQPage` JSON-LD）
+    - `templates/page.lashes.json`（新建：全量填充 `02_COPYWRITING.md` 第 5 节与 10.4 节文案）
+  - **05 香氛频道（`templates/page.fragrance.json`，9 模块完整组装，热销区直连 `fragrance` 集合）**：
+    - `sections/custom-layering-banner.liquid`（新建，schema `Scent Layering Banner`：100% 全宽深紫粉暗调叠香横幅，含斜体标题 + 粉爱心 + 右侧白底按钮）
+    - `sections/custom-faq-accordion.liquid`（新建，schema `Minimal FAQ Accordion`：左 `FAQ` 粉下划线 + 右极简细线互斥 `<details name="...">` 手风琴与 `FAQPage` JSON-LD）
+    - `templates/page.fragrance.json`（新建：全量填充 `02_COPYWRITING.md` 第 6 节、9.13–9.16 节与 10.5 节文案）
+  - **06 编辑部杂志（`templates/blog.editorial.json`，7 模块完整组装）**：
+    - `sections/custom-editorial-cover.liquid`（新建，schema `Editorial Cover Hero`：100% 全宽暗黑黑白拼贴封面 + 倾斜粉色 `COVER STORY` 胶带 + 3 行 `THE / BEAUTY / OF PLAY ♡` + 右侧 35mm 胶片齿孔秀场框与粉五角星 + `BreadcrumbList` JSON-LD）
+    - `sections/custom-featured-articles.liquid`（新建，schema `Featured Stories 3-Col`：左标题 + 右 3 列黑白杂志精选卡与底部压图粉底标签）
+    - `sections/custom-article-filter-bar.liquid`（新建，schema `Editorial Filter Bar`：淡粉圆角 6 图标分类筛选条，支持点击筛选与再次点击恢复全部）
+    - `sections/custom-runway-strip.liquid`（新建，schema `Runway Style Strip`：全宽黑底带粉色取景框角标 + 中间 5 张斜切黑白秀场街拍图 + 右侧 `FASHION WEEK REPORT →`）
+    - `sections/custom-editorial-feature.liquid`（新建，schema `Editorial Feature`：左黑白眼部特写配倾斜白胶带 `WANTORI®` + 右淡粉编辑宣言 `PLAYFUL BEAUTY, REAL EXPRESSION ♡` 与黑底按钮）
+    - `sections/custom-article-grid-4col.liquid`（新建，schema `Editorial Reads 4-Col`：左标题 + 右 4 列彩色杂志卡，支持 Shopify `blog.articles` 动态分页读取及 0 篇文章时的优雅 Fallback，并联动筛选条）
+    - `templates/blog.editorial.json`（新建：全量填充 `02_COPYWRITING.md` 第 7 节与 14 节文案）
+- **04 假睫毛频道（`templates/page.lashes.json`）待替换真实素材清单**：
+  1. **首屏左右大图（2 张）**：`Channel Hero (Lashes)` 中 `primary_image`（左侧睫毛妆容人像，宽 ≥ 1100px）与 `secondary_image`（右侧睫毛盒与镊子静物图）。
+  2. **6 款睫毛类型方图（6 张）**：`Visual Taxonomy 6-Col (Shop by Lash Type)` 的 6 个 `Category tile` blocks（Natural / Wispy / Volume / Cat-Eye / Clusters / Kits）。
+  3. **假睫毛热销集合商品图**：已直连 `lashes` 集合，为 4 款商品上传实拍图及 `custom.badge_text`。
+  4. **4 步佩戴教程封面图与视频（4 图 + 1 视频）**：`Lash Tutorial Steps` 的 4 张步骤缩略图（16:10）与教程视频（Shopify Hosted `video` 字段）。
+  5. **套组礼盒中图与 2 款真实套组商品**：`Lash Bundles Showcase` 的 `showcase_image` 与 2 个 `Bundle card` 绑定的真实套组商品。
+  6. **3 篇假睫毛指南封面图（3 张）**：`Guide & FAQ Split` 的 3 个 `Guide article` blocks。
+- **05 香氛频道（`templates/page.fragrance.json`）待替换真实素材清单**：
+  1. **首屏左右大图（2 张）**：`Channel Hero (Fragrance)` 中 `primary_image`（左侧花瓣人像）与 `secondary_image`（右侧粉晶香水瓶静物）。
+  2. **6 大香调家族方图（6 张）**：`Visual Taxonomy 6-Col (Discover by Scent Family)` 的 6 个 `Category tile` blocks（FLORAL / MUSKY / WOODY / CITRUS / SWEET / FRESH）。
+  3. **香氛热销集合商品图**：已直连 `fragrance` 集合，为 4 款香水/礼盒上传实拍图。
+  4. **三调卡与礼盒探索卡配图（6 张）**：`Find Your Scent Mood`（Top / Heart / Base Notes）3 张 + `Gift Sets & Discovery`（Discovery / Gift / Layering Set）3 张横图。
+  5. **叠香暗调横幅背景图（1 张）**：`Scent Layering Banner` 的全宽背景图（宽 ≥ 1600px）。
+  6. **香氛品牌故事彩图（1 张）**：`Brand Values Strip (The WANTORI Scent Story)` 的 `image`（已关闭黑白滤镜）。
+- **06 编辑部杂志（`templates/blog.editorial.json`）待替换真实素材清单**：
+  1. **封面主图与胶片秀场图（2 张）**：`Editorial Cover Hero` 的 `cover_image`（高反差黑白封面人像，宽 ≥ 1600px）与 `film_image`（竖版秀场全身图）。
+  2. **3 篇精选黑白故事封面（3 张）**：`Featured Stories 3-Col` 的 3 个 `Featured story` blocks。
+  3. **秀场街拍 5 联黑白图（5 张）**：`Runway Style Strip` 的 5 个 `Runway photo` blocks。
+  4. **编辑部宣言眼部黑白特写（1 张）**：`Editorial Feature` 的 `image`。
+  5. **更多杂志文章封面（4–7 张）**：运行 `node scripts/seed-store.mjs` 创建 `editorial` 博客与 7 篇文章后，在 Shopify Admin 为文章上传彩色封面图（未传图前自动使用彩色占位样式）。
+  6. **订阅条左侧黑白时尚图（1 张）**：`Newsletter Bar (Editorial)` 的 `editorial_image`。
+- 需要 Codex 重点审查的文件与逻辑：
+  - `sections/custom-tutorial-steps.liquid` 与 `assets/wantori-global.js` 的原生 `<dialog closedby="any">` 弹窗与跨浏览器外部点击关闭回退逻辑。
+  - `sections/custom-article-filter-bar.liquid` + `sections/custom-article-grid-4col.liquid` 在真实 Shopify `blog.articles` 分页模式与 0 篇文章 Fallback 模式下的标签过滤一致性。
+  - `scripts/seed-store.mjs` Step 5 的 `blogCreate`/`blogUpdate`/`articleCreate` 幂等逻辑与线上模板后缀绑定回退机制。
+  - 后续 M3-D 将集中开发 4 类目专属商品详情页（PDP）、抽屉购物车（动态 \$49 包邮进度条 + 智能凑单加购区）及最终全站验收。
 
 ### [棒次 4 - Codex 代码审查与脚本搭建]
 - 状态：待开始

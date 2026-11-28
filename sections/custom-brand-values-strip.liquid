@@ -1,4 +1,4 @@
-<section class="wt-section wt-values-strip" aria-labelledby="wt-values-heading-{{ section.id }}">
+<section class="wt-section wt-values-strip{% unless section.settings.image_bw %} wt-values-strip--color{% endunless %}" aria-labelledby="wt-values-heading-{{ section.id }}">
   <div class="wt-container">
     <div class="wt-values-strip__card">
       <div class="wt-values-strip__media">
@@ -14,15 +14,17 @@
               alt: section.settings.image.alt | default: section.settings.headline
           }}
         {%- else -%}
-          <div class="wt-placeholder wt-placeholder--editorial-light">
+          <div class="wt-placeholder wt-placeholder--{{ section.settings.placeholder_tone | default: 'editorial-light' }}">
             {% render 'wantori-icons', icon: 'image-placeholder', class: 'wt-placeholder__icon' %}
-            <span class="wt-placeholder__label">B&amp;W Editorial Portrait</span>
+            <span class="wt-placeholder__label">{{ section.settings.placeholder_label | default: 'Brand Editorial Photo' | escape }}</span>
           </div>
         {%- endif -%}
 
-        <span class="wt-values-strip__heart wt-inline-sketch" aria-hidden="true">
-          {% render 'wantori-icons', icon: 'heart-sketch' %}
-        </span>
+        {%- if section.settings.show_heart -%}
+          <span class="wt-values-strip__heart wt-inline-sketch" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        {%- endif -%}
 
         {%- if section.settings.tape_label != blank -%}
           <span class="wt-values-strip__tape" aria-hidden="true">
@@ -40,6 +42,13 @@
         </h2>
         {%- if section.settings.body != blank -%}
           <p class="wt-values-strip__body">{{ section.settings.body | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <div class="wt-values-strip__cta">
+            <a href="{{ section.settings.cta_url | default: '/blogs/editorial' }}" class="wt-btn wt-btn--dark wt-values-strip__cta-btn">
+              {{ section.settings.cta_label | escape }}
+            </a>
+          </div>
         {%- endif -%}
       </div>
 
@@ -89,6 +98,19 @@
     object-fit: cover;
     display: block;
     filter: grayscale(100%) contrast(1.06);
+  }
+
+  .wt-values-strip--color .wt-values-strip__img {
+    filter: none;
+  }
+
+  .wt-values-strip__cta {
+    margin-top: 6px;
+  }
+
+  .wt-values-strip__cta-btn {
+    padding: 8px 16px;
+    font-size: 12px;
   }
 
   .wt-values-strip__heart {
@@ -244,6 +266,35 @@
       "label": "Left editorial image"
     },
     {
+      "type": "checkbox",
+      "id": "image_bw",
+      "label": "Apply black & white filter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heart",
+      "label": "Show pink sketch heart on photo",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "placeholder_tone",
+      "label": "Placeholder tone",
+      "default": "editorial-light",
+      "options": [
+        { "value": "editorial-light", "label": "Editorial Silver" },
+        { "value": "fragrance", "label": "Blush Fragrance" },
+        { "value": "nails", "label": "Soft Pink" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "placeholder_label",
+      "label": "Placeholder label",
+      "default": "B&W Editorial Portrait"
+    },
+    {
       "type": "text",
       "id": "tape_label",
       "label": "Tilted tape label",
@@ -278,6 +329,16 @@
       "id": "body",
       "label": "Body copy",
       "default": "A set can be a finishing touch, a conversation starter or simply a tiny reason to feel put together. Choose what makes you smile, then make it yours."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Optional CTA button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Optional CTA button URL"
     }
   ],
   "blocks": [
@@ -294,7 +355,9 @@
             { "value": "about-confident", "label": "Sparkle Star" },
             { "value": "about-playful", "label": "Heart" },
             { "value": "values-layers", "label": "Layers" },
-            { "value": "about-everyday", "label": "Sun" }
+            { "value": "about-everyday", "label": "Sun" },
+            { "value": "lash-diamond", "label": "Diamond" },
+            { "value": "lash-feather", "label": "Feather" }
           ]
         },
         {
