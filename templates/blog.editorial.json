@@ -11,7 +11,7 @@
         "headline_line_3": "OF PLAY",
         "supporting_line": "Beauty notes for curious minds, changing moods and the joy of trying something new.",
         "cta_label": "Read the Cover Story →",
-        "cta_url": "/blogs/editorial/the-beauty-of-play"
+        "cta_url": ""
       }
     },
     "featured_stories": {
@@ -23,7 +23,7 @@
             "badge": "BEAUTY GUIDE",
             "title": "The Art of a Look That Feels Like You",
             "excerpt": "Forget the rulebook. Start with the mood you want and build a look that feels natural to you.",
-            "link": "/blogs/editorial/the-art-of-a-look-that-feels-like-you"
+            "link": "/collections/all"
           }
         },
         "fs_2": {
@@ -32,7 +32,7 @@
             "badge": "RUNWAY",
             "title": "From the Runway to Your Everyday",
             "excerpt": "A closer look at the shapes, finishes and beauty details moving from fashion week into daily routines.",
-            "link": "/blogs/editorial/the-beauty-of-play"
+            "link": "/pages/nails"
           }
         },
         "fs_3": {
@@ -41,7 +41,7 @@
             "badge": "FRAGRANCE STORIES",
             "title": "A Fragrance Wardrobe for Every Mood",
             "excerpt": "Explore scent families, note pyramids and the small rituals that make fragrance feel personal.",
-            "link": "/blogs/editorial/fragrance-wardrobe-scent-families"
+            "link": "/pages/fragrance"
           }
         }
       },
@@ -162,7 +162,7 @@
       "settings": {
         "heading": "RUNWAY & STREET STYLE",
         "cta_label": "FASHION WEEK REPORT",
-        "cta_url": "/blogs/editorial/the-beauty-of-play"
+        "cta_url": "/collections/all"
       }
     },
     "editorial_feature": {
@@ -173,8 +173,8 @@
         "headline_line_1": "PLAYFUL BEAUTY,",
         "headline_line_2": "REAL EXPRESSION",
         "body": "Beauty is not a checklist. It is a language you get to speak in your own way — celebrating the details, experiments and everyday rituals that make personal style feel personal.",
-        "cta_label": "Read the Full Feature →",
-        "cta_url": "/blogs/editorial/the-art-of-a-look-that-feels-like-you"
+        "cta_label": "Read Our Story →",
+        "cta_url": "/pages/about"
       }
     },
     "more_editorial_reads": {
@@ -188,7 +188,7 @@
             "filter_tags": "lens-guide,beauty-guide",
             "title": "A Beginner's Guide to Colored Contact Lenses",
             "excerpt": "Learn why a professional eye exam, valid prescription and proper fitting matter before choosing a shade.",
-            "link": "/blogs/editorial/beginners-guide-to-colored-contact-lenses"
+            "link": "/pages/lenses#lens-guide"
           }
         },
         "rd_2": {
@@ -199,7 +199,7 @@
             "filter_tags": "trends,beauty-guide",
             "title": "Square, Almond or Oval? Find Your Nail Shape",
             "excerpt": "Compare six popular silhouettes and learn how to choose a press-on shape that suits your routine.",
-            "link": "/blogs/editorial/how-to-choose-your-nail-shape"
+            "link": "/pages/nails"
           }
         },
         "rd_3": {
@@ -210,7 +210,7 @@
             "filter_tags": "lash-guide,beauty-guide",
             "title": "Natural, Wispy or Volume? Find Your Lash Style",
             "excerpt": "Compare natural, wispy, volume, cat-eye and cluster lash styles to find your everyday finish.",
-            "link": "/blogs/editorial/natural-wispy-volume-lash-styles"
+            "link": "/pages/lashes"
           }
         },
         "rd_4": {
@@ -221,7 +221,7 @@
             "filter_tags": "fragrance-stories,runway",
             "title": "Top, Heart and Base Notes: How Fragrance Unfolds",
             "excerpt": "Explore how a scent story develops from its bright first impression to its lasting foundation.",
-            "link": "/blogs/editorial/top-heart-base-fragrance-notes"
+            "link": "/pages/fragrance"
           }
         }
       },

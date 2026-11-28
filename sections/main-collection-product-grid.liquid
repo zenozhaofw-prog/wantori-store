@@ -53,8 +53,15 @@
   </li>
 {%- endcapture -%}
 
-<section class="wt-section wt-col-catalog" aria-label="Product catalog">
+<section class="wt-section wt-col-catalog" aria-labelledby="wt-col-catalog-heading-{{ section.id }}">
   <div class="wt-container">
+    <h2 id="wt-col-catalog-heading-{{ section.id }}" class="wt-sr-only">
+      {%- if col_handle == 'all' -%}
+        All Products
+      {%- else -%}
+        {{ collection.title | escape }} Products
+      {%- endif -%}
+    </h2>
     {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
       <aside id="main-collection-filters" data-id="{{ section.id }}" aria-label="Filter and sort products">
         {% render 'facets',

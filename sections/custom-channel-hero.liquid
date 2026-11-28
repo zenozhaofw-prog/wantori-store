@@ -4,7 +4,7 @@
   assign channel_name = section.settings.breadcrumb_label | default: page.title | default: section.settings.headline
 -%}
 
-<section class="wt-section wt-ch-hero wt-ch-hero--{{ variant }}" aria-label="{{ section.settings.eyebrow | default: channel_name | escape }}">
+<section class="wt-section wt-ch-hero wt-ch-hero--{{ variant }}" aria-label="{{ channel_name | escape }} channel hero">
   {%- if variant == 'lenses' -%}
     <div class="wt-ch-hero__lenses-stage">
       <div class="wt-ch-hero__lenses-left">

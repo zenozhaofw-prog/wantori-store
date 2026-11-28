@@ -2,7 +2,7 @@
 
 - 项目名称：WANTORI® Shopify 独立站
 - 本地路径：`E:\wanroti-spy\wantori-store`
-- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [x] Antigravity 编码（M3-A/B/C、M4-A、M4-B、M5-A 全站核心页、辅助页与兜底页已上线至 `#190540775491`，5 个后台辅助页面已完成建档与模板绑定，待进入 M5-B 全站质检）  [ ] Codex 审查  [ ] 已上线
+- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [x] Antigravity 编码（M3-A/B/C、M4-A、M4-B、M5-A、M5-B 全站开发、辅助页建档、原生政策补齐、全站死链清零与质检修复已全部推送至线上发布主题 `#190540775491`）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表
 | 页面 | 对应效果图 | 架构拆解 | 文案就绪 | 代码开发 | 视觉对比 QA | Codex 审查 |
@@ -269,7 +269,18 @@
   - `member-perks`（`Member Perks`）：**CREATED** | `gid://shopify/Page/173914751043` | `templateSuffix: ""` → `page.json`（含首单 10% OFF / 满 $49 包邮 / 新品预览及 `/collections/all` 内链）
 - **M5-A 待商家后续配置 / M5-B 待补齐项**：
   1. **待上传配图（可选）**：`About Brand Story` 的 `image` 及 `Page Header Banner` 的 `film_image`（未传图前自动渲染高对比黑白杂志占位框与 35mm 胶片占位）。
-  2. **4 项原生政策页**：`/policies/shipping-policy`、`/policies/refund-policy`、`/policies/terms-of-service`、`/policies/privacy-policy` 需在 Shopify Admin → Settings → Policies 填入正式政策文案，随后进入 M5-B 全站死链清零与质检。
+  2. **4 项原生政策页**：已全部补齐并上线生效（`/policies/shipping-policy`、`/policies/refund-policy`、`/policies/terms-of-service`、`/policies/privacy-policy` 均实测 HTTP 200 且含完整政策正文）。
+
+### [棒次 3G - Antigravity 全站收官质检与线上发布（M5-B：死链清零 + 全量 Theme Check + SEO/无障碍/性能修复）]
+- 状态：M5-B 全部 6 处质检修复已完成验证并推送同步至线上发布主题 `WANTORI Store`（`#190540775491`），临时审计脚本已清理完毕。全站 24 个关键路由 0 意外 404，全库 220 文件 `shopify theme check` 达成 **0 Error**，4 个代表页面在 `1440px` / `390px` 均 **0 JS 控制台报错、0 横向溢出**。
+- 本次 M5-B 检出并修复的 6 个文件：
+  1. `templates/blog.editorial.json`（修复死链：清理 7 处指向已删除测试博客文章的 404 链接，Cover Hero 留空自动回退 `#editorial-featured`（发布真文章后自动切至首篇 `article.url`），Featured Stories / Runway / Editorial Feature / More Editorial Reads 回退链接全部指向有效 200 路由 `/collections/all`、`/pages/nails`、`/pages/lenses#lens-guide`、`/pages/lashes`、`/pages/fragrance`、`/pages/about`）
+  2. `layout/theme.liquid`（修复 SEO 与性能：新增智能 `<meta name="description">` 兜底解决 `/` 与 `/collections/all` 缺失元描述问题；补全 `<meta name="theme-color" content="#111111">`；将 2 处 Dawn 原生字体 `<link rel="preload">` 升级为 `preload_tag` 过滤器，消除 2 条 `AssetPreload` 警告）
+  3. `sections/main-collection-product-grid.liquid`（修复无障碍标题跳级：新增语义 `.wt-sr-only` `<h2>`（`All Products` / `{{ collection.title }} Products`）并通过 `aria-labelledby` 绑定目录区，修复 `/collections/all` 从 `<h1>` 直跳 `<h3>` 的层级断层）
+  4. `sections/custom-channel-hero.liquid`（修复无障碍地标误标：将 `aria-label` 由默认回退 `"WANTORI NAILS"` 的 `eyebrow` 修正为 `{{ channel_name }} channel hero`，`/pages/lashes` 已复测生效）
+  5. `sections/custom-guide-banner.liquid`（优化锚点体验：为 `.wt-guide-banner` 增加 `scroll-margin-top: 96px`，避免 `/pages/lenses#lens-guide` 跳转后被吸顶导航遮挡）
+  6. `sections/email-signup-banner.liquid`（修复全库唯一 Error：将 Dawn 历史遗留 `"templates": ["password"]` 升级为 OS 2.0 规范 `"enabled_on": { "templates": ["password"] }`，全库 220 文件 `shopify theme check` 达成 **0 Error**）
+- 复检结果：`shopify theme check`（220 文件）**0 Error**（剩余 15 条非错误 Warning 均为 Dawn 历史孤立图标片段/密码页/Google Fonts CDN 提示）；5 个修改后的 Section/Template 文件 `validate_theme` 均为 **0 Error、0 Warning**；全部 24 路由与 `/blogs/editorial` 站内 10 处链接均为 **0 意外 404**；4 个代表页面在 `1440px` / `390px` 均 **0 JS 控制台报错、0 横向溢出**。
 
 ### [棒次 4 - Codex 代码审查与脚本搭建]
 - 状态：待开始

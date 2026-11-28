@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    <meta name="theme-color" content="#111111">
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,9 +29,19 @@
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
+    {%- liquid
+      assign wantori_meta_desc = page_description
+      if wantori_meta_desc == blank
+        if request.page_type == 'collection' and collection.description != blank
+          assign wantori_meta_desc = collection.description | strip_html | strip | truncate: 160
+        elsif shop.description != blank
+          assign wantori_meta_desc = shop.description | strip_html | strip | truncate: 160
+        else
+          assign wantori_meta_desc = 'Discover WANTORI: expressive press-on nails, colored contact lenses, false eyelashes and curated Eau de Parfum. A Little Play, Every Day.'
+        endif
+      endif
+    -%}
+    <meta name="description" content="{{ wantori_meta_desc | escape }}">
 
     {% render 'meta-tags' %}
 
@@ -205,10 +215,10 @@
     <script src="{{ 'wantori-global.js' | asset_url }}" defer="defer"></script>
 
     {%- unless settings.type_body_font.system? -%}
-      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
+      {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- endunless -%}
     {%- unless settings.type_header_font.system? -%}
-      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
+      {{ settings.type_header_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {%- endunless -%}
 
     {%- if settings.predictive_search_enabled -%}
