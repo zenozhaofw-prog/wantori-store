@@ -1,76 +1,178 @@
 {%- liquid
   assign category_blocks = section.blocks | where: 'type', 'category'
   assign faq_items = section.blocks | where: 'type', 'faq_item'
+  assign support_email = section.settings.concierge_email | default: 'hello@wantori.com'
+  assign has_visible_categories = false
+  for cat in category_blocks
+    assign cat_id_check = cat.settings.anchor_id | default: cat.settings.title | handleize
+    for item in faq_items
+      assign item_cat_check = item.settings.category_id | handleize
+      if item_cat_check == cat_id_check
+        assign has_visible_categories = true
+        break
+      endif
+    endfor
+    if has_visible_categories
+      break
+    endif
+  endfor
 -%}
 
 <div class="wt-section wt-faq-center">
-  <div class="wt-container">
-    <div class="wt-faq-center__wrap">
-      {%- for cat in category_blocks -%}
-        {%- liquid
-          assign cat_id = cat.settings.anchor_id | default: cat.settings.title | handleize
-          assign heading_id = 'wt-faq-cat-' | append: section.id | append: '-' | append: forloop.index
-          assign has_matches = false
-          for item in faq_items
-            assign item_cat = item.settings.category_id | handleize
-            if item_cat == cat_id
-              assign has_matches = true
-              break
-            endif
-          endfor
-        -%}
-        {%- if has_matches -%}
-          <section
-            id="{{ cat_id }}"
-            class="wt-faq-group"
-            aria-labelledby="{{ heading_id }}"
-            {{ cat.shopify_attributes }}
-          >
-            <div class="wt-faq-group__head">
-              <h2 id="{{ heading_id }}" class="wt-display-title wt-faq-group__title">
-                {{ cat.settings.title | escape }}
+  <div class="wt-container wt-faq-center__container">
+    <div class="wt-faq-center__layout{% unless has_visible_categories %} wt-faq-center__layout--single{% endunless %}">
+      {%- if has_visible_categories -%}
+        <aside class="wt-faq-sidebar" aria-label="FAQ navigation and support">
+          <div class="wt-faq-toc">
+            <div class="wt-faq-toc__head">
+              <span class="wt-faq-toc__eyebrow">{{ section.settings.toc_eyebrow | default: 'HELP DIRECTORY' | escape }}</span>
+              <h2 class="wt-display-title wt-faq-toc__title">
+                {{ section.settings.toc_heading | default: 'Quick Topics' | escape }}
               </h2>
-              {%- if cat.settings.subtitle != blank -%}
-                <p class="wt-faq-group__sub">{{ cat.settings.subtitle | escape }}</p>
-              {%- endif -%}
             </div>
+
+            <nav class="wt-faq-toc__nav" aria-label="Quick Topics">
+              <ol class="wt-faq-toc__list">
+                {%- assign toc_num = 0 -%}
+                {%- for cat in category_blocks -%}
+                  {%- liquid
+                    assign cat_id = cat.settings.anchor_id | default: cat.settings.title | handleize
+                    assign cat_count = 0
+                    for item in faq_items
+                      assign item_cat = item.settings.category_id | handleize
+                      if item_cat == cat_id
+                        assign cat_count = cat_count | plus: 1
+                      endif
+                    endfor
+                  -%}
+                  {%- if cat_count > 0 -%}
+                    {%- assign toc_num = toc_num | plus: 1 -%}
+                    <li class="wt-faq-toc__item">
+                      <a href="#{{ cat_id }}" class="wt-faq-toc__link">
+                        <span class="wt-faq-toc__num" aria-hidden="true">
+                          {%- if toc_num < 10 -%}0{%- endif -%}{{ toc_num }}
+                        </span>
+                        <span class="wt-faq-toc__label">{{ cat.settings.title | escape }}</span>
+                        <span class="wt-faq-toc__count" aria-hidden="true">{{ cat_count }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ol>
+            </nav>
+          </div>
+
+          <div class="wt-faq-concierge">
+            <span class="wt-faq-concierge__corner wt-faq-concierge__corner--tr" aria-hidden="true"></span>
+            <span class="wt-faq-concierge__corner wt-faq-concierge__corner--bl" aria-hidden="true"></span>
+            <span class="wt-faq-concierge__tag">{{ section.settings.concierge_badge | default: 'CLIENT CARE' | escape }}</span>
+            <p class="wt-faq-concierge__title">{{ section.settings.concierge_heading | default: 'Need Direct Support?' | escape }}</p>
+
+            <div class="wt-faq-concierge__meta">
+              <div class="wt-faq-concierge__row">
+                <span class="wt-faq-concierge__icon" aria-hidden="true">
+                  {% render 'wantori-icons', icon: 'mail' %}
+                </span>
+                <a href="mailto:{{ support_email | escape }}" class="wt-faq-concierge__email">
+                  {{ support_email | escape }}
+                </a>
+              </div>
+              <div class="wt-faq-concierge__row">
+                <span class="wt-faq-concierge__icon" aria-hidden="true">
+                  {% render 'wantori-icons', icon: 'lash-clock' %}
+                </span>
+                <span class="wt-faq-concierge__hours">
+                  {{ section.settings.concierge_hours | default: 'Mon – Fri, 9:00 AM – 6:00 PM EST' | escape }}
+                </span>
+              </div>
+            </div>
+
+            <a
+              href="{{ section.settings.cta_url | default: '/pages/contact' }}"
+              class="wt-faq-concierge__link"
+            >
+              <span>{{ section.settings.concierge_link_label | default: 'Message Concierge' | escape }}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </aside>
+      {%- endif -%}
+
+      <div class="wt-faq-main">
+        {%- assign group_num = 0 -%}
+        {%- for cat in category_blocks -%}
+          {%- liquid
+            assign cat_id = cat.settings.anchor_id | default: cat.settings.title | handleize
+            assign heading_id = 'wt-faq-cat-' | append: section.id | append: '-' | append: forloop.index
+            assign has_matches = false
+            for item in faq_items
+              assign item_cat = item.settings.category_id | handleize
+              if item_cat == cat_id
+                assign has_matches = true
+                break
+              endif
+            endfor
+          -%}
+          {%- if has_matches -%}
+            {%- assign group_num = group_num | plus: 1 -%}
+            <section
+              id="{{ cat_id }}"
+              class="wt-faq-group"
+              aria-labelledby="{{ heading_id }}"
+              {{ cat.shopify_attributes }}
+            >
+              <div class="wt-faq-group__head">
+                <div class="wt-faq-group__title-row">
+                  <span class="wt-faq-group__badge" aria-hidden="true">
+                    {%- if group_num < 10 -%}0{%- endif -%}{{ group_num }}
+                  </span>
+                  <h2 id="{{ heading_id }}" class="wt-display-title wt-faq-group__title">
+                    {{ cat.settings.title | escape }}
+                  </h2>
+                </div>
+                {%- if cat.settings.subtitle != blank -%}
+                  <p class="wt-faq-group__sub">{{ cat.settings.subtitle | escape }}</p>
+                {%- endif -%}
+              </div>
+
+              <div class="wt-faq-group__list">
+                {%- for item in faq_items -%}
+                  {%- assign item_cat = item.settings.category_id | handleize -%}
+                  {%- if item_cat == cat_id -%}
+                    <details class="wt-faq-row" {{ item.shopify_attributes }}>
+                      <summary class="wt-faq-row__summary">
+                        <span class="wt-faq-row__question">{{ item.settings.question | escape }}</span>
+                        <span class="wt-faq-row__icon" aria-hidden="true">+</span>
+                      </summary>
+                      <div class="wt-faq-row__answer">
+                        <p>{{ item.settings.answer | escape }}</p>
+                      </div>
+                    </details>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </section>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if category_blocks.size == 0 and faq_items.size > 0 -%}
+          <section class="wt-faq-group" aria-label="Frequently Asked Questions">
             <div class="wt-faq-group__list">
               {%- for item in faq_items -%}
-                {%- assign item_cat = item.settings.category_id | handleize -%}
-                {%- if item_cat == cat_id -%}
-                  <details class="wt-faq-row" {{ item.shopify_attributes }}>
-                    <summary class="wt-faq-row__summary">
-                      <span class="wt-faq-row__question">{{ item.settings.question | escape }}</span>
-                      <span class="wt-faq-row__icon" aria-hidden="true">+</span>
-                    </summary>
-                    <div class="wt-faq-row__answer">
-                      <p>{{ item.settings.answer | escape }}</p>
-                    </div>
-                  </details>
-                {%- endif -%}
+                <details class="wt-faq-row" {{ item.shopify_attributes }}>
+                  <summary class="wt-faq-row__summary">
+                    <span class="wt-faq-row__question">{{ item.settings.question | escape }}</span>
+                    <span class="wt-faq-row__icon" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="wt-faq-row__answer">
+                    <p>{{ item.settings.answer | escape }}</p>
+                  </div>
+                </details>
               {%- endfor -%}
             </div>
           </section>
         {%- endif -%}
-      {%- endfor -%}
-
-      {%- if category_blocks.size == 0 and faq_items.size > 0 -%}
-        <section class="wt-faq-group" aria-label="Frequently Asked Questions">
-          <div class="wt-faq-group__list">
-            {%- for item in faq_items -%}
-              <details class="wt-faq-row" {{ item.shopify_attributes }}>
-                <summary class="wt-faq-row__summary">
-                  <span class="wt-faq-row__question">{{ item.settings.question | escape }}</span>
-                  <span class="wt-faq-row__icon" aria-hidden="true">+</span>
-                </summary>
-                <div class="wt-faq-row__answer">
-                  <p>{{ item.settings.answer | escape }}</p>
-                </div>
-              </details>
-            {%- endfor -%}
-          </div>
-        </section>
-      {%- endif -%}
+      </div>
     </div>
 
     {%- if section.settings.show_contact_cta -%}
@@ -79,7 +181,7 @@
           <span class="wt-faq-cta__icon" aria-hidden="true">
             {% render 'wantori-icons', icon: 'headset' %}
           </span>
-          <div>
+          <div class="wt-faq-cta__copy">
             <h2 id="wt-faq-cta-title-{{ section.id }}" class="wt-display-title wt-faq-cta__title">
               {{ section.settings.cta_heading | default: 'Still Have Questions?' | escape }}
             </h2>
@@ -121,53 +223,369 @@
 {%- endif -%}
 
 {% stylesheet %}
+  /* Soft Blush Canvas with Subtle Pink/Lavender Ambient Glow (overflow-x: clip preserves sticky sidebar) */
   .wt-faq-center {
-    background-color: var(--color-bg-primary);
-    padding-block: 40px 52px;
+    background-color: #FAF3F7;
+    background-image:
+      radial-gradient(ellipse 58% 320px at 14% 0%, rgba(233, 30, 99, 0.065) 0%, rgba(250, 243, 247, 0) 70%),
+      radial-gradient(ellipse 52% 300px at 88% 0%, rgba(191, 168, 232, 0.14) 0%, rgba(250, 243, 247, 0) 72%);
+    padding-block: 44px 60px;
+    overflow-x: clip;
   }
 
-  .wt-faq-center__wrap {
-    max-width: 900px;
+  /* Strict Left & Right Edge Alignment with custom-page-banner (.wt-container = var(--wt-container, 1320px)) */
+  .wt-faq-center__container {
+    max-width: var(--wt-container, 1320px);
+    width: 100%;
     margin-inline: auto;
+  }
+
+  .wt-faq-center__layout {
+    display: grid;
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .wt-faq-center__layout--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Left Sticky Sidebar (Desktop >= 990px) */
+  .wt-faq-sidebar {
+    position: sticky;
+    top: 96px;
     display: flex;
     flex-direction: column;
-    gap: 42px;
+    gap: 18px;
+    min-inline-size: 0;
+  }
+
+  .wt-faq-toc {
+    background-color: #FFFFFF;
+    border: 1px solid #EAE0E5;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+    padding: 22px 20px 18px;
+  }
+
+  .wt-faq-toc__head {
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #F1E8EC;
+  }
+
+  .wt-faq-toc__eyebrow {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #E91E63;
+    margin-bottom: 4px;
+  }
+
+  .wt-faq-toc__title {
+    font-size: 22px;
+    line-height: 1.15;
+    color: #111111;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-faq-toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .wt-faq-toc__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #1A1A1A;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  }
+
+  .wt-faq-toc__link:hover {
+    background-color: #FFF5F9;
+    color: #E91E63;
+  }
+
+  .wt-faq-toc__num {
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #E91E63;
+    background-color: #FFF0F6;
+    border: 1px solid #F8CBE0;
+    border-radius: 999px;
+    min-width: 28px;
+    height: 22px;
+    padding-inline: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .wt-faq-toc__link:hover .wt-faq-toc__num {
+    background-color: #E91E63;
+    border-color: #E91E63;
+    color: #FFFFFF;
+  }
+
+  .wt-faq-toc__label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .wt-faq-toc__count {
+    font-size: 11px;
+    font-weight: 600;
+    color: #777074;
+    flex-shrink: 0;
+  }
+
+  /* Compact Matte-Black Concierge Micro Card */
+  .wt-faq-concierge {
+    position: relative;
+    background-color: #111111;
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: clip;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12);
+  }
+
+  .wt-faq-concierge__corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: rgba(233, 30, 99, 0.85);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .wt-faq-concierge__corner--tr {
+    top: 11px;
+    right: 11px;
+    border-width: 1.5px 1.5px 0 0;
+  }
+
+  .wt-faq-concierge__corner--bl {
+    bottom: 11px;
+    left: 11px;
+    border-width: 0 0 1.5px 1.5px;
+  }
+
+  .wt-faq-concierge__tag {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background-color: #E91E63;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+  }
+
+  .wt-faq-concierge__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.18;
+    color: #FFFFFF;
+  }
+
+  .wt-faq-concierge__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-block: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wt-faq-concierge__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .wt-faq-concierge__icon {
+    color: #E91E63;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .wt-faq-concierge__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wt-faq-concierge__email {
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #E91E63;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    word-break: break-word;
+  }
+
+  .wt-faq-concierge__email:hover {
+    color: #F79AC0;
+  }
+
+  .wt-faq-concierge__hours {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .wt-faq-concierge__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background-color: #1C1C1C;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .wt-faq-concierge__link:hover {
+    border-color: #E91E63;
+    background-color: #26181F;
+    color: #FFFFFF;
+  }
+
+  /* Right Main Column: Pure White Category Reading Cards */
+  .wt-faq-main {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
 
   .wt-faq-group {
+    background-color: #FFFFFF;
+    border: 1px solid #EAE0E5;
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(17, 17, 17, 0.04);
+    padding: 28px 32px 24px;
     scroll-margin-top: 96px;
   }
 
   .wt-faq-group__head {
     margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 16px;
+    border-bottom: 1px solid #EFE7EB;
+  }
+
+  .wt-faq-group__title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .wt-faq-group__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 24px;
+    padding-inline: 9px;
+    border-radius: 999px;
+    background-color: #E91E63;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
   }
 
   .wt-faq-group__title {
-    font-size: clamp(24px, 2.5vw, 31px);
-    line-height: 1.14;
+    font-size: clamp(23px, 2.3vw, 29px);
+    line-height: 1.15;
+    color: #111111;
     word-break: normal;
     overflow-wrap: normal;
     hyphens: none;
   }
 
   .wt-faq-group__sub {
-    margin: 5px 0 0;
+    margin: 7px 0 0;
     font-family: var(--font-body);
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #524D50;
   }
 
-  /* Frameless Thin-Line Native <details>/<summary> Accordion */
+  /* Native <details>/<summary> Accordion (Zero Headings Inside <summary>) */
   .wt-faq-group__list {
     display: flex;
     flex-direction: column;
   }
 
   .wt-faq-row {
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid #EFE7EB;
+    border-left: 3px solid transparent;
+    border-radius: 0 10px 10px 0;
+    padding-inline: 14px 16px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wt-faq-row:last-child {
+    border-bottom: 0;
+  }
+
+  .wt-faq-row[open] {
+    background-color: #FFF5F9;
+    border-left-color: #E91E63;
+    border-bottom-color: #F6DCE7;
+    margin-block: 4px;
+  }
+
+  .wt-faq-row[open]:last-child {
+    border-bottom: 0;
   }
 
   .wt-faq-row__summary {
@@ -177,12 +595,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 2px;
+    padding-block: 17px;
+    border-radius: 6px;
     font-family: var(--font-body);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
-    line-height: 1.4;
-    color: var(--color-text-primary);
+    line-height: 1.44;
+    color: #111111;
     transition: color 0.18s ease;
   }
 
@@ -191,25 +610,40 @@
   }
 
   .wt-faq-row__summary:hover {
-    color: var(--color-accent-pink);
+    color: #C2185B;
+  }
+
+  .wt-faq-row[open] .wt-faq-row__summary {
+    color: #111111;
+    padding-bottom: 10px;
   }
 
   .wt-faq-row__question {
-    min-width: 0;
+    min-inline-size: 0;
   }
 
   .wt-faq-row__icon {
-    font-size: 20px;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: #FAF3F7;
+    border: 1px solid #EFE2E8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
     font-weight: 400;
     line-height: 1;
-    color: var(--color-text-primary);
+    color: #111111;
     flex-shrink: 0;
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: transform 0.22s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .wt-faq-row[open] .wt-faq-row__icon {
     transform: rotate(45deg);
-    color: var(--color-accent-pink);
+    background-color: #E91E63;
+    border-color: #E91E63;
+    color: #FFFFFF;
   }
 
   .wt-faq-row::details-content {
@@ -230,56 +664,62 @@
   }
 
   .wt-faq-row__answer {
-    padding: 0 2px 18px;
+    padding: 0 36px 20px 0;
   }
 
   .wt-faq-row__answer p {
     margin: 0;
     font-family: var(--font-body);
-    font-size: 14.5px;
-    line-height: 1.68;
-    color: var(--color-text-secondary);
-    max-width: 78ch;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #262626;
+    max-width: 74ch;
   }
 
-  /* Bottom Soft-Pink "Still Have Questions?" CTA Bar */
+  /* Bottom Full-Container-Width "Still Have Questions?" CTA Bar (Strictly Aligned with Banner) */
   .wt-faq-cta {
-    max-width: 900px;
-    margin: 44px auto 0;
-    padding: 24px 28px;
-    border-radius: var(--radius-card);
-    background: linear-gradient(95deg, #FDF2F7 0%, #FAF0F5 60%, #F5E5EE 100%);
-    border: 1px solid var(--color-border);
+    width: 100%;
+    margin: 36px 0 0;
+    padding: 26px 32px;
+    border-radius: 16px;
+    background: linear-gradient(95deg, #FFFFFF 0%, #FFF9FC 62%, #FCECF4 100%);
+    border: 1px solid #E5D6DF;
+    box-shadow: 0 10px 26px rgba(17, 17, 17, 0.045);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 24px;
   }
 
   .wt-faq-cta__left {
     display: flex;
     align-items: center;
-    gap: 16px;
-    min-width: 0;
+    gap: 18px;
+    min-inline-size: 0;
+  }
+
+  .wt-faq-cta__copy {
+    min-inline-size: 0;
   }
 
   .wt-faq-cta__icon {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-radius: var(--radius-pill);
-    background-color: #FFFFFF;
-    border: 1px solid var(--color-border);
+    background-color: #FFF0F6;
+    border: 1px solid #F6C5DB;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-accent-pink);
+    color: #E91E63;
     flex-shrink: 0;
   }
 
   .wt-faq-cta__title {
-    font-size: clamp(22px, 2.4vw, 28px);
+    font-size: clamp(22px, 2.3vw, 28px);
     line-height: 1.15;
     margin-bottom: 4px;
+    color: #111111;
     word-break: normal;
     overflow-wrap: normal;
     hyphens: none;
@@ -288,40 +728,105 @@
   .wt-faq-cta__body {
     margin: 0;
     font-family: var(--font-body);
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #3A3638;
   }
 
   .wt-faq-cta__btn {
     white-space: nowrap;
     flex-shrink: 0;
+    min-height: 46px;
+    padding-inline: 26px;
+    border-radius: 8px;
+  }
+
+  .wt-faq-cta__btn:hover {
+    background-color: #E91E63;
+    border-color: #E91E63;
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 1199px) and (min-width: 990px) {
+    .wt-faq-center__layout {
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .wt-faq-group {
+      padding: 24px 26px 20px;
+    }
+  }
+
+  /* Tablet & Mobile (< 990px): Hide Left Sticky Sidebar (Reuse Banner Pills), Keep Single-Column White Cards */
+  @media (max-width: 989px) {
+    .wt-faq-center {
+      padding-block: 30px 44px;
+    }
+
+    .wt-faq-center__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .wt-faq-sidebar {
+      display: none;
+    }
+
+    .wt-faq-main {
+      gap: 18px;
+    }
+
+    .wt-faq-group {
+      padding: 22px 20px 18px;
+    }
   }
 
   @media (max-width: 749px) {
     .wt-faq-center {
-      padding-block: 28px 36px;
+      padding-block: 24px 36px;
     }
 
-    .wt-faq-center__wrap {
-      gap: 32px;
+    .wt-faq-group {
+      padding: 20px 16px 14px;
+      border-radius: 14px;
+    }
+
+    .wt-faq-group__head {
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .wt-faq-group__title {
+      font-size: 22px;
+    }
+
+    .wt-faq-row {
+      padding-inline: 10px 10px;
     }
 
     .wt-faq-row__summary {
-      font-size: 14.5px;
-      padding: 14px 0;
+      font-size: 15px;
+      padding-block: 14px;
+      gap: 12px;
+    }
+
+    .wt-faq-row__answer {
+      padding: 0 0 16px;
     }
 
     .wt-faq-row__answer p {
-      font-size: 14px;
+      font-size: 15px;
+      line-height: 1.72;
     }
 
     .wt-faq-cta {
-      margin-top: 32px;
+      margin-top: 26px;
       padding: 20px 18px;
       flex-direction: column;
       align-items: stretch;
       gap: 16px;
+      border-radius: 14px;
     }
 
     .wt-faq-cta__btn {
@@ -336,6 +841,52 @@
   "class": "section",
   "max_blocks": 40,
   "settings": [
+    {
+      "type": "header",
+      "content": "Sticky directory sidebar"
+    },
+    {
+      "type": "text",
+      "id": "toc_eyebrow",
+      "label": "Sidebar eyebrow",
+      "default": "HELP DIRECTORY"
+    },
+    {
+      "type": "text",
+      "id": "toc_heading",
+      "label": "Sidebar heading",
+      "default": "Quick Topics"
+    },
+    {
+      "type": "text",
+      "id": "concierge_badge",
+      "label": "Support card badge",
+      "default": "CLIENT CARE"
+    },
+    {
+      "type": "text",
+      "id": "concierge_heading",
+      "label": "Support card heading",
+      "default": "Need Direct Support?"
+    },
+    {
+      "type": "text",
+      "id": "concierge_email",
+      "label": "Support email",
+      "default": "hello@wantori.com"
+    },
+    {
+      "type": "text",
+      "id": "concierge_hours",
+      "label": "Support hours",
+      "default": "Mon – Fri, 9:00 AM – 6:00 PM EST"
+    },
+    {
+      "type": "text",
+      "id": "concierge_link_label",
+      "label": "Support link label",
+      "default": "Message Concierge"
+    },
     {
       "type": "header",
       "content": "Bottom contact CTA strip"

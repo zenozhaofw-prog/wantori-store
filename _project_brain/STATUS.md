@@ -282,6 +282,19 @@
   6. `sections/email-signup-banner.liquid`（修复全库唯一 Error：将 Dawn 历史遗留 `"templates": ["password"]` 升级为 OS 2.0 规范 `"enabled_on": { "templates": ["password"] }`，全库 220 文件 `shopify theme check` 达成 **0 Error**）
 - 复检结果：`shopify theme check`（220 文件）**0 Error**（剩余 15 条非错误 Warning 均为 Dawn 历史孤立图标片段/密码页/Google Fonts CDN 提示）；5 个修改后的 Section/Template 文件 `validate_theme` 均为 **0 Error、0 Warning**；全部 24 路由与 `/blogs/editorial` 站内 10 处链接均为 **0 意外 404**；4 个代表页面在 `1440px` / `390px` 均 **0 JS 控制台报错、0 横向溢出**。
 
+### [棒次 3H - Antigravity FAQ 与原生政策页视觉可读性升级（M5-C，本地验证完毕、暂未推送线上）]
+- 状态：已完成本地 `127.0.0.1:9292` 开发与验收，**暂未推送覆盖线上发布主题 `#190540775491`**。严格零改动 About / Contact / Search / 404 / 首页 / 4 大品类页 / 集合页 / PDP / 抽屉购物车。全部 4 个变更文件通过 `shopify-dev-mcp` `validate_theme`（`sections/custom-faq-center.liquid`、`snippets/wantori-policy-shell.liquid`、`assets/wantori-policy.css` 均 **0 Error、0 Warning**；`layout/theme.liquid` 0 Error、0 新增 Warning，完整保留 M5-B 的 `meta description`、`theme-color` 与 `preload_tag`）及全库 221 文件 `shopify theme check` **0 Error**。
+- 本次新建/修改的文件列表（仅 4 个主题文件）：
+  1. `sections/custom-faq-center.liquid`（升级：主容器与底部 `Still Have Questions?` 引流条对齐 `var(--wt-container, 1320px)` 与 `custom-page-banner.liquid` 左右边缘严格 0px 齐平；外层采用 `#FAF3F7` 柔粉光晕底配 `overflow-x: clip` 保护左侧吸顶目录；`≥ 990px` 左窄右宽双栏布局——左栏 `292px`（1200px 以下 `280px`）`position: sticky; top: 96px;` 纯白 `Quick Topics`（`01–05` 热粉序号平滑跳转）+ 紧凑哑光黑 `#111111` 客服提示微卡（`hello@wantori.com` 与服务时间），右栏每个分类独立纯白 `#FFFFFF` 圆角阅读卡配热粉编号胶囊、斜体衬线标题与简洁副标；`<summary>` 内保持零标题标签，问题 `#111111` 粗体 + 答案 `#262626` `15.5px` / `line-height: 1.75`，`<details open>` 展开态切换 `#FFF5F9` 柔粉底配左侧 `3px solid #E91E63` 强调竖条；`< 990px` 移动端隐藏左侧目录栏复用顶部 Banner 快捷胶囊）
+  2. `snippets/wantori-policy-shell.liquid`（新建：在 `request.page_type == 'policy'` 下包裹 `{{ content_for_layout }}`，实时同步 Shopify Admin → Policies 后台正文，将原生 `.shopify-policy__title` 隐藏并将捕获内容中 `<h1>` 降级为 `<h2>`，确保每页 `#MainContent` 内与全页可见 `<h1>` 严格仅 1 个；输出 `BreadcrumbList` JSON-LD；按 `request.path` 自动分流两套主题：
+     - **欧美独立美妆风（Western Indie Beauty）**：`shipping-policy`（`SHIPPING GUIDE` + `Free Shipping $49+` / `1–2 Business Days Handling` / `Tracked Delivery`）与 `refund-policy`（`RETURNS & REFUNDS` + `30-Day Return Window` / `Unopened Hygiene Standard` / `Fast Support`），微倾热粉贴纸标 + 手绘粉色心/下划线 + 3 枚黑边圆角徽章 + `890px` 纯白 `1.5px solid #111111` 阅读卡 + 底部 `Need Help?` 直达 `/pages/faq` 与 `/pages/contact`。
+     - **高端杂志风 × 韩娱画报风（Magazine × K-Editorial）**：`privacy-policy`（`LEGAL EDIT · 01 PRIVACY` + 粉星）与 `terms-of-service`（`LEGAL EDIT · 02 TERMS` + 粉心），全宽 `#111111` 暗黑封面页头 + 粉银光晕 + 右侧韩系星芒/35mm 取景角标 SVG + 细银灰刊号底栏 `WANTORI® ARCHIVE · OFFICIAL POLICY` + `#F6F3F6` 画布托起 `890px` 纯白杂志纸张阅读框（含 3px 黑粉细眉线与 `⌜ WANTORI® ⌝` 刊眉）+ 底部暗黑高对比快捷条直达 `/pages/contact` 与 `/pages/faq`）
+  3. `assets/wantori-policy.css`（新建：仅在 `request.page_type == 'policy'` 时条件加载，零影响非政策页性能；重置 Shopify 默认窄栏 `.shopify-policy__container`，覆盖 Dawn `div:empty { display: none; }` 以确保 `.wt-policy-card__brow` 3px 黑粉细眉线稳定显示，规范 `h2/h3/p/ul/ol/table/blockquote/a` 高对比排版与 390px 表格横向滚动防溢出）
+  4. `layout/theme.liquid`（微调：在 `<head>` 按 `request.page_type == 'policy'` 条件引入 `wantori-policy.css`，在 `<main>` 按 `request.page_type == 'policy'` 捕获并交由 `wantori-policy-shell` 渲染；100% 保留 M5-B 新增的 `meta description`、`theme-color` 与 `preload_tag`）
+- 本地三视口复核结果（`http://127.0.0.1:9292`，`1440px` / `1200px` / `390px`）：
+  - `/pages/faq`：Banner 内容左缘（`76.5px` @1440 / `24px` @1200）与双栏主体、底部 `Still Have Questions?` 引流条 **0px 严格对齐**；左侧目录卡吸顶正常、`<summary>` 内零标题标签、展开高亮与 `15.5px / 1.75 / #262626` 正文实测吻合；`390px` 隐藏左栏、单列纯白卡、0 横向溢出、0 JS 报错。
+  - `/policies/shipping-policy`（2,189 字）、`/policies/refund-policy`（2,264 字）、`/policies/privacy-policy`（15,640 字）、`/policies/terms-of-service`（26,736 字）：后台正文 100% 实时同步完整呈现，阅读卡桌面宽 `890px`，每页 `#MainContent` 内与全页可见 `<h1>` 严格仅 1 个，`.shopify-policy__title` 隐藏，3px 黑粉眉线修复后视觉实测清晰可见，三视口均 0 横向溢出，主题代码 0 JS 报错（仅 `privacy-policy` 在 localhost 存在 Shopify `shop.app` iframe CSP 提示，属本地预览环境限制）。
+
 ### [棒次 4 - Codex 代码审查与脚本搭建]
 - 状态：待开始
 - Theme Check 与 Code Review 修复项：

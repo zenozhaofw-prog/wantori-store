@@ -1,0 +1,263 @@
+{% doc %}
+  Wraps Shopify's native policy page output ({{ content_for_layout }}) with WANTORI® branded headers,
+  reading cards, and support bars while preserving 100% real-time Shopify Admin policy synchronization
+  and strictly enforcing a single visible <h1> per page.
+
+  @param {string} policy_content - Captured {{ content_for_layout }} HTML on policy routes
+{% enddoc %}
+
+{%- liquid
+  assign policy_path = request.path | downcase
+  assign policy_theme = 'indie'
+  assign policy_tag = 'STORE POLICY'
+  assign policy_title = page_title | default: 'Store Policy'
+  assign policy_subtitle = 'Official WANTORI store guidelines and customer care standards.'
+  assign policy_icon = 'heart-sketch'
+  assign policy_issue = 'ISSUE 00 · STORE POLICY'
+  assign has_badges = false
+
+  if policy_path contains 'shipping-policy'
+    assign policy_theme = 'indie'
+    assign policy_tag = 'SHIPPING GUIDE'
+    assign policy_title = 'Shipping Policy'
+    assign policy_subtitle = 'Clear order handling timelines, tracked delivery, and complimentary shipping on qualifying orders over $49.'
+    assign policy_icon = 'heart-sketch'
+    assign has_badges = true
+    assign badge_1_label = 'Free Shipping $49+'
+    assign badge_1_icon = 'trust-shipping'
+    assign badge_2_label = '1–2 Business Days Handling'
+    assign badge_2_icon = 'lash-clock'
+    assign badge_3_label = 'Tracked Delivery'
+    assign badge_3_icon = 'check-circle'
+  elsif policy_path contains 'refund-policy'
+    assign policy_theme = 'indie'
+    assign policy_tag = 'RETURNS & REFUNDS'
+    assign policy_title = 'Refund Policy'
+    assign policy_subtitle = 'A straightforward 30-day return window for eligible purchases, clear hygiene standards, and responsive support.'
+    assign policy_icon = 'heart-sketch'
+    assign has_badges = true
+    assign badge_1_label = '30-Day Return Window'
+    assign badge_1_icon = 'trust-returns'
+    assign badge_2_label = 'Unopened Hygiene Standard'
+    assign badge_2_icon = 'check-circle'
+    assign badge_3_label = 'Fast Support'
+    assign badge_3_icon = 'headset'
+  elsif policy_path contains 'privacy-policy'
+    assign policy_theme = 'editorial'
+    assign policy_tag = 'LEGAL EDIT · 01 PRIVACY'
+    assign policy_title = 'Privacy Policy'
+    assign policy_subtitle = 'How WANTORI collects, protects, and uses your personal information across our storefront and services.'
+    assign policy_icon = 'star-sketch'
+    assign policy_issue = 'ISSUE 01 · DATA & PRIVACY'
+  elsif policy_path contains 'terms-of-service'
+    assign policy_theme = 'editorial'
+    assign policy_tag = 'LEGAL EDIT · 02 TERMS'
+    assign policy_title = 'Terms of Service'
+    assign policy_subtitle = 'The terms, conditions, and policies governing your visit, purchases, and interaction with WANTORI.'
+    assign policy_icon = 'heart-sketch'
+    assign policy_issue = 'ISSUE 02 · TERMS OF USE'
+  endif
+
+  assign synced_policy_html = policy_content | replace: '<h1', '<h2' | replace: '</h1>', '</h2>'
+-%}
+
+<article class="wt-section wt-policy-shell wt-policy-shell--{{ policy_theme }}" aria-labelledby="wt-policy-title">
+  {%- if policy_theme == 'editorial' -%}
+    {%- comment -%} Theme B: Magazine × K-Editorial Dark Cover Header (privacy-policy / terms-of-service) {%- endcomment -%}
+    <header class="wt-policy-hero wt-policy-hero--editorial">
+      <div class="wt-policy-hero__editorial-ambient" aria-hidden="true">
+        <span class="wt-policy-hero__editorial-glow"></span>
+      </div>
+
+      <div class="wt-container wt-policy-hero__inner">
+        <div class="wt-policy-hero__editorial-grid">
+          <div class="wt-policy-hero__content">
+            <nav class="wt-policy-breadcrumb wt-policy-breadcrumb--dark" aria-label="Breadcrumb">
+              <a href="{{ routes.root_url }}">Home</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{{ policy_title | escape }}</span>
+            </nav>
+
+            <div class="wt-policy-tape-row">
+              <span class="wt-policy-tape wt-policy-tape--editorial">{{ policy_tag | escape }}</span>
+            </div>
+
+            <h1 id="wt-policy-title" class="wt-display-title wt-policy-hero__title wt-policy-hero__title--dark">
+              <span>{{ policy_title | escape }}</span>
+              <span class="wt-inline-sketch wt-policy-hero__sketch" aria-hidden="true">
+                {% render 'wantori-icons', icon: policy_icon %}
+              </span>
+            </h1>
+
+            <p class="wt-policy-hero__subtitle wt-policy-hero__subtitle--dark">{{ policy_subtitle | escape }}</p>
+          </div>
+
+          <div class="wt-policy-hero__k-graphic" aria-hidden="true">
+            <svg viewBox="0 0 180 148" width="180" height="148" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <path d="M12 34V12H34" stroke="#E91E63" stroke-width="1.6"/>
+              <path d="M146 12H168V34" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M12 114V136H34" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M146 136H168V114" stroke="#E91E63" stroke-width="1.6"/>
+              <rect x="26" y="24" width="128" height="100" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="3 4"/>
+              <path d="M90 36C91.8 59.5 96.5 64.2 120 66C96.5 67.8 91.8 72.5 90 96C88.2 72.5 83.5 67.8 60 66C83.5 64.2 88.2 59.5 90 36Z" stroke="#E91E63" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M132 42L134.5 48.5L141 51L134.5 53.5L132 60L129.5 53.5L123 51L129.5 48.5L132 42Z" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.15" stroke-linejoin="round"/>
+              <circle cx="48" cy="96" r="2.2" fill="#E91E63"/>
+              <path d="M56 96H74" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+              <text x="90" y="114" text-anchor="middle" fill="rgba(255,255,255,0.58)" font-family="'DM Sans', sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.2">35MM · ARCHIVE</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="wt-policy-masthead" aria-hidden="true">
+          <span class="wt-policy-masthead__left">WANTORI® ARCHIVE · OFFICIAL POLICY</span>
+          <span class="wt-policy-masthead__right">
+            <span class="wt-policy-masthead__dot"></span>
+            <span>{{ policy_issue | escape }}</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wt-policy-stage wt-policy-stage--editorial">
+      <div class="wt-container">
+        <div class="wt-policy-card wt-policy-card--editorial">
+          <div class="wt-policy-card__brow" aria-hidden="true"></div>
+          <div class="wt-policy-card__folio" aria-hidden="true">
+            <span class="wt-policy-card__folio-label">{{ policy_issue | escape }}</span>
+            <span class="wt-policy-card__folio-mark">⌜ WANTORI® ⌝</span>
+          </div>
+          <div class="wt-policy-prose wt-policy-prose--editorial">
+            {{ synced_policy_html }}
+          </div>
+        </div>
+
+        <aside class="wt-policy-help wt-policy-help--editorial" aria-labelledby="wt-policy-help-title">
+          <span class="wt-policy-help__corner wt-policy-help__corner--tl" aria-hidden="true"></span>
+          <span class="wt-policy-help__corner wt-policy-help__corner--br" aria-hidden="true"></span>
+          <div class="wt-policy-help__copy">
+            <span class="wt-policy-help__kicker">CLIENT CONCIERGE</span>
+            <h2 id="wt-policy-help-title" class="wt-display-title wt-policy-help__title wt-policy-help__title--dark">
+              Need Clarification?
+            </h2>
+            <p class="wt-policy-help__text wt-policy-help__text--dark">
+              Reach our customer care team or browse instant answers in our Help Center.
+            </p>
+          </div>
+          <div class="wt-policy-help__actions">
+            <a href="/pages/contact" class="wt-btn wt-policy-btn--hot-pink">Contact Us →</a>
+            <a href="/pages/faq" class="wt-btn wt-policy-btn--dark-outline">Visit FAQs</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+  {%- else -%}
+    {%- comment -%} Theme A: Western Indie Beauty (shipping-policy / refund-policy) {%- endcomment -%}
+    <header class="wt-policy-hero wt-policy-hero--indie">
+      <div class="wt-policy-hero__indie-ambient" aria-hidden="true">
+        <span class="wt-policy-hero__indie-glow"></span>
+        <span class="wt-policy-hero__indie-star">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+      </div>
+
+      <div class="wt-container wt-policy-hero__inner">
+        <div class="wt-policy-hero__content">
+          <nav class="wt-policy-breadcrumb wt-policy-breadcrumb--light" aria-label="Breadcrumb">
+            <a href="{{ routes.root_url }}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ policy_title | escape }}</span>
+          </nav>
+
+          <div class="wt-policy-tape-row">
+            <span class="wt-policy-tape wt-policy-tape--indie">{{ policy_tag | escape }}</span>
+          </div>
+
+          <div class="wt-policy-hero__title-wrap">
+            <h1 id="wt-policy-title" class="wt-display-title wt-policy-hero__title wt-policy-hero__title--light">
+              <span>{{ policy_title | escape }}</span>
+              <span class="wt-inline-sketch wt-policy-hero__sketch" aria-hidden="true">
+                {% render 'wantori-icons', icon: policy_icon %}
+              </span>
+            </h1>
+            <svg class="wt-policy-hero__brush" viewBox="0 0 180 11" width="154" height="9" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3 7.5C56 2.2 122 2.2 177 6.8" stroke="#E91E63" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p class="wt-policy-hero__subtitle wt-policy-hero__subtitle--light">{{ policy_subtitle | escape }}</p>
+
+          {%- if has_badges -%}
+            <ul class="wt-policy-badges" aria-label="Policy highlights">
+              <li class="wt-policy-badge">
+                <span class="wt-policy-badge__icon" aria-hidden="true">
+                  {% render 'wantori-icons', icon: badge_1_icon %}
+                </span>
+                <span>{{ badge_1_label | escape }}</span>
+              </li>
+              <li class="wt-policy-badge">
+                <span class="wt-policy-badge__icon" aria-hidden="true">
+                  {% render 'wantori-icons', icon: badge_2_icon %}
+                </span>
+                <span>{{ badge_2_label | escape }}</span>
+              </li>
+              <li class="wt-policy-badge">
+                <span class="wt-policy-badge__icon" aria-hidden="true">
+                  {% render 'wantori-icons', icon: badge_3_icon %}
+                </span>
+                <span>{{ badge_3_label | escape }}</span>
+              </li>
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+    </header>
+
+    <div class="wt-policy-stage wt-policy-stage--indie">
+      <div class="wt-container">
+        <div class="wt-policy-card wt-policy-card--indie">
+          <div class="wt-policy-prose wt-policy-prose--indie">
+            {{ synced_policy_html }}
+          </div>
+        </div>
+
+        <aside class="wt-policy-help wt-policy-help--indie" aria-labelledby="wt-policy-help-title">
+          <div class="wt-policy-help__copy">
+            <span class="wt-policy-help__kicker wt-policy-help__kicker--indie">WANTORI CARE</span>
+            <h2 id="wt-policy-help-title" class="wt-display-title wt-policy-help__title">
+              Need Help?
+            </h2>
+            <p class="wt-policy-help__text">
+              Have a question about delivery timing, tracking, or starting a return? We're happy to help.
+            </p>
+          </div>
+          <div class="wt-policy-help__actions">
+            <a href="/pages/faq" class="wt-btn wt-btn--outline wt-policy-btn--indie-outline">Visit FAQs</a>
+            <a href="/pages/contact" class="wt-btn wt-btn--dark wt-policy-btn--indie-dark">Contact Us →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  {%- endif -%}
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ policy_title | json }},
+        "item": {{ request.origin | append: request.path | json }}
+      }
+    ]
+  }
+</script>

@@ -1,0 +1,833 @@
+/* ==========================================================================
+   WANTORI® Native Policy Pages (/policies/*)
+   Loaded conditionally ONLY when request.page_type == 'policy'
+   - Theme A (.wt-policy-shell--indie): Western Indie Beauty (shipping, refund)
+   - Theme B (.wt-policy-shell--editorial): Magazine x K-Editorial (privacy, terms)
+   ========================================================================== */
+
+.wt-policy-shell {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.wt-policy-shell a:focus-visible,
+.wt-policy-shell button:focus-visible {
+  outline: 2px solid #E91E63;
+  outline-offset: 2px;
+}
+
+/* Override Shopify's injected default narrow policy container & hide duplicate native title */
+.wt-policy-shell .shopify-policy__container {
+  max-width: none !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left;
+}
+
+.wt-policy-shell .shopify-policy__title {
+  display: none !important;
+}
+
+.wt-policy-shell .shopify-policy__body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Shared Hero Structure */
+.wt-policy-hero {
+  position: relative;
+  overflow: clip;
+}
+
+.wt-policy-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--wt-container, 1320px);
+}
+
+.wt-policy-hero__content {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
+}
+
+.wt-policy-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.wt-policy-breadcrumb a {
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.wt-policy-breadcrumb--light,
+.wt-policy-breadcrumb--light a {
+  color: #555054;
+}
+
+.wt-policy-breadcrumb--light a:hover {
+  color: #E91E63;
+}
+
+.wt-policy-breadcrumb--dark,
+.wt-policy-breadcrumb--dark a {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.wt-policy-breadcrumb--dark a:hover {
+  color: #F79AC0;
+}
+
+.wt-policy-tape-row {
+  margin-top: 2px;
+}
+
+.wt-policy-tape {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 2px;
+  background-color: #E91E63;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transform: rotate(-2.4deg);
+}
+
+.wt-policy-hero__title-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.wt-policy-hero__title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(34px, 4.3vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.wt-policy-hero__title--light {
+  color: #111111;
+}
+
+.wt-policy-hero__title--dark,
+.wt-policy-hero__title--dark > span:not(.wt-inline-sketch) {
+  color: #FFFFFF;
+}
+
+.wt-policy-hero__sketch {
+  color: #E91E63;
+}
+
+.wt-policy-hero__sketch svg {
+  width: 30px;
+  height: 28px;
+}
+
+.wt-policy-hero__brush {
+  display: block;
+}
+
+.wt-policy-hero__subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+.wt-policy-hero__subtitle--light {
+  color: #3E3A3D;
+}
+
+.wt-policy-hero__subtitle--dark {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==========================================================================
+   THEME A: Western Indie Beauty (shipping-policy & refund-policy)
+   ========================================================================== */
+.wt-policy-shell--indie {
+  background-color: #FDF7F9;
+  background-image:
+    radial-gradient(rgba(233, 30, 99, 0.11) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(252, 232, 241, 0.45) 0%, rgba(253, 247, 249, 0) 340px);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.wt-policy-hero--indie {
+  padding-block: 34px 36px;
+  border-bottom: 1px solid #E9DDE2;
+  background: linear-gradient(105deg, rgba(255, 246, 250, 0.92) 0%, rgba(252, 237, 244, 0.86) 60%, rgba(246, 229, 239, 0.88) 100%);
+}
+
+.wt-policy-hero__indie-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wt-policy-hero__indie-glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -60px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 30, 99, 0.13) 0%, rgba(253, 247, 249, 0) 70%);
+}
+
+.wt-policy-hero__indie-star {
+  position: absolute;
+  right: max(6%, 44px);
+  top: 28%;
+  color: rgba(233, 30, 99, 0.28);
+  transform: rotate(12deg);
+}
+
+.wt-policy-hero__indie-star svg {
+  width: 46px;
+  height: 46px;
+}
+
+.wt-policy-tape--indie {
+  box-shadow: 3px 3px 0 #111111;
+}
+
+/* 3 Black-Bordered Rounded Highlight Badges */
+.wt-policy-badges {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 10px;
+}
+
+.wt-policy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #111111;
+  box-shadow: 2px 2px 0 rgba(233, 30, 99, 0.28);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111111;
+}
+
+.wt-policy-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #E91E63;
+  flex-shrink: 0;
+}
+
+.wt-policy-badge__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.wt-policy-stage--indie {
+  padding-block: 42px 60px;
+}
+
+.wt-policy-card--indie {
+  max-width: 890px;
+  width: 100%;
+  margin-inline: auto;
+  background-color: #FFFFFF;
+  border: 1.5px solid #111111;
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 #F5CFE0, 0 16px 36px rgba(17, 17, 17, 0.05);
+  padding: 44px 48px;
+}
+
+/* ==========================================================================
+   THEME B: Magazine x K-Editorial (privacy-policy & terms-of-service)
+   ========================================================================== */
+.wt-policy-shell--editorial {
+  background-color: #F6F3F6;
+}
+
+.wt-policy-hero--editorial {
+  background-color: #111111;
+  color: #FFFFFF;
+  padding-block: 40px 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wt-policy-hero__editorial-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wt-policy-hero__editorial-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 78% 36%, rgba(233, 30, 99, 0.17) 0%, rgba(17, 17, 17, 0) 46%),
+    radial-gradient(circle at 18% 18%, rgba(226, 222, 236, 0.1) 0%, rgba(17, 17, 17, 0) 48%);
+}
+
+.wt-policy-hero__editorial-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.wt-policy-tape--editorial {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+
+.wt-policy-hero__k-graphic {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wt-policy-hero__k-graphic svg {
+  display: block;
+}
+
+.wt-policy-masthead {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #C7C2CA;
+}
+
+.wt-policy-masthead__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.wt-policy-masthead__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #E91E63;
+  display: inline-block;
+}
+
+.wt-policy-stage--editorial {
+  background-color: #F6F3F6;
+  padding-block: 44px 62px;
+}
+
+.wt-policy-card--editorial {
+  max-width: 890px;
+  width: 100%;
+  margin-inline: auto;
+  background-color: #FFFFFF;
+  border: 1px solid #E4DDE3;
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(17, 17, 17, 0.06);
+  overflow: clip;
+}
+
+.wt-policy-card__brow,
+.wt-policy-card__brow:empty {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #111111 0%, #111111 72%, #E91E63 72%, #E91E63 100%);
+}
+
+.wt-policy-card__folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 48px;
+  border-bottom: 1px solid #EFEAEF;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6B656B;
+}
+
+.wt-policy-card__folio-mark {
+  color: #111111;
+  letter-spacing: 0.12em;
+}
+
+.wt-policy-prose--editorial {
+  padding: 36px 48px 48px;
+}
+
+/* ==========================================================================
+   Shared Long-Form Policy Prose Typography (High Contrast > 14:1)
+   ========================================================================== */
+.wt-policy-prose {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: #222222;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.wt-policy-prose--editorial {
+  color: #242424;
+}
+
+.wt-policy-prose .rte > *:first-child,
+.wt-policy-prose .shopify-policy__body > *:first-child {
+  margin-top: 0;
+}
+
+.wt-policy-prose p {
+  margin: 0 0 1.1em;
+}
+
+.wt-policy-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.wt-policy-prose h2,
+.wt-policy-prose h3,
+.wt-policy-prose h4 {
+  color: #111111;
+  line-height: 1.24;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.wt-policy-prose h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(22px, 2.3vw, 28px);
+  margin: 1.9em 0 0.65em;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #F0E4EA;
+  position: relative;
+}
+
+.wt-policy-prose h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 64px;
+  height: 2.5px;
+  background-color: #E91E63;
+  border-radius: 999px;
+}
+
+.wt-policy-prose h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  margin: 1.55em 0 0.5em;
+}
+
+.wt-policy-prose h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15.5px;
+  margin: 1.3em 0 0.4em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wt-policy-prose strong,
+.wt-policy-prose b {
+  color: #111111;
+  font-weight: 700;
+}
+
+.wt-policy-prose ul,
+.wt-policy-prose ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.45em;
+}
+
+.wt-policy-prose li {
+  margin-bottom: 0.5em;
+}
+
+.wt-policy-prose li::marker {
+  color: #E91E63;
+  font-weight: 700;
+}
+
+.wt-policy-prose a {
+  color: #C2185B;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #E91E63;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.wt-policy-prose a:hover {
+  color: #111111;
+  text-decoration-color: #111111;
+}
+
+.wt-policy-prose blockquote {
+  margin: 1.5em 0;
+  padding: 14px 20px;
+  border-left: 3.5px solid #E91E63;
+  background-color: #FFF5F9;
+  border-radius: 0 10px 10px 0;
+  color: #111111;
+}
+
+.wt-policy-prose hr {
+  border: 0;
+  border-top: 1px solid #EAE2E6;
+  margin-block: 1.8em;
+}
+
+.wt-policy-prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  border: 1px solid #E5DBE0;
+  border-radius: 10px;
+}
+
+.wt-policy-prose thead {
+  background-color: #FAF3F7;
+}
+
+.wt-policy-prose th,
+.wt-policy-prose td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid #ECE3E7;
+  vertical-align: top;
+}
+
+.wt-policy-prose th {
+  font-weight: 700;
+  color: #111111;
+  white-space: nowrap;
+}
+
+.wt-policy-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   Bottom Support Shortcut Bars
+   ========================================================================== */
+.wt-policy-help {
+  max-width: 890px;
+  width: 100%;
+  margin: 28px auto 0;
+  padding: 26px 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wt-policy-help__copy {
+  min-inline-size: 0;
+}
+
+.wt-policy-help__kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E91E63;
+  margin-bottom: 4px;
+}
+
+.wt-policy-help__title {
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.14;
+  margin-bottom: 4px;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.wt-policy-help__title--dark {
+  color: #FFFFFF;
+}
+
+.wt-policy-help__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3D393C;
+}
+
+.wt-policy-help__text--dark {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.wt-policy-help__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.wt-policy-help__actions .wt-btn {
+  white-space: nowrap;
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: 8px;
+}
+
+/* Indie Bottom Bar */
+.wt-policy-help--indie {
+  background: linear-gradient(96deg, #FFFFFF 0%, #FFF8FB 65%, #FCECF3 100%);
+  border: 1.5px solid #111111;
+  box-shadow: 5px 5px 0 #F5CFE0;
+}
+
+.wt-policy-btn--indie-outline {
+  border-width: 1.5px;
+}
+
+.wt-policy-btn--indie-dark:hover {
+  background-color: #E91E63;
+  border-color: #E91E63;
+  color: #FFFFFF;
+}
+
+/* Editorial Dark Bottom Bar */
+.wt-policy-help--editorial {
+  position: relative;
+  background-color: #111111;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px rgba(17, 17, 17, 0.14);
+  overflow: clip;
+}
+
+.wt-policy-help__corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(233, 30, 99, 0.85);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.wt-policy-help__corner--tl {
+  top: 12px;
+  left: 12px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.wt-policy-help__corner--br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.wt-policy-btn--hot-pink {
+  background-color: #E91E63;
+  border-color: #E91E63;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.wt-policy-btn--hot-pink:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #111111;
+}
+
+.wt-policy-btn--dark-outline {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+}
+
+.wt-policy-btn--dark-outline:hover {
+  border-color: #E91E63;
+  background-color: rgba(233, 30, 99, 0.16);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Responsive (Tablet <= 989px & Mobile 390px <= 749px)
+   ========================================================================== */
+@media (max-width: 989px) {
+  .wt-policy-hero__k-graphic {
+    display: none;
+  }
+
+  .wt-policy-card--indie {
+    padding: 34px 30px;
+  }
+
+  .wt-policy-card__folio {
+    padding: 14px 30px;
+  }
+
+  .wt-policy-prose--editorial {
+    padding: 28px 30px 36px;
+  }
+}
+
+@media (max-width: 749px) {
+  .wt-policy-hero--indie {
+    padding-block: 24px 26px;
+  }
+
+  .wt-policy-hero--editorial {
+    padding-block: 28px 20px;
+  }
+
+  .wt-policy-hero__title {
+    font-size: 32px;
+    gap: 8px;
+  }
+
+  .wt-policy-hero__sketch svg {
+    width: 24px;
+    height: 22px;
+  }
+
+  .wt-policy-hero__subtitle {
+    font-size: 14px;
+  }
+
+  .wt-policy-hero__indie-star {
+    right: 16px;
+    top: 18px;
+  }
+
+  .wt-policy-hero__indie-star svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .wt-policy-badge {
+    font-size: 12px;
+    padding: 7px 13px;
+  }
+
+  .wt-policy-masthead {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .wt-policy-stage--indie,
+  .wt-policy-stage--editorial {
+    padding-block: 24px 40px;
+  }
+
+  .wt-policy-card--indie {
+    padding: 24px 18px;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 #F5CFE0, 0 10px 24px rgba(17, 17, 17, 0.05);
+  }
+
+  .wt-policy-card--editorial {
+    border-radius: 12px;
+  }
+
+  .wt-policy-card__folio {
+    padding: 12px 18px;
+    font-size: 10px;
+  }
+
+  .wt-policy-prose--editorial {
+    padding: 22px 18px 28px;
+  }
+
+  .wt-policy-prose {
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .wt-policy-prose h2 {
+    font-size: 21px;
+  }
+
+  .wt-policy-prose h3 {
+    font-size: 16.5px;
+  }
+
+  .wt-policy-help {
+    margin-top: 20px;
+    padding: 22px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    border-radius: 14px;
+  }
+
+  .wt-policy-help--indie {
+    box-shadow: 3px 3px 0 #F5CFE0;
+  }
+
+  .wt-policy-help__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wt-policy-help__actions .wt-btn {
+    width: 100%;
+  }
+}
