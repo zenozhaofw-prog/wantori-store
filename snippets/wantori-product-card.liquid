@@ -196,10 +196,15 @@
       </div>
 
       <div class="wt-product-card__cta-wrap">
-        <a href="{{ placeholder_url | default: '/collections/all' }}" class="wt-product-card__add-btn">
+        <button
+          type="button"
+          class="wt-product-card__add-btn"
+          data-wt-placeholder-add="true"
+          data-preview-message="Preview mode: bind a real Shopify product to enable cart."
+        >
           {% render 'wantori-icons', icon: 'bag' %}
           <span>Add to Bag</span>
-        </a>
+        </button>
       </div>
     </div>
   </article>

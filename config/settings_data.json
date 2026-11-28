@@ -141,6 +141,11 @@
             "logo_width": 140,
             "prefer_shopify_menu": false,
             "menu": "main-menu",
+            "nails_url": "/pages/nails",
+            "lenses_url": "/pages/lenses",
+            "lashes_url": "/pages/lashes",
+            "fragrance_url": "/pages/fragrance",
+            "editorial_url": "/blogs/editorial",
             "color_scheme": "background-1"
           }
         },

@@ -219,14 +219,24 @@
   .wt-compare__ph-note {
     position: absolute;
     top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
+    max-width: 46%;
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    opacity: 0.72;
+    line-height: 1.3;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  .wt-compare__ph--before .wt-compare__ph-note {
+    left: 14px;
+    text-align: left;
+  }
+
+  .wt-compare__ph--after .wt-compare__ph-note {
+    right: 14px;
+    text-align: right;
   }
 
   .wt-compare__divider {

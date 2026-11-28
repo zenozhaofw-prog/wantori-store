@@ -27,6 +27,31 @@
     assign use_custom_menu = true
   endif
   assign current_path = request.path
+
+  assign nails_href = section.settings.nails_url
+  if nails_href == blank or nails_href == '#'
+    assign nails_href = '/pages/nails'
+  endif
+
+  assign lenses_href = section.settings.lenses_url
+  if lenses_href == blank or lenses_href == '#'
+    assign lenses_href = '/pages/lenses'
+  endif
+
+  assign lashes_href = section.settings.lashes_url
+  if lashes_href == blank or lashes_href == '#'
+    assign lashes_href = '/pages/lashes'
+  endif
+
+  assign fragrance_href = section.settings.fragrance_url
+  if fragrance_href == blank or fragrance_href == '#'
+    assign fragrance_href = '/pages/fragrance'
+  endif
+
+  assign editorial_href = section.settings.editorial_url
+  if editorial_href == blank or editorial_href == '#'
+    assign editorial_href = '/blogs/editorial'
+  endif
 -%}
 
 <header class="wt-header" role="banner">
@@ -67,21 +92,48 @@
       <ul class="wt-header__menu">
         {%- if use_custom_menu -%}
           {%- for link in section.settings.menu.links -%}
+            {%- liquid
+              assign link_href = link.url
+              assign title_down = link.title | downcase | strip
+              if link_href == blank or link_href == '#'
+                case title_down
+                  when 'nails'
+                    assign link_href = nails_href
+                  when 'lenses'
+                    assign link_href = lenses_href
+                  when 'lashes'
+                    assign link_href = lashes_href
+                  when 'fragrance'
+                    assign link_href = fragrance_href
+                  when 'editorial'
+                    assign link_href = editorial_href
+                endcase
+              endif
+            -%}
             <li class="wt-header__menu-item"{% if link.links != blank %} data-wt-nav-dropdown{% endif %}>
               {%- if link.links != blank -%}
-                <button
-                  type="button"
-                  class="wt-header__nav-trigger{% if link.active or link.child_active %} is-active{% endif %}"
-                  data-wt-nav-trigger
-                  aria-expanded="false"
-                  aria-controls="wt-nav-panel-{{ forloop.index }}"
-                >
-                  <span>{{ link.title | escape }}</span>
-                  {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
-                </button>
+                <div class="wt-header__nav-group">
+                  <a
+                    href="{{ link_href }}"
+                    class="wt-header__nav-link{% if link.active or link.child_active %} is-active{% endif %}"
+                    {% if link.current %}aria-current="page"{% endif %}
+                  >
+                    {{ link.title | escape }}
+                  </a>
+                  <button
+                    type="button"
+                    class="wt-header__nav-caret-btn"
+                    data-wt-nav-trigger
+                    aria-expanded="false"
+                    aria-controls="wt-nav-panel-{{ forloop.index }}"
+                    aria-label="Toggle {{ link.title | escape }} submenu"
+                  >
+                    {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
+                  </button>
+                </div>
                 <ul id="wt-nav-panel-{{ forloop.index }}" class="wt-header__dropdown" data-wt-nav-panel hidden>
                   <li>
-                    <a href="{{ link.url }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
+                    <a href="{{ link_href }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
                       <span>Shop All {{ link.title | escape }}</span>
                       {% render 'wantori-icons', icon: 'arrow-right' %}
                     </a>
@@ -100,7 +152,7 @@
                 </ul>
               {%- else -%}
                 <a
-                  href="{{ link.url }}"
+                  href="{{ link_href }}"
                   class="wt-header__nav-link"
                   {% if link.current %}aria-current="page"{% endif %}
                 >
@@ -121,19 +173,28 @@
           </li>
 
           <li class="wt-header__menu-item" data-wt-nav-dropdown>
-            <button
-              type="button"
-              class="wt-header__nav-trigger{% if current_path contains '/nails' %} is-active{% endif %}"
-              data-wt-nav-trigger
-              aria-expanded="false"
-              aria-controls="wt-nav-panel-nails"
-            >
-              <span>Nails</span>
-              {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
-            </button>
+            <div class="wt-header__nav-group">
+              <a
+                href="{{ nails_href }}"
+                class="wt-header__nav-link{% if current_path contains '/nails' %} is-active{% endif %}"
+                {% if current_path == nails_href %}aria-current="page"{% endif %}
+              >
+                Nails
+              </a>
+              <button
+                type="button"
+                class="wt-header__nav-caret-btn"
+                data-wt-nav-trigger
+                aria-expanded="false"
+                aria-controls="wt-nav-panel-nails"
+                aria-label="Toggle Nails submenu"
+              >
+                {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
+              </button>
+            </div>
             <ul id="wt-nav-panel-nails" class="wt-header__dropdown" data-wt-nav-panel hidden>
               <li>
-                <a href="{{ section.settings.nails_url | default: '/pages/nails' }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
+                <a href="{{ nails_href }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
                   <span>Shop All Nails</span>
                   {% render 'wantori-icons', icon: 'arrow-right' %}
                 </a>
@@ -146,19 +207,28 @@
           </li>
 
           <li class="wt-header__menu-item" data-wt-nav-dropdown>
-            <button
-              type="button"
-              class="wt-header__nav-trigger{% if current_path contains '/lenses' %} is-active{% endif %}"
-              data-wt-nav-trigger
-              aria-expanded="false"
-              aria-controls="wt-nav-panel-lenses"
-            >
-              <span>Lenses</span>
-              {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
-            </button>
+            <div class="wt-header__nav-group">
+              <a
+                href="{{ lenses_href }}"
+                class="wt-header__nav-link{% if current_path contains '/lenses' %} is-active{% endif %}"
+                {% if current_path == lenses_href %}aria-current="page"{% endif %}
+              >
+                Lenses
+              </a>
+              <button
+                type="button"
+                class="wt-header__nav-caret-btn"
+                data-wt-nav-trigger
+                aria-expanded="false"
+                aria-controls="wt-nav-panel-lenses"
+                aria-label="Toggle Lenses submenu"
+              >
+                {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
+              </button>
+            </div>
             <ul id="wt-nav-panel-lenses" class="wt-header__dropdown" data-wt-nav-panel hidden>
               <li>
-                <a href="{{ section.settings.lenses_url | default: '/pages/lenses' }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
+                <a href="{{ lenses_href }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
                   <span>Shop All Lenses</span>
                   {% render 'wantori-icons', icon: 'arrow-right' %}
                 </a>
@@ -168,24 +238,33 @@
               <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=olive-green" class="wt-header__dropdown-link">Olive &amp; Green</a></li>
               <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=hazel" class="wt-header__dropdown-link">Hazel</a></li>
               <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=bold-color" class="wt-header__dropdown-link">Blue, Violet &amp; Pink</a></li>
-              <li><a href="/pages/lenses#lens-guide" class="wt-header__dropdown-link">Lens Guide</a></li>
+              <li><a href="{{ lenses_href }}#lens-guide" class="wt-header__dropdown-link">Lens Guide</a></li>
             </ul>
           </li>
 
           <li class="wt-header__menu-item" data-wt-nav-dropdown>
-            <button
-              type="button"
-              class="wt-header__nav-trigger{% if current_path contains '/lashes' %} is-active{% endif %}"
-              data-wt-nav-trigger
-              aria-expanded="false"
-              aria-controls="wt-nav-panel-lashes"
-            >
-              <span>Lashes</span>
-              {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
-            </button>
+            <div class="wt-header__nav-group">
+              <a
+                href="{{ lashes_href }}"
+                class="wt-header__nav-link{% if current_path contains '/lashes' %} is-active{% endif %}"
+                {% if current_path == lashes_href %}aria-current="page"{% endif %}
+              >
+                Lashes
+              </a>
+              <button
+                type="button"
+                class="wt-header__nav-caret-btn"
+                data-wt-nav-trigger
+                aria-expanded="false"
+                aria-controls="wt-nav-panel-lashes"
+                aria-label="Toggle Lashes submenu"
+              >
+                {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
+              </button>
+            </div>
             <ul id="wt-nav-panel-lashes" class="wt-header__dropdown" data-wt-nav-panel hidden>
               <li>
-                <a href="{{ section.settings.lashes_url | default: '/pages/lashes' }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
+                <a href="{{ lashes_href }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
                   <span>Shop All Lashes</span>
                   {% render 'wantori-icons', icon: 'arrow-right' %}
                 </a>
@@ -200,19 +279,28 @@
           </li>
 
           <li class="wt-header__menu-item" data-wt-nav-dropdown>
-            <button
-              type="button"
-              class="wt-header__nav-trigger{% if current_path contains '/fragrance' %} is-active{% endif %}"
-              data-wt-nav-trigger
-              aria-expanded="false"
-              aria-controls="wt-nav-panel-fragrance"
-            >
-              <span>Fragrance</span>
-              {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
-            </button>
+            <div class="wt-header__nav-group">
+              <a
+                href="{{ fragrance_href }}"
+                class="wt-header__nav-link{% if current_path contains '/fragrance' %} is-active{% endif %}"
+                {% if current_path == fragrance_href %}aria-current="page"{% endif %}
+              >
+                Fragrance
+              </a>
+              <button
+                type="button"
+                class="wt-header__nav-caret-btn"
+                data-wt-nav-trigger
+                aria-expanded="false"
+                aria-controls="wt-nav-panel-fragrance"
+                aria-label="Toggle Fragrance submenu"
+              >
+                {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-header__caret' %}
+              </button>
+            </div>
             <ul id="wt-nav-panel-fragrance" class="wt-header__dropdown" data-wt-nav-panel hidden>
               <li>
-                <a href="{{ section.settings.fragrance_url | default: '/pages/fragrance' }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
+                <a href="{{ fragrance_href }}" class="wt-header__dropdown-link wt-header__dropdown-link--all">
                   <span>Shop All Fragrance</span>
                   {% render 'wantori-icons', icon: 'arrow-right' %}
                 </a>
@@ -229,7 +317,7 @@
 
           <li class="wt-header__menu-item">
             <a
-              href="{{ section.settings.editorial_url | default: '/blogs/editorial' }}"
+              href="{{ editorial_href }}"
               class="wt-header__nav-link"
               {% if current_path contains '/blogs/editorial' %}aria-current="page"{% endif %}
             >
@@ -343,124 +431,125 @@
   </div>
 </header>
 
-{%- comment -%} Mobile Navigation Drawer (390px optimized) {%- endcomment -%}
-<div id="WantoriMobileDrawer" class="wt-mobile-drawer" data-wt-mobile-drawer role="dialog" aria-modal="true" aria-label="Mobile menu" hidden>
-  <div class="wt-mobile-drawer__backdrop" data-wt-mobile-close></div>
-  <div class="wt-mobile-drawer__panel">
-    <div class="wt-mobile-drawer__head">
-      <a href="{{ routes.root_url }}" class="wt-header__logo-link" aria-label="{{ shop.name | escape }}">
-        {% render 'wantori-icons', icon: 'logo' %}
-      </a>
-      <button type="button" class="wt-mobile-drawer__close" data-wt-mobile-close aria-label="Close menu">
-        {% render 'wantori-icons', icon: 'close' %}
-      </button>
-    </div>
+{%- comment -%} Mobile Navigation Drawer (Top-Layer <dialog>, 390px optimized) {%- endcomment -%}
+<dialog id="WantoriMobileDrawer" class="wt-mobile-drawer" data-wt-mobile-drawer aria-label="Mobile menu">
+  <div class="wt-mobile-drawer__scroller" data-wt-mobile-scroller>
+    <nav class="wt-mobile-drawer__panel" data-wt-mobile-panel aria-label="Mobile navigation">
+      <div class="wt-mobile-drawer__head">
+        <a href="{{ routes.root_url }}" class="wt-header__logo-link" aria-label="{{ shop.name | escape }}">
+          {% render 'wantori-icons', icon: 'logo' %}
+        </a>
+        <button type="button" class="wt-mobile-drawer__close" data-wt-mobile-close aria-label="Close menu" autofocus>
+          {% render 'wantori-icons', icon: 'close' %}
+        </button>
+      </div>
 
-    <div class="wt-mobile-drawer__quick-cats">
-      <a href="{{ section.settings.nails_url | default: '/pages/nails' }}" class="wt-mobile-drawer__cat-pill">
-        <span class="wt-mobile-drawer__cat-dot wt-placeholder--nails" aria-hidden="true"></span>
-        <span>Nails</span>
-      </a>
-      <a href="{{ section.settings.lenses_url | default: '/pages/lenses' }}" class="wt-mobile-drawer__cat-pill">
-        <span class="wt-mobile-drawer__cat-dot wt-placeholder--lenses" aria-hidden="true"></span>
-        <span>Lenses</span>
-      </a>
-      <a href="{{ section.settings.lashes_url | default: '/pages/lashes' }}" class="wt-mobile-drawer__cat-pill">
-        <span class="wt-mobile-drawer__cat-dot wt-placeholder--lashes" aria-hidden="true"></span>
-        <span>Lashes</span>
-      </a>
-      <a href="{{ section.settings.fragrance_url | default: '/pages/fragrance' }}" class="wt-mobile-drawer__cat-pill">
-        <span class="wt-mobile-drawer__cat-dot wt-placeholder--fragrance" aria-hidden="true"></span>
-        <span>Fragrance</span>
-      </a>
-    </div>
-
-    <ul class="wt-mobile-drawer__list">
-      <li class="wt-mobile-drawer__item">
-        <a href="{{ routes.root_url }}" class="wt-mobile-drawer__link">Home</a>
-      </li>
-
-      <li class="wt-mobile-drawer__item">
-        <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-nails">
+      <div class="wt-mobile-drawer__quick-cats">
+        <a href="{{ nails_href }}" class="wt-mobile-drawer__cat-pill">
+          <span class="wt-mobile-drawer__cat-dot wt-placeholder--nails" aria-hidden="true"></span>
           <span>Nails</span>
-          {% render 'wantori-icons', icon: 'chevron-down' %}
-        </button>
-        <ul id="wt-mob-nails" class="wt-mobile-drawer__sublist" hidden>
-          <li><a href="{{ section.settings.nails_url | default: '/pages/nails' }}">Shop All Nails</a></li>
-          <li><a href="{{ routes.collections_url }}/nails">Shop by Shape</a></li>
-          <li><a href="{{ routes.collections_url }}/nails?filter.p.tag=french-tips">French Tips</a></li>
-          <li><a href="{{ routes.collections_url }}/nails?filter.p.tag=chrome">Chrome &amp; Metallic</a></li>
-          <li><a href="{{ routes.collections_url }}/nails?filter.p.tag=soft-minimal">Soft &amp; Minimal</a></li>
-        </ul>
-      </li>
-
-      <li class="wt-mobile-drawer__item">
-        <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-lenses">
+        </a>
+        <a href="{{ lenses_href }}" class="wt-mobile-drawer__cat-pill">
+          <span class="wt-mobile-drawer__cat-dot wt-placeholder--lenses" aria-hidden="true"></span>
           <span>Lenses</span>
-          {% render 'wantori-icons', icon: 'chevron-down' %}
-        </button>
-        <ul id="wt-mob-lenses" class="wt-mobile-drawer__sublist" hidden>
-          <li><a href="{{ section.settings.lenses_url | default: '/pages/lenses' }}">Shop All Lenses</a></li>
-          <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=brown">Brown</a></li>
-          <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=gray">Gray</a></li>
-          <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=olive-green">Olive &amp; Green</a></li>
-          <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=hazel">Hazel</a></li>
-          <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=bold-color">Blue, Violet &amp; Pink</a></li>
-          <li><a href="/pages/lenses#lens-guide">Lens Guide</a></li>
-        </ul>
-      </li>
-
-      <li class="wt-mobile-drawer__item">
-        <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-lashes">
+        </a>
+        <a href="{{ lashes_href }}" class="wt-mobile-drawer__cat-pill">
+          <span class="wt-mobile-drawer__cat-dot wt-placeholder--lashes" aria-hidden="true"></span>
           <span>Lashes</span>
-          {% render 'wantori-icons', icon: 'chevron-down' %}
-        </button>
-        <ul id="wt-mob-lashes" class="wt-mobile-drawer__sublist" hidden>
-          <li><a href="{{ section.settings.lashes_url | default: '/pages/lashes' }}">Shop All Lashes</a></li>
-          <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=natural">Natural</a></li>
-          <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=wispy">Wispy</a></li>
-          <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=volume">Volume</a></li>
-          <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=cat-eye">Cat-Eye</a></li>
-          <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=clusters">Clusters</a></li>
-          <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=kits">Kits</a></li>
-        </ul>
-      </li>
-
-      <li class="wt-mobile-drawer__item">
-        <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-fragrance">
+        </a>
+        <a href="{{ fragrance_href }}" class="wt-mobile-drawer__cat-pill">
+          <span class="wt-mobile-drawer__cat-dot wt-placeholder--fragrance" aria-hidden="true"></span>
           <span>Fragrance</span>
-          {% render 'wantori-icons', icon: 'chevron-down' %}
-        </button>
-        <ul id="wt-mob-fragrance" class="wt-mobile-drawer__sublist" hidden>
-          <li><a href="{{ section.settings.fragrance_url | default: '/pages/fragrance' }}">Shop All Fragrance</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=floral">Floral</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=musky">Musky</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=woody">Woody</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=citrus">Citrus</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=sweet">Sweet</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=fresh">Fresh</a></li>
-          <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=gift-sets">Gift Sets</a></li>
-        </ul>
-      </li>
-
-      <li class="wt-mobile-drawer__item">
-        <a href="{{ section.settings.editorial_url | default: '/blogs/editorial' }}" class="wt-mobile-drawer__link">Editorial</a>
-      </li>
-    </ul>
-
-    <div class="wt-mobile-drawer__footer">
-      <div class="wt-mobile-drawer__footer-links">
-        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">My Account</a>
-        <a href="{{ section.settings.wishlist_url | default: '/collections/all' }}">Your Wishlist</a>
+        </a>
       </div>
-      <div class="wt-mobile-drawer__footer-links">
-        <a href="/pages/faq">Help</a>
-        <a href="/pages/contact">Contact</a>
-        <a href="/pages/track-order">Track Order</a>
+
+      <ul class="wt-mobile-drawer__list">
+        <li class="wt-mobile-drawer__item">
+          <a href="{{ routes.root_url }}" class="wt-mobile-drawer__link">Home</a>
+        </li>
+
+        <li class="wt-mobile-drawer__item">
+          <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-nails">
+            <span>Nails</span>
+            {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-mobile-drawer__caret' %}
+          </button>
+          <ul id="wt-mob-nails" class="wt-mobile-drawer__sublist" hidden>
+            <li><a href="{{ nails_href }}">Shop All Nails</a></li>
+            <li><a href="{{ routes.collections_url }}/nails">Shop by Shape</a></li>
+            <li><a href="{{ routes.collections_url }}/nails?filter.p.tag=french-tips">French Tips</a></li>
+            <li><a href="{{ routes.collections_url }}/nails?filter.p.tag=chrome">Chrome &amp; Metallic</a></li>
+            <li><a href="{{ routes.collections_url }}/nails?filter.p.tag=soft-minimal">Soft &amp; Minimal</a></li>
+          </ul>
+        </li>
+
+        <li class="wt-mobile-drawer__item">
+          <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-lenses">
+            <span>Lenses</span>
+            {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-mobile-drawer__caret' %}
+          </button>
+          <ul id="wt-mob-lenses" class="wt-mobile-drawer__sublist" hidden>
+            <li><a href="{{ lenses_href }}">Shop All Lenses</a></li>
+            <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=brown">Brown</a></li>
+            <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=gray">Gray</a></li>
+            <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=olive-green">Olive &amp; Green</a></li>
+            <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=hazel">Hazel</a></li>
+            <li><a href="{{ routes.collections_url }}/lenses?filter.p.tag=bold-color">Blue, Violet &amp; Pink</a></li>
+            <li><a href="{{ lenses_href }}#lens-guide">Lens Guide</a></li>
+          </ul>
+        </li>
+
+        <li class="wt-mobile-drawer__item">
+          <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-lashes">
+            <span>Lashes</span>
+            {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-mobile-drawer__caret' %}
+          </button>
+          <ul id="wt-mob-lashes" class="wt-mobile-drawer__sublist" hidden>
+            <li><a href="{{ lashes_href }}">Shop All Lashes</a></li>
+            <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=natural">Natural</a></li>
+            <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=wispy">Wispy</a></li>
+            <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=volume">Volume</a></li>
+            <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=cat-eye">Cat-Eye</a></li>
+            <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=clusters">Clusters</a></li>
+            <li><a href="{{ routes.collections_url }}/lashes?filter.p.tag=kits">Kits</a></li>
+          </ul>
+        </li>
+
+        <li class="wt-mobile-drawer__item">
+          <button type="button" class="wt-mobile-drawer__subtrigger" data-wt-mobile-subtrigger aria-expanded="false" aria-controls="wt-mob-fragrance">
+            <span>Fragrance</span>
+            {% render 'wantori-icons', icon: 'chevron-down', class: 'wt-mobile-drawer__caret' %}
+          </button>
+          <ul id="wt-mob-fragrance" class="wt-mobile-drawer__sublist" hidden>
+            <li><a href="{{ fragrance_href }}">Shop All Fragrance</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=floral">Floral</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=musky">Musky</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=woody">Woody</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=citrus">Citrus</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=sweet">Sweet</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=fresh">Fresh</a></li>
+            <li><a href="{{ routes.collections_url }}/fragrance?filter.p.tag=gift-sets">Gift Sets</a></li>
+          </ul>
+        </li>
+
+        <li class="wt-mobile-drawer__item">
+          <a href="{{ editorial_href }}" class="wt-mobile-drawer__link">Editorial</a>
+        </li>
+      </ul>
+
+      <div class="wt-mobile-drawer__footer">
+        <div class="wt-mobile-drawer__footer-links">
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">My Account</a>
+          <a href="{{ section.settings.wishlist_url | default: '/collections/all' }}">Your Wishlist</a>
+        </div>
+        <div class="wt-mobile-drawer__footer-links">
+          <a href="/pages/faq">Help</a>
+          <a href="/pages/contact">Contact</a>
+          <a href="/pages/track-order">Track Order</a>
+        </div>
       </div>
-    </div>
+    </nav>
   </div>
-</div>
+</dialog>
 
 {%- if settings.cart_type == 'notification' -%}
   {%- render 'cart-notification', color_scheme: section.settings.color_scheme -%}

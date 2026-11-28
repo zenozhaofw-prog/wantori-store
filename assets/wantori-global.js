@@ -84,39 +84,150 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. Mobile Navigation Drawer
+     2. Mobile Navigation Drawer (Top-Layer <dialog> + Scroll-Snap Swipe)
      ------------------------------------------------------------------------ */
   const initMobileDrawer = () => {
     const openBtn = document.querySelector('[data-wt-mobile-open]');
     const drawer = document.querySelector('[data-wt-mobile-drawer]');
-    if (!openBtn || !drawer) return;
+    if (!openBtn || !drawer || drawer.dataset.wtBound === 'true') return;
+    drawer.dataset.wtBound = 'true';
 
+    const scroller = drawer.querySelector('[data-wt-mobile-scroller]');
+    const panel = drawer.querySelector('[data-wt-mobile-panel]');
     const closeBtns = drawer.querySelectorAll('[data-wt-mobile-close]');
+    const headerSection = document.getElementById('shopify-section-header') || openBtn.closest('.wt-header-section');
+    const supportsDialog = typeof drawer.showModal === 'function';
+    const supportsScrollTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline: scroll()');
+    const supportsInitialTarget = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('scroll-initial-target', 'nearest');
 
-    const openDrawer = () => {
-      drawer.hidden = false;
-      openBtn.setAttribute('aria-expanded', 'true');
+    let closeTimer = null;
+
+    const finalizeClosed = () => {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      if (supportsDialog && drawer.open) {
+        drawer.close();
+      } else {
+        drawer.removeAttribute('open');
+      }
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (headerSection) headerSection.classList.remove('wt-drawer-open');
+      drawer.style.setProperty('--wt-drawer-backdrop', '0');
+    };
+
+    const openDrawer = async () => {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      if (headerSection) headerSection.classList.add('wt-drawer-open');
       document.body.style.overflow = 'hidden';
-      const firstClose = drawer.querySelector('.wt-mobile-drawer__close');
-      if (firstClose) firstClose.focus();
+
+      if (supportsDialog) {
+        if (!drawer.open) drawer.showModal();
+      } else {
+        drawer.setAttribute('open', '');
+      }
+      openBtn.setAttribute('aria-expanded', 'true');
+
+      if (scroller) {
+        if (!supportsScrollTimeline) {
+          drawer.style.setProperty('--wt-drawer-backdrop', '1');
+        }
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced && !supportsInitialTarget && scroller.offsetWidth > 0) {
+          scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+          await new Promise((resolve) =>
+            window.requestAnimationFrame(() => window.requestAnimationFrame(resolve))
+          );
+        }
+        scroller.scrollTo({ left: 0, behavior: prefersReduced ? 'instant' : 'auto' });
+      }
     };
 
     const closeDrawer = () => {
-      drawer.hidden = true;
-      openBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      openBtn.focus();
+      if (!drawer.open && !drawer.hasAttribute('open')) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!scroller || prefersReduced || scroller.offsetWidth === 0) {
+        finalizeClosed();
+        openBtn.focus();
+        return;
+      }
+
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+      if (closeTimer) window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        finalizeClosed();
+        openBtn.focus();
+      }, 360);
     };
 
-    openBtn.addEventListener('click', openDrawer);
-    closeBtns.forEach((btn) => btn.addEventListener('click', closeDrawer));
+    if (scroller && panel) {
+      if (!supportsScrollTimeline) {
+        scroller.addEventListener('scroll', () => {
+          const width = panel.offsetWidth || 1;
+          const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / width));
+          drawer.style.setProperty('--wt-drawer-backdrop', String(ratio));
+        }, { passive: true });
+      }
 
-    drawer.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeDrawer();
+      if (typeof IntersectionObserver !== 'undefined') {
+        const visibleThreshold = Math.min(0.05, 1 / Math.max(window.innerWidth || 390, 1));
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (!drawer.open) return;
+            const entry = entries[entries.length - 1];
+            if (entry.intersectionRatio < visibleThreshold) {
+              finalizeClosed();
+            } else if (entry.intersectionRatio >= 0.99) {
+              openBtn.setAttribute('aria-expanded', 'true');
+            }
+          },
+          { root: drawer, threshold: [visibleThreshold, 1] }
+        );
+        observer.observe(panel);
+      }
+    }
+
+    openBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      openDrawer();
+    });
+
+    closeBtns.forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
+        closeDrawer();
+      });
+    });
+
+    drawer.addEventListener('click', (event) => {
+      if (panel && !panel.contains(event.target)) {
+        closeDrawer();
+      }
+    });
+
+    drawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      } else {
+        finalizeClosed();
+      }
+    });
+
+    drawer.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      if (headerSection) headerSection.classList.remove('wt-drawer-open');
     });
 
     drawer.querySelectorAll('[data-wt-mobile-subtrigger]').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
         const targetId = trigger.getAttribute('aria-controls');
         const sublist = targetId ? document.getElementById(targetId) : null;
         if (!sublist) return;
@@ -419,14 +530,69 @@
     });
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initDesktopNav();
-    initMobileDrawer();
-    initAnnouncementRotator();
-    initWishlist();
-    initQuickAdd();
-    initFormValidation();
-    initBeforeAfter();
-    initMarquee();
-  });
+  /* ------------------------------------------------------------------------
+     9. Placeholder Product Card "Add to Bag" Preview Toast
+     ------------------------------------------------------------------------ */
+  const initPlaceholderAddToast = () => {
+    if (document.documentElement.dataset.wtToastBound === 'true') return;
+    document.documentElement.dataset.wtToastBound = 'true';
+
+    let toastEl = null;
+    let toastTimer = null;
+
+    const showToast = (message) => {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'wt-toast';
+        toastEl.setAttribute('role', 'status');
+        toastEl.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        if (toastEl) toastEl.classList.remove('is-visible');
+      }, 3200);
+    };
+
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-wt-placeholder-add]');
+      if (!btn) return;
+      event.preventDefault();
+      const msg =
+        btn.dataset.previewMessage ||
+        'Preview mode: bind a real Shopify product to enable cart.';
+      showToast(msg);
+    });
+  };
+
+  const bootWantori = () => {
+    const tasks = [
+      initDesktopNav,
+      initMobileDrawer,
+      initAnnouncementRotator,
+      initWishlist,
+      initQuickAdd,
+      initFormValidation,
+      initBeforeAfter,
+      initMarquee,
+      initPlaceholderAddToast,
+    ];
+    tasks.forEach((fn) => {
+      try {
+        fn();
+      } catch (err) {
+        // Keep remaining interactive modules active even if one section differs
+      }
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootWantori);
+  } else {
+    bootWantori();
+  }
+
+  document.addEventListener('shopify:section:load', bootWantori);
 })();
