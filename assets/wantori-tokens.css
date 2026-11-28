@@ -1459,6 +1459,24 @@ body {
 }
 
 @media (max-width: 749px) {
+  .wt-product-card__badge {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 50px);
+    padding: 3px 7px;
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wt-wishlist-btn {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+  }
+
   .wt-product-card__title {
     font-size: 13px;
   }

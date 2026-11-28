@@ -3,30 +3,48 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
+        "title_override": "",
+        "all_collection_title": "All Beauty Picks",
+        "show_heart": true,
         "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "background-1"
+        "fallback_description": "Expressive press-on nails, color lenses, lashes and fragrance — curated for everyday play.",
+        "show_quick_pills": true,
+        "show_collection_image": true
       }
     },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "products_per_page": 16,
-        "columns_desktop": 4,
-        "image_ratio": "adapt",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
+        "products_per_page": 12,
         "enable_filtering": true,
         "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "show_promo_banner": true,
+        "show_promo_below_if_under_8": true,
+        "promo_title": "BUNDLE & SAVE",
+        "promo_badge": "15% OFF",
+        "promo_subtitle": "Any 2 Beauty Picks",
+        "promo_note": "Auto-Applied at Checkout",
+        "promo_url": "",
+        "load_more_label": ""
+      }
+    },
+    "newsletter": {
+      "type": "custom-newsletter-bar",
+      "settings": {
+        "heading": "Join Our Newsletter",
+        "body": "Be the first to know about new arrivals, exclusive offers, and more.",
+        "placeholder": "Enter your email",
+        "button_label": "Join the List",
+        "consent_helper": "",
+        "tag_value": "newsletter,collection",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
       }
     }
   },
   "order": [
     "banner",
-    "product-grid"
+    "product-grid",
+    "newsletter"
   ]
 }

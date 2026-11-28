@@ -1,97 +1,491 @@
-{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign col_handle = collection.handle | downcase
+  assign hero_title = section.settings.title_override
+  if hero_title == blank
+    if col_handle == 'all'
+      assign hero_title = section.settings.all_collection_title | default: 'All Beauty Picks'
+    elsif col_handle == 'nails' and collection.title == 'Nails'
+      assign hero_title = 'All Press-On Nails'
+    elsif col_handle == 'lenses' and collection.title == 'Lenses'
+      assign hero_title = 'All Color Lenses'
+    elsif col_handle == 'lashes' and collection.title == 'Lashes'
+      assign hero_title = 'All False Lashes'
+    elsif col_handle == 'fragrance' and collection.title == 'Fragrance'
+      assign hero_title = 'All Fragrances'
+    else
+      assign hero_title = collection.title
+    endif
+  endif
 
-{%- style -%}
-  @media screen and (max-width: 749px) {
-    .collection-hero--with-image .collection-hero__inner {
-      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
-    }
-  }
-{%- endstyle -%}
+  assign hero_desc = ''
+  if section.settings.show_collection_description
+    if collection.description != blank
+      assign hero_desc = collection.description | strip_html | strip
+    elsif col_handle == 'nails'
+      assign hero_desc = 'Salon-ready press-ons for every mood — effortless, expressive, and always on trend.'
+    elsif col_handle == 'lenses'
+      assign hero_desc = 'Explore expressive colored contact lens shades — always check specifications with your eye-care professional.'
+    elsif col_handle == 'lashes'
+      assign hero_desc = 'Soft everyday flutter or full-on volume — find the lash edit that completes your look.'
+    elsif col_handle == 'fragrance'
+      assign hero_desc = 'Curated Eau de Parfum moods and layering gift sets crafted for everyday play.'
+    else
+      assign hero_desc = section.settings.fallback_description | default: 'Expressive press-on nails, color lenses, lashes and fragrance — curated for everyday play.'
+    endif
+  endif
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner page-width">
-    <div class="collection-hero__text-wrapper">
-      <h1 class="collection-hero__title">
-        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {{- collection.title | escape -}}
+  assign banner_img = section.settings.banner_image
+  if banner_img == blank and section.settings.show_collection_image and collection.image != blank
+    assign banner_img = collection.image
+  endif
+
+  assign active_tag_handles = ','
+  for tag in current_tags
+    assign tag_h = tag | handleize
+    assign active_tag_handles = active_tag_handles | append: tag_h | append: ','
+  endfor
+-%}
+
+<section class="wt-section wt-col-hero" aria-labelledby="wt-col-hero-title-{{ section.id }}">
+  {%- if banner_img != blank -%}
+    <div class="wt-col-hero__bg-media" aria-hidden="true">
+      {{
+        banner_img
+        | image_url: width: 1200
+        | image_tag:
+          class: 'wt-col-hero__bg-img',
+          widths: '480, 760, 1000, 1200',
+          sizes: '(min-width: 990px) 46vw, 100vw',
+          fetchpriority: 'high',
+          loading: 'eager',
+          alt: ''
+      }}
+    </div>
+  {%- else -%}
+    <div class="wt-col-hero__ambient" aria-hidden="true">
+      <span class="wt-col-hero__glow wt-col-hero__glow--1"></span>
+      <span class="wt-col-hero__glow wt-col-hero__glow--2"></span>
+      <span class="wt-col-hero__sparkle">
+        {% render 'wantori-icons', icon: 'star-sketch' %}
+      </span>
+    </div>
+  {%- endif -%}
+
+  <div class="wt-container wt-col-hero__inner">
+    <div class="wt-col-hero__content">
+      <nav class="wt-col-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ collection.title | escape }}</span>
+      </nav>
+
+      <h1 id="wt-col-hero-title-{{ section.id }}" class="wt-display-title wt-col-hero__title">
+        <span>{{ hero_title | escape }}</span>
+        {%- if section.settings.show_heart -%}
+          <span class="wt-inline-sketch wt-col-hero__heart" aria-hidden="true">
+            {% render 'wantori-icons', icon: 'heart-sketch' %}
+          </span>
+        {%- endif -%}
       </h1>
 
-      {%- if section.settings.show_collection_description -%}
-        <div class="collection-hero__description rte">{{ collection.description }}</div>
+      {%- if hero_desc != blank -%}
+        <p class="wt-col-hero__desc">{{ hero_desc | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.show_quick_pills -%}
+        <div class="wt-col-hero__pills" role="navigation" aria-label="Quick category filters">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign pill_url = block.settings.url | default: collection.url
+                assign is_pill_active = false
+                if pill_url == request.path
+                  assign is_pill_active = true
+                elsif block.settings.tag_handle != blank
+                  assign check_tok = ',' | append: block.settings.tag_handle | handleize | append: ','
+                  if active_tag_handles contains check_tok
+                    assign is_pill_active = true
+                  endif
+                endif
+              -%}
+              <a
+                href="{{ pill_url }}"
+                class="wt-col-pill{% if is_pill_active %} is-active{% endif %}"
+                {% if is_pill_active %}aria-current="page"{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label | escape }}
+              </a>
+            {%- endfor -%}
+          {%- elsif col_handle == 'nails' -%}
+            <a href="{{ collection.url }}" class="wt-col-pill{% if current_tags == blank %} is-active{% endif %}"{% if current_tags == blank %} aria-current="page"{% endif %}>All</a>
+            <a href="{{ collection.url }}/square" class="wt-col-pill{% if active_tag_handles contains ',square,' %} is-active{% endif %}">Square</a>
+            <a href="{{ collection.url }}/almond" class="wt-col-pill{% if active_tag_handles contains ',almond,' %} is-active{% endif %}">Almond</a>
+            <a href="{{ collection.url }}/coffin" class="wt-col-pill{% if active_tag_handles contains ',coffin,' %} is-active{% endif %}">Coffin</a>
+            <a href="{{ collection.url }}/chrome" class="wt-col-pill{% if active_tag_handles contains ',chrome,' %} is-active{% endif %}">Chrome</a>
+            <a href="{{ collection.url }}/french-tips" class="wt-col-pill{% if active_tag_handles contains ',french-tips,' %} is-active{% endif %}">French</a>
+          {%- elsif col_handle == 'lenses' -%}
+            <a href="{{ collection.url }}" class="wt-col-pill{% if current_tags == blank %} is-active{% endif %}"{% if current_tags == blank %} aria-current="page"{% endif %}>All</a>
+            <a href="{{ collection.url }}/brown" class="wt-col-pill{% if active_tag_handles contains ',brown,' %} is-active{% endif %}">Brown</a>
+            <a href="{{ collection.url }}/gray" class="wt-col-pill{% if active_tag_handles contains ',gray,' %} is-active{% endif %}">Gray</a>
+            <a href="{{ collection.url }}/olive-green" class="wt-col-pill{% if active_tag_handles contains ',olive-green,' %} is-active{% endif %}">Olive &amp; Green</a>
+            <a href="{{ collection.url }}/hazel" class="wt-col-pill{% if active_tag_handles contains ',hazel,' %} is-active{% endif %}">Hazel</a>
+          {%- elsif col_handle == 'lashes' -%}
+            <a href="{{ collection.url }}" class="wt-col-pill{% if current_tags == blank %} is-active{% endif %}"{% if current_tags == blank %} aria-current="page"{% endif %}>All</a>
+            <a href="{{ collection.url }}/natural" class="wt-col-pill{% if active_tag_handles contains ',natural,' %} is-active{% endif %}">Natural</a>
+            <a href="{{ collection.url }}/wispy" class="wt-col-pill{% if active_tag_handles contains ',wispy,' %} is-active{% endif %}">Wispy</a>
+            <a href="{{ collection.url }}/volume" class="wt-col-pill{% if active_tag_handles contains ',volume,' %} is-active{% endif %}">Volume</a>
+            <a href="{{ collection.url }}/cat-eye" class="wt-col-pill{% if active_tag_handles contains ',cat-eye,' %} is-active{% endif %}">Cat-Eye</a>
+            <a href="{{ collection.url }}/kits" class="wt-col-pill{% if active_tag_handles contains ',kits,' %} is-active{% endif %}">Kits</a>
+          {%- elsif col_handle == 'fragrance' -%}
+            <a href="{{ collection.url }}" class="wt-col-pill{% if current_tags == blank %} is-active{% endif %}"{% if current_tags == blank %} aria-current="page"{% endif %}>All</a>
+            <a href="{{ collection.url }}/floral" class="wt-col-pill{% if active_tag_handles contains ',floral,' %} is-active{% endif %}">Floral</a>
+            <a href="{{ collection.url }}/musky" class="wt-col-pill{% if active_tag_handles contains ',musky,' %} is-active{% endif %}">Musky</a>
+            <a href="{{ collection.url }}/citrus" class="wt-col-pill{% if active_tag_handles contains ',citrus,' %} is-active{% endif %}">Citrus</a>
+            <a href="{{ collection.url }}/fresh" class="wt-col-pill{% if active_tag_handles contains ',fresh,' %} is-active{% endif %}">Fresh</a>
+            <a href="{{ collection.url }}/gift-sets" class="wt-col-pill{% if active_tag_handles contains ',gift-sets,' %} is-active{% endif %}">Gift Sets</a>
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}" class="wt-col-pill{% if col_handle == 'all' and current_tags == blank %} is-active{% endif %}"{% if col_handle == 'all' and current_tags == blank %} aria-current="page"{% endif %}>All</a>
+            <a href="{{ routes.collections_url }}/nails" class="wt-col-pill{% if col_handle == 'nails' %} is-active{% endif %}">Nails</a>
+            <a href="{{ routes.collections_url }}/lenses" class="wt-col-pill{% if col_handle == 'lenses' %} is-active{% endif %}">Lenses</a>
+            <a href="{{ routes.collections_url }}/lashes" class="wt-col-pill{% if col_handle == 'lashes' %} is-active{% endif %}">Lashes</a>
+            <a href="{{ routes.collections_url }}/fragrance" class="wt-col-pill{% if col_handle == 'fragrance' %} is-active{% endif %}">Fragrance</a>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     </div>
-
-    {%- if section.settings.show_collection_image and collection.image -%}
-      <div class="collection-hero__image-container media gradient">
-        <img
-          srcset="{%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
-            {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
-            {%- if collection.image.width >= 535 -%}{{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
-            {%- if collection.image.width >= 750 -%}{{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
-            {%- if collection.image.width >= 1070 -%}{{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
-            {%- if collection.image.width >= 1500 -%}{{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-            {{ collection.image | image_url }} {{ collection.image.width }}w"
-          src="{{ collection.image | image_url: width: 750 }}"
-          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
-          alt=""
-          width="{{ collection.image.width }}"
-          height="{{ collection.image.height }}"
-        >
-      </div>
-    {%- endif -%}
   </div>
-</div>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ collection.title | json }},
+        "item": {{ request.origin | append: collection.url | json }}
+      }
+    ]
+  }
+</script>
+
+{% stylesheet %}
+  .wt-col-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, #FDF2F7 0%, #FAF0F5 58%, #F4E2EB 100%);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 26px 30px;
+  }
+
+  .wt-col-hero__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .wt-col-hero__content {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wt-col-hero__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  .wt-col-hero__breadcrumb a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .wt-col-hero__breadcrumb a:hover {
+    color: var(--color-accent-pink);
+  }
+
+  .wt-col-hero__title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(32px, 3.8vw, 48px);
+    line-height: 1.08;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .wt-col-hero__heart svg {
+    width: 28px;
+    height: 26px;
+  }
+
+  .wt-col-hero__desc {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    max-width: 680px;
+  }
+
+  .wt-col-hero__pills {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+
+  .wt-col-hero__pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wt-col-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 17px;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    border: 1px solid #EADCE3;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wt-col-pill:hover {
+    border-color: var(--color-accent-pink);
+    color: var(--color-accent-pink);
+  }
+
+  .wt-col-pill.is-active {
+    background-color: var(--color-accent-pink);
+    border-color: var(--color-accent-pink);
+    color: #FFFFFF;
+  }
+
+  .wt-col-pill.is-active:hover {
+    background-color: var(--color-accent-pink-hover);
+    color: #FFFFFF;
+  }
+
+  /* Right Atmosphere Image (soft fade into pink hero) */
+  .wt-col-hero__bg-media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .wt-col-hero__bg-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #FAF0F5 0%, rgba(250, 240, 245, 0.55) 32%, rgba(250, 240, 245, 0) 68%);
+  }
+
+  .wt-col-hero__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Soft Editorial Ornament when no banner photo is uploaded yet */
+  .wt-col-hero__ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .wt-col-hero__glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .wt-col-hero__glow--1 {
+    width: 340px;
+    height: 340px;
+    right: -40px;
+    top: -110px;
+    background: radial-gradient(circle, rgba(232, 74, 138, 0.14) 0%, rgba(252, 228, 238, 0) 70%);
+  }
+
+  .wt-col-hero__glow--2 {
+    width: 220px;
+    height: 220px;
+    right: 16%;
+    bottom: -95px;
+    background: radial-gradient(circle, rgba(191, 168, 232, 0.2) 0%, rgba(250, 246, 248, 0) 70%);
+  }
+
+  .wt-col-hero__sparkle {
+    position: absolute;
+    right: max(6%, 48px);
+    top: 26%;
+    color: rgba(232, 74, 138, 0.28);
+    transform: rotate(12deg);
+  }
+
+  .wt-col-hero__sparkle svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  @media (max-width: 989px) {
+    .wt-col-hero__bg-media {
+      width: 42%;
+      opacity: 0.6;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-col-hero {
+      padding-block: 20px 22px;
+    }
+
+    .wt-col-hero__title {
+      font-size: 30px;
+      gap: 7px;
+    }
+
+    .wt-col-hero__heart svg {
+      width: 22px;
+      height: 20px;
+    }
+
+    .wt-col-hero__desc {
+      font-size: 13px;
+    }
+
+    .wt-col-hero__bg-media {
+      width: 100%;
+      opacity: 0.18;
+    }
+
+    .wt-col-hero__bg-media::after {
+      background: linear-gradient(180deg, rgba(253, 242, 247, 0.45) 0%, rgba(253, 242, 247, 0.82) 100%);
+    }
+
+    .wt-col-hero__sparkle {
+      right: 16px;
+      top: 16px;
+    }
+
+    .wt-col-hero__sparkle svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:sections.main-collection-banner.name",
+  "name": "Collection Hero Banner",
   "class": "section",
+  "max_blocks": 8,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:sections.main-collection-banner.settings.paragraph.content"
+      "type": "text",
+      "id": "title_override",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "all_collection_title",
+      "default": "All Beauty Picks",
+      "label": "Title for /collections/all"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heart",
+      "default": true,
+      "label": "Show pink sketch heart"
     },
     {
       "type": "checkbox",
       "id": "show_collection_description",
       "default": true,
-      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+      "label": "Show description"
+    },
+    {
+      "type": "text",
+      "id": "fallback_description",
+      "default": "Expressive press-on nails, color lenses, lashes and fragrance — curated for everyday play.",
+      "label": "Fallback description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_pills",
+      "default": true,
+      "label": "Show quick filter pills"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Right atmosphere photo (optional)"
     },
     {
       "type": "checkbox",
       "id": "show_collection_image",
-      "default": false,
-      "label": "t:sections.main-collection-banner.settings.show_collection_image.label",
-      "info": "t:sections.main-collection-banner.settings.show_collection_image.info"
-    },
+      "default": true,
+      "label": "Fallback to collection image"
+    }
+  ],
+  "blocks": [
     {
-      "type": "select",
-      "id": "color_scheme",
-      "options": [
+      "type": "pill",
+      "name": "Quick filter pill",
+      "settings": [
         {
-          "value": "accent-1",
-          "label": "t:sections.all.colors.accent_1.label"
+          "type": "text",
+          "id": "label",
+          "default": "All",
+          "label": "Label"
         },
         {
-          "value": "accent-2",
-          "label": "t:sections.all.colors.accent_2.label"
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
         },
         {
-          "value": "background-1",
-          "label": "t:sections.all.colors.background_1.label"
-        },
-        {
-          "value": "background-2",
-          "label": "t:sections.all.colors.background_2.label"
-        },
-        {
-          "value": "inverse",
-          "label": "t:sections.all.colors.inverse.label"
+          "type": "text",
+          "id": "tag_handle",
+          "label": "Active tag handle (optional)"
         }
-      ],
-      "default": "background-1",
-      "label": "t:sections.all.colors.label"
+      ]
     }
   ]
 }

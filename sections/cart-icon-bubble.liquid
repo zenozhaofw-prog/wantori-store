@@ -1,16 +1,8 @@
-{%- liquid
-  if cart == empty
-    render 'icon-cart-empty'
-  else
-    render 'icon-cart'
-  endif
--%}
-<span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-{%- if cart != empty -%}
-  <div class="cart-count-bubble">
-      {%- if cart.item_count < 100 -%}
-        <span aria-hidden="true">{{ cart.item_count }}</span>
-      {%- endif -%}
-      <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
-  </div>
-{%- endif -%}
+{% render 'wantori-icons', icon: 'bag' %}
+<span class="wt-sr-only">Your Bag</span>
+<div class="cart-count-bubble wt-header__badge" data-wt-cart-count data-count="{{ cart.item_count }}">
+  {%- if cart.item_count < 100 -%}
+    <span aria-hidden="true">{{ cart.item_count }}</span>
+  {%- endif -%}
+  <span class="wt-sr-only">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+</div>

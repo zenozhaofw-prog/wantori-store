@@ -105,19 +105,6 @@
         <a href="{{ card_product.url }}">{{ card_product.title | escape }}</a>
       </h3>
 
-      {%- comment -%} Dynamic reviews ONLY — never hardcode fake stars or review counts {%- endcomment -%}
-      {%- if card_product.metafields.reviews.rating.value != blank -%}
-        {%- assign rating_val = card_product.metafields.reviews.rating.value.rating | default: card_product.metafields.reviews.rating.value -%}
-        {%- assign rating_count = card_product.metafields.reviews.rating_count.value | default: card_product.metafields.reviews.rating_count -%}
-        <div class="wt-product-card__rating" aria-label="Rated {{ rating_val }} out of 5">
-          <span class="wt-product-card__rating-star" aria-hidden="true">★</span>
-          <span>{{ rating_val }}</span>
-          {%- if rating_count != blank -%}
-            <span>({{ rating_count }})</span>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-
       <div class="wt-product-card__price-row">
         <span class="wt-product-card__price">{{ card_product.price | money }}</span>
         {%- if card_product.compare_at_price > card_product.price -%}
@@ -126,7 +113,7 @@
       </div>
 
       <div class="wt-product-card__cta-wrap">
-        {%- if card_product.available and first_variant != blank and card_product.has_only_default_variant -%}
+        {%- if card_product.available and first_variant != blank -%}
           {%- form 'product', card_product, id: form_id, data-wt-quick-add: 'true', novalidate: 'novalidate' -%}
             <input type="hidden" name="id" value="{{ first_variant.id }}">
             <button type="submit" class="wt-product-card__add-btn" name="add">
@@ -134,11 +121,6 @@
               <span data-wt-btn-label>Add to Bag</span>
             </button>
           {%- endform -%}
-        {%- elsif card_product.available -%}
-          <a href="{{ card_product.url }}" class="wt-product-card__add-btn">
-            {% render 'wantori-icons', icon: 'bag' %}
-            <span>Add to Bag</span>
-          </a>
         {%- else -%}
           <button type="button" class="wt-product-card__add-btn" disabled aria-disabled="true">
             <span>Currently Unavailable</span>

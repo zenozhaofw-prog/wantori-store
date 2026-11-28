@@ -98,6 +98,12 @@
       "predictive_search_show_vendor": false,
       "predictive_search_show_price": false,
       "currency_code_enabled": true,
+      "cart_type": "drawer",
+      "cart_free_shipping_threshold": 49,
+      "cart_upsell_heading": "Complete Your Play",
+      "cart_empty_cta_label": "Shop Best Sellers",
+      "cart_empty_cta_url": "/collections/all",
+      "cart_shipping_note": "Shipping & discount codes calculated at checkout",
       "sections": {
         "announcement-bar": {
           "type": "announcement-bar",

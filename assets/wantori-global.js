@@ -323,6 +323,9 @@
      5. Ajax Quick Add for Unified Product Cards
      ------------------------------------------------------------------------ */
   const initQuickAdd = () => {
+    if (document.documentElement.dataset.wtQuickAddBound === 'true') return;
+    document.documentElement.dataset.wtQuickAddBound = 'true';
+
     document.addEventListener('submit', async (event) => {
       const form = event.target.closest('form[data-wt-quick-add]');
       if (!form) return;
@@ -335,7 +338,7 @@
       const originalLabel = labelEl ? labelEl.textContent : btn.textContent;
       btn.disabled = true;
       btn.setAttribute('aria-busy', 'true');
-      if (labelEl) labelEl.textContent = 'Adding to your bag…';
+      if (labelEl) labelEl.textContent = 'Adding…';
 
       const cartDrawer = document.querySelector('cart-drawer');
       const cartNotification = document.querySelector('cart-notification');
@@ -350,7 +353,7 @@
           );
           formData.append('sections_url', window.location.pathname);
           if (typeof cartEl.setActiveElement === 'function') {
-            cartEl.setActiveElement(document.activeElement);
+            cartEl.setActiveElement(btn);
           }
         }
 
@@ -358,7 +361,7 @@
         const res = await fetch(`${addUrl}.js`, {
           method: 'POST',
           headers: {
-            Accept: 'application/javascript',
+            Accept: 'application/json',
             'X-Requested-With': 'XMLHttpRequest'
           },
           body: formData
@@ -372,21 +375,22 @@
           cartEl.classList.remove('is-empty');
           cartEl.renderContents(data);
         } else {
-          // Update header cart badge via /cart.js fallback
           const cartRes = await fetch('/cart.js');
           if (cartRes.ok) {
             const cartJson = await cartRes.json();
             document.querySelectorAll('[data-wt-cart-count]').forEach((badge) => {
-              badge.textContent = String(cartJson.item_count);
               badge.dataset.count = String(cartJson.item_count);
+              const numEl = badge.querySelector('span[aria-hidden="true"]');
+              if (numEl) numEl.textContent = String(cartJson.item_count);
+              else badge.textContent = String(cartJson.item_count);
             });
           }
         }
 
-        if (labelEl) labelEl.textContent = 'Added to Your Bag';
+        if (labelEl) labelEl.textContent = 'Added!';
         window.setTimeout(() => {
           if (labelEl) labelEl.textContent = originalLabel;
-        }, 1600);
+        }, 1400);
       } catch (err) {
         if (labelEl) labelEl.textContent = 'Try Again';
         window.setTimeout(() => {

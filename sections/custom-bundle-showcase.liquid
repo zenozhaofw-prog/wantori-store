@@ -103,7 +103,7 @@
             </div>
 
             <div class="wt-bundle-card__action">
-              {%- if prod != blank and prod.available and prod.selected_or_first_available_variant != blank and prod.has_only_default_variant -%}
+              {%- if prod != blank and prod.available and prod.selected_or_first_available_variant != blank -%}
                 {%- assign b_form_id = 'wt-bundle-add-' | append: section.id | append: '-' | append: prod.id -%}
                 {%- form 'product', prod, id: b_form_id, data-wt-quick-add: 'true', novalidate: 'novalidate' -%}
                   <input type="hidden" name="id" value="{{ prod.selected_or_first_available_variant.id }}">
@@ -112,11 +112,6 @@
                     <span data-wt-btn-label>Add to Bag</span>
                   </button>
                 {%- endform -%}
-              {%- elsif prod != blank and prod.available -%}
-                <a href="{{ prod.url }}" class="wt-product-card__add-btn">
-                  {% render 'wantori-icons', icon: 'bag' %}
-                  <span>Add to Bag</span>
-                </a>
               {%- else -%}
                 <button
                   type="button"

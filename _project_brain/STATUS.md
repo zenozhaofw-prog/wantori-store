@@ -2,7 +2,7 @@
 
 - 项目名称：WANTORI® Shopify 独立站
 - 本地路径：`E:\wanroti-spy\wantori-store`
-- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A / M3-B / M3-C 全部 6 页已完成并推送线上主题 `#190540775491`，下一阶段 M3-D）  [ ] Codex 审查  [ ] 已上线
+- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [ ] Antigravity 编码（M3-A/B/C 与 M4-A 抽屉购物车 + 集合筛选页已全部完成验收并推送至线上主题 `#190540775491`；下一阶段 M4-B：4 类目 PDP 与文章详情页）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表
 | 页面 | 对应效果图 | 架构拆解 | 文案就绪 | 代码开发 | 视觉对比 QA | Codex 审查 |
@@ -13,7 +13,8 @@
 | 04 假睫毛频道 | `04_Lashes_假睫毛.png` | [x] | [x] | [x] | [x] | [ ] |
 | 05 香氛频道 | `05_Fragrance_香氛.png` | [x] | [x] | [x] | [x] | [ ] |
 | 06 编辑部杂志 | `06_Editorial_编辑部.png` | [x] | [x] | [x] | [x] | [ ] |
-| 扩展交易层 | 4 类目 PDP + 抽屉购物车 + 移动端 | [x] | [x] | [ ] | [ ] | [ ] |
+| 07 产品系列筛选页 + 09 抽屉购物车（M4-A） | `m4_references/` | [x] | [x] | [x] | [x] | [ ] |
+| 08 四类目商品详情页 PDP + 10 文章详情页（M4-B） | `m4_references/` | [x] | [x] | [ ] | [ ] | [ ] |
 
 ---
 
@@ -185,6 +186,33 @@
   - `sections/custom-article-filter-bar.liquid` + `sections/custom-article-grid-4col.liquid` 在真实 Shopify `blog.articles` 分页模式与 0 篇文章 Fallback 模式下的标签过滤一致性。
   - `scripts/seed-store.mjs` Step 5 的 `blogCreate`/`blogUpdate`/`articleCreate` 幂等逻辑与线上模板后缀绑定回退机制。
   - 后续 M3-D 将集中开发 4 类目专属商品详情页（PDP）、抽屉购物车（动态 \$49 包邮进度条 + 智能凑单加购区）及最终全站验收。
+
+### [棒次 3D - Antigravity 主题开发与线上发布（M4-A：09 抽屉购物车 + 07 产品系列筛选页）]
+- 状态：M4-A 已完成验收并推送同步至线上发布主题 `WANTORI Store`（`#190540775491`），全部 17 个修改文件均通过 `shopify-dev-mcp` `validate_theme` 校验（0 Error、0 Warning），所有 Section / Block schema `name` ≤ 25 字符；已完成 `/collections/all`（16 款商品）与 `/collections/nails`（4 款商品）的 `1440px` / `390px` 双视口渲染、底部分页精简（仅无 JS 降级保留数字页码）、桌面端 `Sort by` 统一描边胶囊及 Ajax 加购/步进改数量/凑单触发满额包邮/删除空态/Top-Layer 移动端导航抽屉兼容性全流程自检。
+- 参考图整理：已更正 `_project_brain/m4_references/` 下 4 张 PNG 的错位文件名，现已与实际画面 1:1 对应（`07_collection.png` = 集合页、`08_pdp.png` = 穿戴甲 PDP、`09_cart_drawer.png` = 抽屉购物车、`10_article.png` = 编辑部文章页）。
+- 本次修改的文件列表：
+  - **09 抽屉购物车与全站 Ajax 联动**：
+    - `config/settings_schema.json` & `config/settings_data.json`（启用 `cart_type: "drawer"`；新增 `cart_free_shipping_threshold`（`number` 类型，默认 `49`）、`cart_upsell_heading`、`cart_upsell_products`、`cart_drawer_collection`、`cart_empty_cta_label`、`cart_empty_cta_url`、`cart_shipping_note`）
+    - `snippets/cart-drawer.liquid`（重构：Top-Layer `<dialog closedby="any">` 右侧滑出抽屉、`Your Bag (N)` 标题、动态满额包邮 `<progress>` 进度条、Ajax 商品行（自动隐藏 `Default Title` 变体副标、胶囊步进器、垃圾桶删除）、`Complete Your Play ☆` 双列紧凑横卡凑单区、空态 `Shop Best Sellers` 引导及吸底 `Subtotal` + `Checkout →` 结算栏）
+    - `assets/component-cart-drawer.css`（重构：432px 桌面端 / 100vw 390px 移动端、`dialog:modal` 与 `dialog::backdrop` 原生 `overscroll-behavior: contain` 滚动锁、独立浏览器前缀的 `<progress>` 玫粉进度条样式）
+    - `assets/cart-drawer.js`（重构：原生 `<dialog>` 开关与 Safari light-dismiss 回退、`#CartDrawerInner` 局部刷新防闪烁、Ajax 数量步进/删除/凑单加购并发锁与头部角标同步）
+    - `sections/cart-icon-bubble.liquid`（统一为 WANTORI 购物袋 SVG 与玫粉角标，确保 Section Rendering 局部刷新不回退为 Dawn 默认图标）
+    - `snippets/wantori-product-card.liquid` & `sections/custom-bundle-showcase.liquid`（全站可用商品统一通过 `data-wt-quick-add` 静默 Ajax 加购并呼出抽屉；移除商品卡星级评分渲染）
+    - `assets/wantori-global.js`（防重复绑定保护及 Ajax 加购联动新版 `<cart-drawer>`）
+    - `snippets/wantori-icons.liquid`（新增 `trash`、`filter`、`minus`、`plus` 细线 SVG 图标）
+  - **07 产品系列筛选页（`templates/collection.json`）**：
+    - `sections/main-collection-banner.liquid`（重构，schema `Collection Hero Banner`：紧凑全宽柔粉首屏、面包屑 + `BreadcrumbList` JSON-LD、斜体衬线标题配手绘粉爱心、单行简介、单行可横滑圆角快捷筛选胶囊（支持后台自定义 blocks 与按品类自动标签筛选）、右侧支持上传氛围图并柔和融合）
+    - `snippets/facets.liquid`、`assets/component-facets.css`、`assets/facets.js`（重构：白底细下边框工具栏；桌面端原生 Shopify Collection Facets 极简描边下拉并自动隐藏空筛选项 + 商品总数 + `Sort by`；390px 移动端收拢为「筛选按钮（Top-Layer `<dialog>` 筛选抽屉）+ 排序」双列紧凑条；新增渐进式 Ajax `Load More` 加载）
+    - `sections/main-collection-product-grid.liquid`（重构，schema `Collection Product Grid`：4 列桌面 / 2 列移动统一商品网格；第 2 行第 8 个商品下方自动插入全宽圆角暗黑促销横条 `☆ BUNDLE & SAVE | 15% OFF ... ☆`，支持后台开关、自定义文案及不足 8 个商品时置底显示；居中黑边描边 `Load More` 与无障碍分页）
+    - `templates/collection.json`（重构：串联 `main-collection-banner` + `main-collection-product-grid`（每页 12 款）+ 复用 `custom-newsletter-bar`）
+    - `assets/wantori-tokens.css`（优化 390px 双列商品卡左上角长角标 `max-width` 截断，避免贴近右上角心愿图标）
+- **M4-A 待商家后续在后台配置/上传的素材清单**：
+  1. **集合页首屏右侧氛围图**：在 `Collection Hero Banner` 的 `banner_image` 或各 Shopify Collection 封面图上传柔和美妆氛围横图（未传图时自动展示粉紫柔光星标装饰）。
+  2. **抽屉购物车凑单商品（可选）**：在 Theme Settings → Cart 的 `Upsell products` 或 `Upsell fallback collection` 绑定高毛利凑单配件（如胶水、镊子、美瞳盒、2ml 试香；未手动绑定前自动推荐目录内未加购的在售商品）。
+  3. **真实商品图**：为 16 款测试商品上传实拍主图/悬停副图（当前使用柔粉占位图）。
+- 需要 Codex 重点审查的文件与逻辑：
+  - `assets/cart-drawer.js` 中 `<dialog>` 局部刷新 `#CartDrawerInner` 时的焦点稳定性与并发防连点逻辑。
+  - `assets/facets.js` 中桌面/移动排序同步、Top-Layer `<dialog>` 筛选抽屉与 Ajax `Load More` 的边界状态处理。
 
 ### [棒次 4 - Codex 代码审查与脚本搭建]
 - 状态：待开始
