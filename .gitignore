@@ -8,3 +8,7 @@
 ehthumbs.db
 Thumbs.db
 .env
+
+# Large visual reference & anchor screenshots #
+_project_brain/m4_anchors/
+_project_brain/m4_references/
