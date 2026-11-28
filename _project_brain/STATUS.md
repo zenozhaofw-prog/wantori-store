@@ -2,7 +2,7 @@
 
 - 项目名称：WANTORI® Shopify 独立站
 - 本地路径：`E:\wanroti-spy\wantori-store`
-- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [x] Antigravity 编码（M3-A/B/C、M4-A、M4-B、M5-A、M5-B 全站开发、辅助页建档、原生政策补齐、全站死链清零与质检修复已全部推送至线上发布主题 `#190540775491`）  [ ] Codex 审查  [ ] 已上线
+- 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [x] Antigravity 编码（M3-A/B/C、M4-A、M4-B、M5-A、M5-B、M5-C 全站开发、辅助页建档、原生政策双主题视觉升级、全站死链清零与质检修复已全部推送至线上发布主题 `#190540775491`）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表
 | 页面 | 对应效果图 | 架构拆解 | 文案就绪 | 代码开发 | 视觉对比 QA | Codex 审查 |
@@ -282,8 +282,8 @@
   6. `sections/email-signup-banner.liquid`（修复全库唯一 Error：将 Dawn 历史遗留 `"templates": ["password"]` 升级为 OS 2.0 规范 `"enabled_on": { "templates": ["password"] }`，全库 220 文件 `shopify theme check` 达成 **0 Error**）
 - 复检结果：`shopify theme check`（220 文件）**0 Error**（剩余 15 条非错误 Warning 均为 Dawn 历史孤立图标片段/密码页/Google Fonts CDN 提示）；5 个修改后的 Section/Template 文件 `validate_theme` 均为 **0 Error、0 Warning**；全部 24 路由与 `/blogs/editorial` 站内 10 处链接均为 **0 意外 404**；4 个代表页面在 `1440px` / `390px` 均 **0 JS 控制台报错、0 横向溢出**。
 
-### [棒次 3H - Antigravity FAQ 与原生政策页视觉可读性升级（M5-C，本地验证完毕、暂未推送线上）]
-- 状态：已完成本地 `127.0.0.1:9292` 开发与验收，**暂未推送覆盖线上发布主题 `#190540775491`**。严格零改动 About / Contact / Search / 404 / 首页 / 4 大品类页 / 集合页 / PDP / 抽屉购物车。全部 4 个变更文件通过 `shopify-dev-mcp` `validate_theme`（`sections/custom-faq-center.liquid`、`snippets/wantori-policy-shell.liquid`、`assets/wantori-policy.css` 均 **0 Error、0 Warning**；`layout/theme.liquid` 0 Error、0 新增 Warning，完整保留 M5-B 的 `meta description`、`theme-color` 与 `preload_tag`）及全库 221 文件 `shopify theme check` **0 Error**。
+### [棒次 3H - Antigravity FAQ 与原生政策页视觉可读性升级（M5-C，已验收并同步线上）]
+- 状态：M5-C 已通过商家本地验收，并将全部 4 个变更主题文件精准推送同步至线上发布主题 `WANTORI Store`（`#190540775491`，使用 `--nodelete --only` 安全推送）。严格零改动 About / Contact / Search / 404 / 首页 / 4 大品类页 / 集合页 / PDP / 抽屉购物车。全部 4 个变更文件通过 `shopify-dev-mcp` `validate_theme`（`sections/custom-faq-center.liquid`、`snippets/wantori-policy-shell.liquid`、`assets/wantori-policy.css` 均 **0 Error、0 Warning**；`layout/theme.liquid` 0 Error、0 新增 Warning，完整保留 M5-B 的 `meta description`、`theme-color` 与 `preload_tag`）及全库 221 文件 `shopify theme check` **0 Error**。
 - 本次新建/修改的文件列表（仅 4 个主题文件）：
   1. `sections/custom-faq-center.liquid`（升级：主容器与底部 `Still Have Questions?` 引流条对齐 `var(--wt-container, 1320px)` 与 `custom-page-banner.liquid` 左右边缘严格 0px 齐平；外层采用 `#FAF3F7` 柔粉光晕底配 `overflow-x: clip` 保护左侧吸顶目录；`≥ 990px` 左窄右宽双栏布局——左栏 `292px`（1200px 以下 `280px`）`position: sticky; top: 96px;` 纯白 `Quick Topics`（`01–05` 热粉序号平滑跳转）+ 紧凑哑光黑 `#111111` 客服提示微卡（`hello@wantori.com` 与服务时间），右栏每个分类独立纯白 `#FFFFFF` 圆角阅读卡配热粉编号胶囊、斜体衬线标题与简洁副标；`<summary>` 内保持零标题标签，问题 `#111111` 粗体 + 答案 `#262626` `15.5px` / `line-height: 1.75`，`<details open>` 展开态切换 `#FFF5F9` 柔粉底配左侧 `3px solid #E91E63` 强调竖条；`< 990px` 移动端隐藏左侧目录栏复用顶部 Banner 快捷胶囊）
   2. `snippets/wantori-policy-shell.liquid`（新建：在 `request.page_type == 'policy'` 下包裹 `{{ content_for_layout }}`，实时同步 Shopify Admin → Policies 后台正文，将原生 `.shopify-policy__title` 隐藏并将捕获内容中 `<h1>` 降级为 `<h2>`，确保每页 `#MainContent` 内与全页可见 `<h1>` 严格仅 1 个；输出 `BreadcrumbList` JSON-LD；按 `request.path` 自动分流两套主题：
