@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "lashes_hero": {
@@ -5,12 +14,17 @@
       "settings": {
         "layout_variant": "lashes",
         "breadcrumb_label": "Lashes",
+        "eyebrow": "WANTORI NAILS",
         "brand_eyebrow": "WANTORI®",
         "display_tag": "LASHES",
+        "show_heart": true,
         "headline": "Lifts, Defines, Transforms.",
         "body": "A soft flutter or a little extra drama can change the whole feel of a look. Find your lash mood, then make it yours.",
+        "supporting_line": "Pick your shape. Pick your mood. Press play.",
         "cta_label": "Shop Lashes →",
-        "cta_url": "/collections/lashes"
+        "cta_url": "/collections/lashes",
+        "primary_image": "shopify://shop_images/lashes-hero-left.webp",
+        "secondary_image": "shopify://shop_images/lashes-hero-right.webp"
       }
     },
     "lash_types": {
@@ -19,6 +33,7 @@
         "lt_natural": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/lashes-type-natural.webp",
             "tone": "lashes",
             "title": "Natural",
             "link": "/collections/lashes?filter.p.tag=natural"
@@ -27,6 +42,7 @@
         "lt_wispy": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/lashes-type-wispy.webp",
             "tone": "lashes",
             "title": "Wispy",
             "link": "/collections/lashes?filter.p.tag=wispy"
@@ -35,6 +51,7 @@
         "lt_volume": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/lashes-type-volume.webp",
             "tone": "lashes",
             "title": "Volume",
             "link": "/collections/lashes?filter.p.tag=volume"
@@ -43,6 +60,7 @@
         "lt_cateye": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/lashes-type-cat-eye.webp",
             "tone": "lashes",
             "title": "Cat-Eye",
             "link": "/collections/lashes?filter.p.tag=cat-eye"
@@ -51,6 +69,7 @@
         "lt_clusters": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/lashes-type-clusters.webp",
             "tone": "lashes",
             "title": "Clusters",
             "link": "/collections/lashes?filter.p.tag=clusters"
@@ -59,6 +78,7 @@
         "lt_kits": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/lashes-type-kits.webp",
             "tone": "nails",
             "title": "Kits",
             "link": "/collections/lashes?filter.p.tag=kits"
@@ -75,6 +95,7 @@
       ],
       "settings": {
         "heading": "Shop by Lash Type",
+        "intro": "",
         "show_intro": false,
         "uppercase_labels": false
       }
@@ -85,33 +106,41 @@
         "lash_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Barely There Wispy Strip Lashes",
             "fallback_price": "$12.90",
-            "fallback_badge": "BEST"
+            "fallback_badge": "BEST",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lash_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Catwalk Lift Cat-Eye Strip Lashes",
             "fallback_price": "$14.90",
-            "fallback_badge": "CAT-EYE"
+            "fallback_badge": "CAT-EYE",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lash_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Cloud Nine Volume Strip Lashes",
             "fallback_price": "$16.90",
-            "fallback_badge": "VOLUME"
+            "fallback_badge": "VOLUME",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lash_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "The Full Set Lash Starter Kit",
             "fallback_price": "$36.90",
-            "fallback_badge": "NEW"
+            "fallback_badge": "NEW",
+            "fallback_macro_color": "#8d95a2"
           }
         }
       },
@@ -186,6 +215,7 @@
         "step_1": {
           "type": "step_card",
           "settings": {
+            "image": "shopify://shop_images/lashes-step-1.webp",
             "step_number": "01",
             "title": "Measure & Fit",
             "description": "Hold the lash against your natural lash line. If needed, trim from the outer end in small amounts, following the product instructions."
@@ -194,6 +224,7 @@
         "step_2": {
           "type": "step_card",
           "settings": {
+            "image": "shopify://shop_images/lashes-step-2.webp",
             "step_number": "02",
             "title": "Add Adhesive",
             "description": "Apply a thin layer of lash adhesive if it is required and supplied or purchased separately. Follow the adhesive label for application and waiting time."
@@ -202,6 +233,7 @@
         "step_3": {
           "type": "step_card",
           "settings": {
+            "image": "shopify://shop_images/lashes-step-3.webp",
             "step_number": "03",
             "title": "Place & Press",
             "description": "Look slightly downward and position the band close to your natural lash line. Adjust gently until it sits comfortably."
@@ -210,6 +242,7 @@
         "step_4": {
           "type": "step_card",
           "settings": {
+            "image": "shopify://shop_images/lashes-step-4.webp",
             "step_number": "04",
             "title": "Blend & Go",
             "description": "Let the adhesive set as directed, then finish your eye look. If you notice irritation or discomfort, remove the lashes and stop using the product."
@@ -225,7 +258,8 @@
       "settings": {
         "heading": "How to Apply Lashes",
         "intro": "Four little steps. One big finishing touch.",
-        "cta_label": "Watch Full Tutorial →"
+        "cta_label": "Watch Full Tutorial →",
+        "modal_intro": "Measure the strip against your lash line, apply a thin layer of lash adhesive if required, position close to your natural lashes, and let set as directed."
       }
     },
     "lash_promo_ribbon": {
@@ -234,6 +268,8 @@
         "main_copy": "A LITTLE EXTRA LASH LOVE",
         "offer_badge": "10% OFF",
         "supporting_copy": "Make room for another flutter.",
+        "cta_label": "Explore More Deals →",
+        "cta_url": "",
         "promo_code_label": "Use Code:",
         "promo_code": "LASH10",
         "terms_microcopy": "Enter the code at checkout. Offer terms and eligible products apply."
@@ -245,6 +281,7 @@
         "bundle_1": {
           "type": "bundle_card",
           "settings": {
+            "product": "",
             "badge": "BEST VALUE",
             "fallback_title": "The Everyday Lash Edit",
             "subtitle": "Curated everyday strip lash mix",
@@ -254,6 +291,7 @@
         "bundle_2": {
           "type": "bundle_card",
           "settings": {
+            "product": "",
             "badge": "BUNDLE",
             "fallback_title": "The Full Glam Kit",
             "subtitle": "Complete lash styles & routine",
@@ -269,7 +307,8 @@
         "heading": "Lash Bundles & Starter Kits",
         "intro": "Your favorite lash moments, made easy to build.",
         "cta_label": "Shop Kits & Bundles →",
-        "cta_url": "/collections/lashes?filter.p.tag=kits"
+        "cta_url": "/collections/lashes?filter.p.tag=kits",
+        "feature_image": "shopify://shop_images/lashes-bundle-feature.webp"
       }
     },
     "guide_faq_split": {
@@ -278,6 +317,7 @@
         "art_1": {
           "type": "guide_article",
           "settings": {
+            "image": "shopify://shop_images/lashes-guide-1.webp",
             "tag": "LASH GUIDE",
             "title": "How to Apply Strip Lashes: A Beginner-Friendly Guide",
             "link": "/blogs/editorial"
@@ -286,6 +326,7 @@
         "art_2": {
           "type": "guide_article",
           "settings": {
+            "image": "shopify://shop_images/lashes-guide-2.webp",
             "tag": "HOW TO",
             "title": "Natural, Wispy or Volume? Find Your Lash Style",
             "link": "/blogs/editorial"
@@ -294,6 +335,7 @@
         "art_3": {
           "type": "guide_article",
           "settings": {
+            "image": "shopify://shop_images/lashes-guide-3.webp",
             "tag": "CARE TIPS",
             "title": "How to Care for Reusable Lashes",
             "link": "/blogs/editorial"
@@ -342,6 +384,7 @@
         "guide_intro": "A little know-how makes every flutter feel easier.",
         "guide_cta_label": "Explore All Articles →",
         "guide_cta_url": "/blogs/editorial",
+        "blog": "",
         "faq_heading": "FAQs",
         "faq_link_label": "View All FAQs →",
         "faq_link_url": "/pages/faq"
@@ -355,7 +398,9 @@
         "placeholder": "Enter your email",
         "button_label": "Join the List",
         "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
-        "tag_value": "newsletter,lashes"
+        "tag_value": "newsletter,lashes",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
       }
     }
   },

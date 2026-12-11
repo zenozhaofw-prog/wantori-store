@@ -1,9 +1,20 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "editorial_cover": {
       "type": "custom-editorial-cover",
       "settings": {
         "breadcrumb_label": "Editorial",
+        "cover_image": "shopify://shop_images/editorial-hero-bg.webp",
+        "film_image": "shopify://shop_images/editorial-hero-film.webp",
         "eyebrow": "WANTORI EDITORIAL",
         "tape_label": "COVER STORY",
         "headline_line_1": "THE",
@@ -20,6 +31,7 @@
         "fs_1": {
           "type": "featured_story",
           "settings": {
+            "image": "shopify://shop_images/editorial-featured-1.webp",
             "badge": "BEAUTY GUIDE",
             "title": "The Art of a Look That Feels Like You",
             "excerpt": "Forget the rulebook. Start with the mood you want and build a look that feels natural to you.",
@@ -29,6 +41,7 @@
         "fs_2": {
           "type": "featured_story",
           "settings": {
+            "image": "shopify://shop_images/editorial-featured-2.webp",
             "badge": "RUNWAY",
             "title": "From the Runway to Your Everyday",
             "excerpt": "A closer look at the shapes, finishes and beauty details moving from fashion week into daily routines.",
@@ -38,6 +51,7 @@
         "fs_3": {
           "type": "featured_story",
           "settings": {
+            "image": "shopify://shop_images/editorial-featured-3.webp",
             "badge": "FRAGRANCE STORIES",
             "title": "A Fragrance Wardrobe for Every Mood",
             "excerpt": "Explore scent families, note pyramids and the small rituals that make fragrance feel personal.",
@@ -124,30 +138,35 @@
         "rw_1": {
           "type": "runway_photo",
           "settings": {
+            "image": "shopify://shop_images/editorial-runway-1.webp",
             "caption": "Runway Look 01"
           }
         },
         "rw_2": {
           "type": "runway_photo",
           "settings": {
+            "image": "shopify://shop_images/editorial-runway-2.webp",
             "caption": "Street Style 02"
           }
         },
         "rw_3": {
           "type": "runway_photo",
           "settings": {
+            "image": "shopify://shop_images/editorial-runway-3.webp",
             "caption": "Runway Look 03"
           }
         },
         "rw_4": {
           "type": "runway_photo",
           "settings": {
+            "image": "shopify://shop_images/editorial-runway-4.webp",
             "caption": "Street Style 04"
           }
         },
         "rw_5": {
           "type": "runway_photo",
           "settings": {
+            "image": "shopify://shop_images/editorial-runway-5.webp",
             "caption": "Detail Shot 05"
           }
         }
@@ -168,6 +187,7 @@
     "editorial_feature": {
       "type": "custom-editorial-feature",
       "settings": {
+        "image": "shopify://shop_images/editorial-manifesto-eye.webp",
         "tape_label": "WANTORI®",
         "eyebrow": "THE EDITORIAL",
         "headline_line_1": "PLAYFUL BEAUTY,",
@@ -183,6 +203,7 @@
         "rd_1": {
           "type": "story_fallback",
           "settings": {
+            "image": "shopify://shop_images/editorial-read-1.webp",
             "tone": "lenses",
             "badge": "LENS GUIDE",
             "filter_tags": "lens-guide,beauty-guide",
@@ -194,6 +215,7 @@
         "rd_2": {
           "type": "story_fallback",
           "settings": {
+            "image": "shopify://shop_images/editorial-read-2.webp",
             "tone": "nails",
             "badge": "TRENDS",
             "filter_tags": "trends,beauty-guide",
@@ -205,6 +227,7 @@
         "rd_3": {
           "type": "story_fallback",
           "settings": {
+            "image": "shopify://shop_images/editorial-read-3.webp",
             "tone": "lashes",
             "badge": "LASH GUIDE",
             "filter_tags": "lash-guide,beauty-guide",
@@ -216,6 +239,7 @@
         "rd_4": {
           "type": "story_fallback",
           "settings": {
+            "image": "shopify://shop_images/editorial-read-4.webp",
             "tone": "fragrance",
             "badge": "FRAGRANCE STORIES",
             "filter_tags": "fragrance-stories,runway",
@@ -248,6 +272,7 @@
         "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
         "tag_value": "newsletter,editorial",
         "show_editorial_thumb": true,
+        "editorial_image": "shopify://shop_images/global-newsletter-thumb.webp",
         "show_heading_star": true
       }
     }

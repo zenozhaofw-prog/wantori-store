@@ -1,14 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_collage": {
       "type": "custom-hero-collage",
       "settings": {
+        "quadrant_1_image": "shopify://shop_images/home-hero-01-nails.webp",
         "tape_1_label": "NAILS",
         "tape_1_url": "/pages/nails",
+        "quadrant_2_image": "shopify://shop_images/home-hero-02-lenses.webp",
         "tape_2_label": "LENSES",
         "tape_2_url": "/pages/lenses",
+        "quadrant_3_image": "shopify://shop_images/home-hero-03-lashes.webp",
         "tape_3_label": "LASHES",
         "tape_3_url": "/pages/lashes",
+        "quadrant_4_image": "shopify://shop_images/home-hero-04-fragrance.webp",
         "tape_4_label": "FRAGRANCE",
         "tape_4_url": "/pages/fragrance",
         "eyebrow": "MEET YOUR NEW BEAUTY OBSESSION",
@@ -63,7 +76,9 @@
         "trust_3",
         "trust_4"
       ],
-      "settings": {}
+      "settings": {
+        "boxed_style": false
+      }
     },
     "category_row": {
       "type": "custom-category-row",
@@ -71,6 +86,7 @@
         "cat_nails": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/home-cat-01-nails.webp",
             "placeholder_tone": "nails",
             "title": "Nails",
             "subtitle": "A fresh set. A whole new mood.",
@@ -81,6 +97,7 @@
         "cat_lenses": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/home-cat-02-lenses.webp",
             "placeholder_tone": "lenses",
             "title": "Lenses",
             "subtitle": "A new shade of you.",
@@ -91,6 +108,7 @@
         "cat_lashes": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/home-cat-03-lashes.webp",
             "placeholder_tone": "lashes",
             "title": "Lashes",
             "subtitle": "The finishing touch, turned all the way up.",
@@ -101,6 +119,7 @@
         "cat_fragrance": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/home-cat-04-fragrance.webp",
             "placeholder_tone": "fragrance",
             "title": "Fragrance",
             "subtitle": "Find the feeling you want to leave behind.",
@@ -128,6 +147,8 @@
         "supporting_copy": "Your first WANTORI order just got sweeter.",
         "cta_label": "Explore More Deals →",
         "cta_url": "/collections/all",
+        "promo_code_label": "Use Code:",
+        "promo_code": "",
         "terms_microcopy": "First-order offer. See offer terms at checkout."
       }
     },
@@ -137,33 +158,41 @@
         "nail_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Moonlight Chrome Press-On Nails",
             "fallback_price": "$16.00",
-            "fallback_badge": "BEST"
+            "fallback_badge": "BEST",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "nail_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Soft French Blush Press-On Nails",
             "fallback_price": "$16.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "nail_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Sparkle Crystal Press-On Nails",
             "fallback_price": "$18.00",
-            "fallback_badge": "NEW"
+            "fallback_badge": "NEW",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "nail_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Velvet Berry Press-On Nails",
             "fallback_price": "$17.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         }
       },
@@ -180,8 +209,10 @@
         "cta_label": "Shop All →",
         "mobile_cta_label": "View All →",
         "cta_url": "/collections/nails",
-        "placeholder_tone": "nails",
-        "show_lens_macro": false
+        "cta_style": "link",
+        "collection": "",
+        "show_lens_macro": false,
+        "placeholder_tone": "nails"
       }
     },
     "best_sellers_lenses": {
@@ -190,33 +221,41 @@
         "lens_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Aurora Grey Colored Contacts",
             "fallback_price": "$24.00",
-            "fallback_badge": "BEST"
+            "fallback_badge": "BEST",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lens_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Hazel Doll Colored Contacts",
             "fallback_price": "$24.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lens_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Misty Violet Colored Contacts",
             "fallback_price": "$24.00",
-            "fallback_badge": "NEW"
+            "fallback_badge": "NEW",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lens_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Caramel Brown Colored Contacts",
             "fallback_price": "$26.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         }
       },
@@ -233,8 +272,10 @@
         "cta_label": "Shop All →",
         "mobile_cta_label": "View All →",
         "cta_url": "/collections/lenses",
-        "placeholder_tone": "lenses",
-        "show_lens_macro": true
+        "cta_style": "link",
+        "collection": "",
+        "show_lens_macro": true,
+        "placeholder_tone": "lenses"
       }
     },
     "editorial_banner_light": {
@@ -246,7 +287,10 @@
         "script_accent": "A Little Play, Every Day.",
         "body": "Not here to fit a mold. Here to play with the possibilities. Mix your moods, try a new detail and make every little choice feel like your own.",
         "cta_label": "Discover Our World →",
-        "cta_url": "/blogs/editorial"
+        "cta_url": "/blogs/editorial",
+        "image_1": "shopify://shop_images/home-editorial-light-01.webp",
+        "image_2": "shopify://shop_images/home-editorial-light-02.webp",
+        "image_3": "shopify://shop_images/home-editorial-light-03.webp"
       }
     },
     "best_sellers_lashes": {
@@ -255,33 +299,41 @@
         "lash_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Dreamy Volume False Eyelashes",
             "fallback_price": "$14.00",
-            "fallback_badge": "BEST"
+            "fallback_badge": "BEST",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lash_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Natural Extension False Eyelashes",
             "fallback_price": "$19.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lash_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Fluffy Wispy False Eyelashes",
             "fallback_price": "$16.00",
-            "fallback_badge": "JUST IN"
+            "fallback_badge": "JUST IN",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "lash_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Wing Cat False Eyelashes",
             "fallback_price": "$19.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         }
       },
@@ -298,8 +350,10 @@
         "cta_label": "Shop All →",
         "mobile_cta_label": "View All →",
         "cta_url": "/collections/lashes",
-        "placeholder_tone": "lashes",
-        "show_lens_macro": false
+        "cta_style": "link",
+        "collection": "",
+        "show_lens_macro": false,
+        "placeholder_tone": "lashes"
       }
     },
     "best_sellers_fragrance": {
@@ -308,33 +362,41 @@
         "frag_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Rose Static Eau de Parfum",
             "fallback_price": "$42.00",
-            "fallback_badge": "BEST"
+            "fallback_badge": "BEST",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "frag_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Skin Afterglow Eau de Parfum",
             "fallback_price": "$46.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "frag_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Citrus Theory Eau de Parfum",
             "fallback_price": "$36.00",
-            "fallback_badge": ""
+            "fallback_badge": "",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "frag_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "The Layering Wardrobe Gift Set",
             "fallback_price": "$56.00",
-            "fallback_badge": "NEW"
+            "fallback_badge": "NEW",
+            "fallback_macro_color": "#8d95a2"
           }
         }
       },
@@ -351,8 +413,10 @@
         "cta_label": "Shop All →",
         "mobile_cta_label": "View All →",
         "cta_url": "/collections/fragrance",
-        "placeholder_tone": "fragrance",
-        "show_lens_macro": false
+        "cta_style": "link",
+        "collection": "",
+        "show_lens_macro": false,
+        "placeholder_tone": "fragrance"
       }
     },
     "editorial_banner_dark": {
@@ -364,7 +428,10 @@
         "script_accent": "Nails. Eyes. Lashes. Scent.",
         "body": "There is no one way to be beautiful. There is only your way to play it.",
         "cta_label": "Find Your Next Look →",
-        "cta_url": "/collections/all"
+        "cta_url": "/collections/all",
+        "image_1": "shopify://shop_images/home-editorial-dark-01.webp",
+        "image_2": "shopify://shop_images/home-editorial-dark-02.webp",
+        "image_3": "shopify://shop_images/home-editorial-dark-03.webp"
       }
     },
     "about_strip": {
@@ -401,6 +468,7 @@
         "val_3"
       ],
       "settings": {
+        "image": "shopify://shop_images/home-about-lifestyle.webp",
         "eyebrow": "A NOTE FROM WANTORI",
         "heading": "Beauty Should Feel Like Play.",
         "body": "WANTORI was made for the everyday experimenters, the last-minute look changers and anyone who believes a small detail can shift the whole mood. We bring together expressive beauty essentials and inspiration to make getting ready feel less like a routine and more like your own little ritual. No fixed rules. No one-size-fits-all version of you. Just more ways to play.",
@@ -454,7 +522,8 @@
         "heading": "The WANTORI Edit",
         "intro": "Fresh ideas, beauty how-tos and the little details we're loving right now.",
         "cta_label": "Explore Editorial →",
-        "cta_url": "/blogs/editorial"
+        "cta_url": "/blogs/editorial",
+        "blog": ""
       }
     },
     "pre_footer_bar": {

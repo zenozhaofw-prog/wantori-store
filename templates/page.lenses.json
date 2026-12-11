@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "lenses_hero": {
@@ -5,6 +14,7 @@
       "settings": {
         "layout_variant": "lenses",
         "breadcrumb_label": "Lenses",
+        "eyebrow": "WANTORI NAILS",
         "brand_eyebrow": "WANTORI®",
         "display_tag": "LENSES",
         "show_heart": true,
@@ -12,7 +22,9 @@
         "body": "Explore color stories, subtle shifts and statement-making eye looks. Your natural eye color, the lens design and the light all play a part in the final effect.",
         "supporting_line": "Find your color mood. Check the details. Choose with care.",
         "cta_label": "SHOP LENSES →",
-        "cta_url": "/collections/lenses"
+        "cta_url": "/collections/lenses",
+        "primary_image": "shopify://shop_images/lenses-hero-left.webp",
+        "secondary_image": "shopify://shop_images/lenses-hero-right.webp"
       }
     },
     "lenses_trust_bar": {
@@ -57,7 +69,9 @@
         "trust_3",
         "trust_4"
       ],
-      "settings": {}
+      "settings": {
+        "boxed_style": false
+      }
     },
     "before_after": {
       "type": "custom-before-after",
@@ -65,6 +79,8 @@
         "heading": "See the Difference",
         "body": "One shade can read differently on every eye. Slide to compare the look and explore how color, pattern and natural iris tone can work together.",
         "caption": "Visual results vary with natural eye color, lighting and the individual lens design.",
+        "before_image": "shopify://shop_images/lenses-compare-before.webp",
+        "after_image": "shopify://shop_images/lenses-compare-after.webp",
         "before_label": "BEFORE",
         "before_sub": "Natural Eye",
         "after_label": "AFTER",
@@ -79,80 +95,88 @@
         "col_brown": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-brown.webp",
             "title": "Brown",
             "mood": "Natural & Warm",
-            "outer_color": "#8E6E56",
-            "inner_color": "#DEC3A9",
+            "outer_color": "#8e6e56",
+            "inner_color": "#dec3a9",
             "link": "/collections/lenses?filter.v.option.color=Brown"
           }
         },
         "col_gray": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-gray.webp",
             "title": "Gray",
             "mood": "Cool & Modern",
-            "outer_color": "#7E848E",
-            "inner_color": "#D4D9E0",
+            "outer_color": "#7e848e",
+            "inner_color": "#d4d9e0",
             "link": "/collections/lenses?filter.v.option.color=Gray"
           }
         },
         "col_olive": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-olive.webp",
             "title": "Olive",
             "mood": "Soft & Unique",
             "outer_color": "#838564",
-            "inner_color": "#D2D3B8",
+            "inner_color": "#d2d3b8",
             "link": "/collections/lenses?filter.v.option.color=Olive"
           }
         },
         "col_green": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-green.webp",
             "title": "Green",
             "mood": "Fresh & Bright",
-            "outer_color": "#6F8A6E",
-            "inner_color": "#C5DAC3",
+            "outer_color": "#6f8a6e",
+            "inner_color": "#c5dac3",
             "link": "/collections/lenses?filter.v.option.color=Green"
           }
         },
         "col_blue": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-blue.webp",
             "title": "Blue",
             "mood": "Clear & Radiant",
-            "outer_color": "#6D85A4",
-            "inner_color": "#C7D8EB",
+            "outer_color": "#6d85a4",
+            "inner_color": "#c7d8eb",
             "link": "/collections/lenses?filter.v.option.color=Blue"
           }
         },
         "col_hazel": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-hazel.webp",
             "title": "Hazel",
             "mood": "Subtle & Dimensional",
-            "outer_color": "#9B7B54",
-            "inner_color": "#E4C99E",
+            "outer_color": "#9b7b54",
+            "inner_color": "#e4c99e",
             "link": "/collections/lenses?filter.v.option.color=Hazel"
           }
         },
         "col_violet": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-violet.webp",
             "title": "Violet",
             "mood": "Dreamy & Chic",
-            "outer_color": "#8E7A9E",
-            "inner_color": "#DCD0E7",
+            "outer_color": "#8e7a9e",
+            "inner_color": "#dcd0e7",
             "link": "/collections/lenses?filter.v.option.color=Violet"
           }
         },
         "col_pink": {
           "type": "lens_color",
           "settings": {
+            "image": "shopify://shop_images/lenses-color-pink.webp",
             "title": "Pink",
             "mood": "Soft & Playful",
-            "outer_color": "#BD8798",
-            "inner_color": "#F0D2DC",
+            "outer_color": "#bd8798",
+            "inner_color": "#f0d2dc",
             "link": "/collections/lenses?filter.v.option.color=Pink"
           }
         }
@@ -180,6 +204,7 @@
         "lens_sku_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Cocoa Halo Brown Color Contact Lenses",
             "fallback_price": "$24.90",
             "fallback_badge": "BESTSELLER",
@@ -189,28 +214,31 @@
         "lens_sku_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Silver Smoke Gray Color Contact Lenses",
             "fallback_price": "$25.90",
             "fallback_badge": "COOL TONE EDIT",
-            "fallback_macro_color": "#87909D"
+            "fallback_macro_color": "#87909d"
           }
         },
         "lens_sku_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Olive Muse Green Color Contact Lenses",
             "fallback_price": "$26.00",
             "fallback_badge": "EDITOR'S PICK",
-            "fallback_macro_color": "#7E8967"
+            "fallback_macro_color": "#7e8967"
           }
         },
         "lens_sku_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Honey Haze Hazel Color Contact Lenses",
             "fallback_price": "$21.90",
             "fallback_badge": "WARM TONE EDIT",
-            "fallback_macro_color": "#A9875B"
+            "fallback_macro_color": "#a9875b"
           }
         }
       },
@@ -228,6 +256,7 @@
         "mobile_cta_label": "View All →",
         "cta_url": "/collections/lenses",
         "cta_style": "dark_btn",
+        "collection": "",
         "show_lens_macro": true,
         "placeholder_tone": "lenses"
       }
@@ -235,6 +264,7 @@
     "guide_banner": {
       "type": "custom-guide-banner",
       "settings": {
+        "left_image": "shopify://shop_images/lenses-guide-banner.webp",
         "kicker": "Lens Guide",
         "headline": "First Time Wearing Colored Contacts?",
         "body": "Start with a proper eye exam, a valid prescription and a lens fitted for your eyes, then review product care instructions before you wear.",
@@ -249,6 +279,7 @@
         "card_effect": {
           "type": "matrix_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-choose-effect.webp",
             "title": "By Effect",
             "body": "Compare lens patterns and product imagery; results vary with your natural eye color and lighting.",
             "tag_1_label": "Subtle Enhancement",
@@ -264,6 +295,7 @@
         "card_shape": {
           "type": "matrix_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-choose-shape.webp",
             "title": "By Eye Shape",
             "body": "Ask your eye-care professional to assess the lens brand, base curve and diameter for your eyes.",
             "tag_1_label": "Base Curve (B.C.)",
@@ -279,6 +311,7 @@
         "card_occasion": {
           "type": "matrix_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-choose-occasion.webp",
             "title": "By Occasion",
             "body": "Follow the exact wear time and replacement schedule for your prescribed lens.",
             "tag_1_label": "Everyday Looks",
@@ -310,6 +343,7 @@
         "lb_1": {
           "type": "lookbook_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-look-2.webp",
             "tone": "lenses",
             "label": "SOFT & SUBTLE",
             "caption": "Warm Brown Everyday Mood",
@@ -319,6 +353,7 @@
         "lb_2": {
           "type": "lookbook_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-look-1.webp",
             "tone": "editorial-light",
             "label": "COOL CONTRAST",
             "caption": "Silver Smoke Editorial Gaze",
@@ -328,6 +363,7 @@
         "lb_3": {
           "type": "lookbook_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-look-3.webp",
             "tone": "lashes",
             "label": "EARTH TONES",
             "caption": "Olive & Hazel Color Story",
@@ -337,6 +373,7 @@
         "lb_4": {
           "type": "lookbook_card",
           "settings": {
+            "image": "shopify://shop_images/lenses-look-4.webp",
             "tone": "nails",
             "label": "BOLD COLOR",
             "caption": "Violet & Pink Playful Twist",
@@ -416,7 +453,9 @@
         "placeholder": "Enter your email",
         "button_label": "Join the List",
         "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
-        "tag_value": "newsletter,lenses"
+        "tag_value": "newsletter,lenses",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
       }
     }
   },

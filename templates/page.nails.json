@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "nails_hero": {
@@ -6,11 +15,16 @@
         "layout_variant": "nails",
         "breadcrumb_label": "Nails",
         "eyebrow": "WANTORI NAILS",
+        "brand_eyebrow": "WANTORI®",
+        "display_tag": "LENSES",
+        "show_heart": true,
         "headline": "The Nail Playground",
         "body": "Meet your next set. From clean and classic to chrome with a little attitude, find a nail look that feels like you.",
         "supporting_line": "Pick your shape. Pick your mood. Press play.",
         "cta_label": "Shop Nails →",
-        "cta_url": "/collections/nails"
+        "cta_url": "/collections/nails",
+        "primary_image": "shopify://shop_images/nails-hero-main.webp",
+        "secondary_image": "shopify://shop_images/nails-hero-runway.webp"
       }
     },
     "nails_trust_bar": {
@@ -55,7 +69,9 @@
         "trust_3",
         "trust_4"
       ],
-      "settings": {}
+      "settings": {
+        "boxed_style": false
+      }
     },
     "shape_pills": {
       "type": "custom-shape-pills",
@@ -63,6 +79,7 @@
         "shape_square": {
           "type": "shape_pill",
           "settings": {
+            "image": "shopify://shop_images/nails-shape-square.png",
             "shape_style": "square",
             "title": "Square",
             "description": "Clean edges. Cool confidence.",
@@ -73,6 +90,7 @@
         "shape_squoval": {
           "type": "shape_pill",
           "settings": {
+            "image": "shopify://shop_images/nails-shape-squoval.png",
             "shape_style": "squoval",
             "title": "Squoval",
             "description": "A little soft, a little structured.",
@@ -83,6 +101,7 @@
         "shape_round": {
           "type": "shape_pill",
           "settings": {
+            "image": "shopify://shop_images/nails-shape-round.png",
             "shape_style": "round",
             "title": "Round",
             "description": "Easy, natural and endlessly wearable.",
@@ -93,6 +112,7 @@
         "shape_oval": {
           "type": "shape_pill",
           "settings": {
+            "image": "shopify://shop_images/nails-shape-oval.png",
             "shape_style": "oval",
             "title": "Oval",
             "description": "Soft lines with a polished finish.",
@@ -103,6 +123,7 @@
         "shape_almond": {
           "type": "shape_pill",
           "settings": {
+            "image": "shopify://shop_images/nails-shape-almond.png",
             "shape_style": "almond",
             "title": "Almond",
             "description": "An elegant taper with a little drama.",
@@ -113,6 +134,7 @@
         "shape_coffin": {
           "type": "shape_pill",
           "settings": {
+            "image": "shopify://shop_images/nails-shape-coffin.png",
             "shape_style": "coffin",
             "title": "Coffin",
             "description": "A statement shape with attitude.",
@@ -141,6 +163,7 @@
         "chrome_edit": {
           "type": "feature_card",
           "settings": {
+            "image": "shopify://shop_images/nails-edit-chrome.webp",
             "tone": "chrome",
             "eyebrow": "THE SHINE FILE",
             "headline_kicker": "THE",
@@ -153,6 +176,7 @@
         "soft_girl": {
           "type": "feature_card",
           "settings": {
+            "image": "shopify://shop_images/nails-edit-softgirl.webp",
             "tone": "soft",
             "eyebrow": "THE SOFT SIDE",
             "headline_kicker": "SOFT GIRL",
@@ -177,6 +201,7 @@
         "nail_sku_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Soft Focus French Press-On Nails",
             "fallback_price": "$18.00",
             "fallback_badge": "BESTSELLER"
@@ -185,6 +210,7 @@
         "nail_sku_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Chrome Crush Mirror Press-On Nails",
             "fallback_price": "$17.90",
             "fallback_badge": "TRENDING"
@@ -193,6 +219,7 @@
         "nail_sku_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Petal Muse Soft Pink Press-On Nails",
             "fallback_price": "$16.90",
             "fallback_badge": "NEW"
@@ -201,6 +228,7 @@
         "nail_sku_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "After Hours Sculpted Press-On Nails",
             "fallback_price": "$18.00",
             "fallback_badge": ""
@@ -219,6 +247,7 @@
         "intro": "The shapes and finishes getting a second look. Find a set to match your next mood.",
         "cta_label": "View All Nails →",
         "cta_url": "/collections/nails",
+        "collection": "",
         "show_lens_macro": false,
         "placeholder_tone": "nails"
       }
@@ -230,6 +259,7 @@
           "type": "marquee_item",
           "settings": {
             "icon": "trust-nails",
+            "badge_text": "",
             "text": "A NEW SET, A NEW MOOD"
           }
         },
@@ -245,6 +275,7 @@
           "type": "marquee_item",
           "settings": {
             "icon": "about-confident",
+            "badge_text": "",
             "text": "PRESS PLAY ON YOUR NAIL LOOK"
           }
         },
@@ -252,6 +283,7 @@
           "type": "marquee_item",
           "settings": {
             "icon": "trust-shipping",
+            "badge_text": "",
             "text": "FREE SHIPPING OVER $49"
           }
         },
@@ -259,6 +291,7 @@
           "type": "marquee_item",
           "settings": {
             "icon": "about-playful",
+            "badge_text": "",
             "text": "A LITTLE PLAY, EVERY DAY"
           }
         }
@@ -278,6 +311,7 @@
         "look_1": {
           "type": "look_item",
           "settings": {
+            "image": "shopify://shop_images/nails-look-1.webp",
             "tone": "nails",
             "tag": "THE CLEAN SET",
             "link": "/collections/nails"
@@ -286,6 +320,7 @@
         "look_2": {
           "type": "look_item",
           "settings": {
+            "image": "shopify://shop_images/nails-look-2.webp",
             "tone": "editorial-light",
             "tag": "CHROME MOMENT",
             "link": "/collections/nails"
@@ -294,6 +329,7 @@
         "look_3": {
           "type": "look_item",
           "settings": {
+            "image": "shopify://shop_images/nails-look-3.webp",
             "tone": "nails",
             "tag": "SOFT PINK",
             "link": "/collections/nails"
@@ -302,6 +338,7 @@
         "look_4": {
           "type": "look_item",
           "settings": {
+            "image": "shopify://shop_images/nails-look-4.webp",
             "tone": "lashes",
             "tag": "FRENCH, PLEASE",
             "link": "/collections/nails"
@@ -310,6 +347,7 @@
         "look_5": {
           "type": "look_item",
           "settings": {
+            "image": "shopify://shop_images/nails-look-5.webp",
             "tone": "lenses",
             "tag": "AFTER HOURS",
             "link": "/collections/nails"
@@ -318,6 +356,7 @@
         "look_6": {
           "type": "look_item",
           "settings": {
+            "image": "shopify://shop_images/nails-look-6.webp",
             "tone": "nails",
             "tag": "COLOR PLAY",
             "link": "/collections/nails"
@@ -374,12 +413,19 @@
         "val_3"
       ],
       "settings": {
+        "image": "shopify://shop_images/nails-signature-bw.webp",
+        "image_bw": true,
+        "show_heart": true,
+        "placeholder_tone": "editorial-light",
+        "placeholder_label": "B&W Editorial Portrait",
         "tape_label": "WANTORI®",
         "eyebrow": "WANTORI® NAIL NOTES",
         "show_eyebrow": false,
         "show_pillar_desc": false,
         "headline": "Your Nails, Your Little Signature.",
-        "body": "A set can be a finishing touch, a conversation starter or simply a tiny reason to feel put together. Choose what makes you smile, then make it yours."
+        "body": "A set can be a finishing touch, a conversation starter or simply a tiny reason to feel put together. Choose what makes you smile, then make it yours.",
+        "cta_label": "",
+        "cta_url": ""
       }
     },
     "faq_newsletter": {

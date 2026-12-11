@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "fragrance_hero": {
@@ -5,13 +14,17 @@
       "settings": {
         "layout_variant": "fragrance",
         "breadcrumb_label": "Fragrance",
+        "eyebrow": "WANTORI NAILS",
         "brand_eyebrow": "WANTORI®",
         "display_tag": "FRAGRANCE",
-        "headline": "A Curated Scent Hall",
         "show_heart": true,
+        "headline": "A Curated Scent Hall",
+        "body": "Meet your next set. From clean and classic to chrome with a little attitude, find a nail look that feels like you.",
         "supporting_line": "SIGNATURE SCENTS FOR EVERY MOOD",
         "cta_label": "SHOP FRAGRANCE →",
-        "cta_url": "/collections/fragrance"
+        "cta_url": "/collections/fragrance",
+        "primary_image": "shopify://shop_images/fragrance-hero-left.webp",
+        "secondary_image": "shopify://shop_images/fragrance-hero-right.webp"
       }
     },
     "scent_families": {
@@ -20,6 +33,7 @@
         "sf_floral": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/fragrance-family-floral.webp",
             "tone": "fragrance",
             "title": "FLORAL",
             "link": "/collections/fragrance?filter.p.tag=floral"
@@ -28,6 +42,7 @@
         "sf_musky": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/fragrance-family-musky.webp",
             "tone": "lashes",
             "title": "MUSKY",
             "link": "/collections/fragrance?filter.p.tag=musky"
@@ -36,6 +51,7 @@
         "sf_woody": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/fragrance-family-woody.webp",
             "tone": "editorial-light",
             "title": "WOODY",
             "link": "/collections/fragrance?filter.p.tag=woody"
@@ -44,6 +60,7 @@
         "sf_citrus": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/fragrance-family-citrus.webp",
             "tone": "nails",
             "title": "CITRUS",
             "link": "/collections/fragrance?filter.p.tag=citrus"
@@ -52,6 +69,7 @@
         "sf_sweet": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/fragrance-family-sweet.webp",
             "tone": "fragrance",
             "title": "SWEET",
             "link": "/collections/fragrance?filter.p.tag=sweet"
@@ -60,6 +78,7 @@
         "sf_fresh": {
           "type": "category_tile",
           "settings": {
+            "image": "shopify://shop_images/fragrance-family-fresh.webp",
             "tone": "lenses",
             "title": "FRESH",
             "link": "/collections/fragrance?filter.p.tag=fresh"
@@ -76,6 +95,7 @@
       ],
       "settings": {
         "heading": "Discover by Scent Family",
+        "intro": "",
         "show_intro": false,
         "uppercase_labels": true
       }
@@ -86,33 +106,41 @@
         "frag_1": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Rose Static Eau de Parfum",
             "fallback_price": "$42.00",
-            "fallback_badge": "FLORAL EDIT"
+            "fallback_badge": "FLORAL EDIT",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "frag_2": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Skin Afterglow Eau de Parfum",
             "fallback_price": "$46.00",
-            "fallback_badge": "MUSKY EDIT"
+            "fallback_badge": "MUSKY EDIT",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "frag_3": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "Citrus Theory Eau de Parfum",
             "fallback_price": "$36.00",
-            "fallback_badge": "FRESH EDIT"
+            "fallback_badge": "FRESH EDIT",
+            "fallback_macro_color": "#8d95a2"
           }
         },
         "frag_4": {
           "type": "fallback_item",
           "settings": {
+            "product": "",
             "fallback_title": "The Layering Wardrobe Gift Set",
             "fallback_price": "$56.00",
-            "fallback_badge": "GIFT EDIT"
+            "fallback_badge": "GIFT EDIT",
+            "fallback_macro_color": "#8d95a2"
           }
         }
       },
@@ -141,6 +169,7 @@
         "note_top": {
           "type": "focus_card",
           "settings": {
+            "image": "shopify://shop_images/fragrance-note-top.webp",
             "tone": "nails",
             "title": "Top Notes",
             "subtitle": "THE FIRST IMPRESSION",
@@ -150,6 +179,7 @@
         "note_heart": {
           "type": "focus_card",
           "settings": {
+            "image": "shopify://shop_images/fragrance-note-heart.webp",
             "tone": "fragrance",
             "title": "Heart Notes",
             "subtitle": "THE HEART OF THE SCENT",
@@ -159,6 +189,7 @@
         "note_base": {
           "type": "focus_card",
           "settings": {
+            "image": "shopify://shop_images/fragrance-note-base.webp",
             "tone": "editorial-light",
             "title": "Base Notes",
             "subtitle": "THE LASTING SIGNATURE",
@@ -173,12 +204,15 @@
       ],
       "settings": {
         "heading": "Find Your Scent Mood",
-        "intro": "Explore fragrances by notes to match your vibe."
+        "intro": "Explore fragrances by notes to match your vibe.",
+        "cta_label": "",
+        "cta_url": ""
       }
     },
     "scent_layering": {
       "type": "custom-layering-banner",
       "settings": {
+        "image": "shopify://shop_images/fragrance-layering-banner.webp",
         "eyebrow": "MAKE IT YOURS",
         "show_eyebrow": false,
         "headline": "The Art of Scent Layering",
@@ -194,6 +228,7 @@
         "set_discovery": {
           "type": "focus_card",
           "settings": {
+            "image": "shopify://shop_images/fragrance-set-discovery.webp",
             "tone": "fragrance",
             "title": "Discovery Set",
             "subtitle": "EXPLORE MULTIPLE SCENTS",
@@ -203,6 +238,7 @@
         "set_gift": {
           "type": "focus_card",
           "settings": {
+            "image": "shopify://shop_images/fragrance-set-gift.webp",
             "tone": "lashes",
             "title": "Gift Set",
             "subtitle": "THE PERFECT PRESENT",
@@ -212,6 +248,7 @@
         "set_layering": {
           "type": "focus_card",
           "settings": {
+            "image": "shopify://shop_images/fragrance-set-layering.webp",
             "tone": "nails",
             "title": "Layering Set",
             "subtitle": "CREATE YOUR SIGNATURE",
@@ -265,11 +302,13 @@
         "val_3"
       ],
       "settings": {
+        "image": "shopify://shop_images/fragrance-story-main.webp",
         "image_bw": false,
         "show_heart": false,
         "placeholder_tone": "fragrance",
         "placeholder_label": "Fragrance Story Photo",
         "tape_label": "",
+        "eyebrow": "WANTORI® NAIL NOTES",
         "show_eyebrow": false,
         "show_pillar_desc": false,
         "headline": "The WANTORI Scent Story",
@@ -321,7 +360,9 @@
         "placeholder": "Enter your email",
         "button_label": "Join the List",
         "consent_helper": "By subscribing, you agree to receive email updates from WANTORI. Unsubscribe anytime.",
-        "tag_value": "newsletter,fragrance"
+        "tag_value": "newsletter,fragrance",
+        "show_editorial_thumb": false,
+        "show_heading_star": false
       }
     }
   },

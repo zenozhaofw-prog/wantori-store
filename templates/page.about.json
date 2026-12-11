@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -10,13 +19,16 @@
         "heading": "Our Story",
         "accent_icon": "heart",
         "subtitle": "A Little Play, Every Day. Welcome to the beauty playground made for expressive nails, eye looks, lashes and scent moods.",
+        "highlight_first_pill": false,
         "show_film_frame": true,
+        "film_image": "shopify://shop_images/about-hero-film.webp",
         "film_caption": "B&W STUDIO FRAME"
       }
     },
     "story": {
       "type": "custom-about-story",
       "settings": {
+        "image": "shopify://shop_images/about-story-main.webp",
         "image_position": "left",
         "tape_label": "WANTORI®",
         "placeholder_issue": "ISSUE NO. 01 · ARCHIVE",
