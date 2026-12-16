@@ -24,13 +24,16 @@
         "quadrant_4_image": "shopify://shop_images/home-hero-04-fragrance.webp",
         "tape_4_label": "FRAGRANCE",
         "tape_4_url": "/pages/fragrance",
-        "eyebrow": "MEET YOUR NEW BEAUTY OBSESSION",
+        "eyebrow": "",
         "brand_heading": "WANTORI®",
         "main_line": "A Little Play, Every Day.",
-        "supporting_line": "Your beauty. Your mood. Your rules. Welcome to the playground.",
+        "supporting_line": "",
         "cta_label": "SHOP NOW →",
         "cta_url": "/collections/all",
-        "corner_stamp": "THE BEAUTY PLAYGROUND",
+        "show_filmstrip": true,
+        "filmstrip_alt": "WANTORI monochrome editorial filmstrip",
+        "corner_stamp_line_1": "THE BEAUTY",
+        "corner_stamp_line_2": "PLAYGROUND",
         "accessible_description": "A four-part beauty collage featuring expressive nails, colored-eye looks, lashes and fragrance."
       }
     },
@@ -142,14 +145,16 @@
     "promo_ribbon": {
       "type": "custom-promo-ribbon",
       "settings": {
-        "main_copy": "A LITTLE TREAT, ON US",
+        "enable_marquee_editorial": true,
+        "main_copy": "New Season Offers",
         "offer_badge": "10% OFF",
-        "supporting_copy": "Your first WANTORI order just got sweeter.",
+        "supporting_copy": "Your First Order",
+        "secondary_copy": "Free Shipping Over $49",
         "cta_label": "Explore More Deals →",
         "cta_url": "/collections/all",
         "promo_code_label": "Use Code:",
         "promo_code": "",
-        "terms_microcopy": "First-order offer. See offer terms at checkout."
+        "terms_microcopy": ""
       }
     },
     "best_sellers_nails": {
@@ -281,6 +286,7 @@
     "editorial_banner_light": {
       "type": "custom-editorial-banner",
       "settings": {
+        "use_artwork_banner": true,
         "theme_variant": "light",
         "eyebrow": "WANTORI® PRESENTS",
         "headline": "THE BEAUTY PLAYGROUND",
@@ -422,12 +428,14 @@
     "editorial_banner_dark": {
       "type": "custom-editorial-banner",
       "settings": {
+        "use_artwork_banner": true,
         "theme_variant": "dark",
-        "eyebrow": "YOUR LOOK. YOUR LITTLE UNIVERSE.",
-        "headline": "PLAYFUL BEAUTY. REAL EXPRESSION.",
-        "script_accent": "Nails. Eyes. Lashes. Scent.",
-        "body": "There is no one way to be beautiful. There is only your way to play it.",
-        "cta_label": "Find Your Next Look →",
+        "eyebrow": "WANTORI®",
+        "headline": "A Little Play,",
+        "headline_line_2": "Every Day.",
+        "script_accent": "Nails. Lenses. Lashes. Fragrance.",
+        "body": "BEAUTY · LIFESTYLE · SELF-EXPRESSION",
+        "cta_label": "SHOP THE COLLECTION →",
         "cta_url": "/collections/all",
         "image_1": "shopify://shop_images/home-editorial-dark-01.webp",
         "image_2": "shopify://shop_images/home-editorial-dark-02.webp",

@@ -1,54 +1,144 @@
-<section class="wt-section wt-promo-ribbon" aria-label="Promotional offer">
-  <div class="wt-promo-ribbon__bg-accent wt-promo-ribbon__bg-accent--left" aria-hidden="true"></div>
-  <div class="wt-promo-ribbon__bg-accent wt-promo-ribbon__bg-accent--right" aria-hidden="true"></div>
+{%- liquid
+  assign is_marquee_editorial = section.settings.enable_marquee_editorial
+  assign main_copy = section.settings.main_copy | default: 'New Season Offers'
+  assign offer_badge = section.settings.offer_badge
+  assign supporting_copy = section.settings.supporting_copy
+  assign secondary_copy = section.settings.secondary_copy
+  assign cta_label = section.settings.cta_label
+  assign cta_url = section.settings.cta_url | default: '/collections/all'
+-%}
 
-  <div class="wt-container wt-promo-ribbon__inner">
-    <div class="wt-promo-ribbon__row">
-      <span class="wt-promo-ribbon__star" aria-hidden="true">
-        {% render 'wantori-icons', icon: 'star-sketch' %}
-      </span>
-
-      <span class="wt-promo-ribbon__main">{{ section.settings.main_copy | default: 'A LITTLE TREAT, ON US' | escape }}</span>
-
-      {%- if section.settings.offer_badge != blank -%}
-        <span class="wt-promo-ribbon__badge">{{ section.settings.offer_badge | escape }}</span>
-      {%- endif -%}
-
-      {%- if section.settings.supporting_copy != blank -%}
-        <span class="wt-promo-ribbon__sub">{{ section.settings.supporting_copy | escape }}</span>
-      {%- endif -%}
-
-      {%- if section.settings.promo_code != blank -%}
-        <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
-        <span class="wt-promo-ribbon__code-group">
-          <span class="wt-promo-ribbon__code-label">{{ section.settings.promo_code_label | default: 'Use Code:' | escape }}</span>
-          <button
-            type="button"
-            class="wt-promo-ribbon__code-btn"
-            data-wt-copy-code="{{ section.settings.promo_code | escape }}"
-            aria-label="Copy promo code {{ section.settings.promo_code | escape }}"
+{%- if is_marquee_editorial -%}
+  <section
+    id="WtPromoMarquee-{{ section.id }}"
+    class="wt-section wt-promo-ribbon wt-promo-ribbon--marquee"
+    aria-label="Promotional offers"
+  >
+    <div class="wt-promo-ribbon__marquee">
+      <div class="wt-promo-ribbon__track">
+        {%- for group_idx in (1..2) -%}
+          <div
+            class="wt-promo-ribbon__group{% if group_idx == 2 %} wt-promo-ribbon__group--clone{% endif %}"
+            {% if group_idx == 2 %}aria-hidden="true"{% endif %}
           >
-            <span data-wt-copy-text>{{ section.settings.promo_code | escape }}</span>
-            {% render 'wantori-icons', icon: 'copy' %}
-          </button>
-        </span>
-      {%- elsif section.settings.cta_label != blank -%}
-        <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
-        <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="wt-promo-ribbon__link">
-          {{ section.settings.cta_label | escape }}
-        </a>
-      {%- endif -%}
+            {%- for unit_idx in (1..3) -%}
+              {%- assign is_primary_unit = false -%}
+              {%- if group_idx == 1 and unit_idx == 1 -%}
+                {%- assign is_primary_unit = true -%}
+              {%- endif -%}
+              <div
+                class="wt-promo-ribbon__unit{% unless is_primary_unit %} wt-promo-ribbon__unit--dup{% endunless %}"
+                {% unless is_primary_unit %}aria-hidden="true"{% endunless %}
+              >
+                <span class="wt-promo-ribbon__m-star" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#E91E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 2.6l2.75 5.85 6.45.8-4.75 4.4 1.25 6.35L12 16.95 6.3 20l1.25-6.35-4.75-4.4 6.45-.8L12 2.6z" />
+                  </svg>
+                </span>
 
-      <span class="wt-promo-ribbon__star" aria-hidden="true">
-        {% render 'wantori-icons', icon: 'star-sketch' %}
-      </span>
+                {%- if main_copy != blank -%}
+                  <span class="wt-promo-ribbon__m-title">{{ main_copy | escape }}</span>
+                {%- endif -%}
+
+                <span class="wt-promo-ribbon__m-sparkle" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" focusable="false">
+                    <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="#E91E63" stroke="#E91E63" stroke-width="1.3" stroke-linejoin="round" />
+                  </svg>
+                </span>
+
+                {%- if offer_badge != blank -%}
+                  <span class="wt-promo-ribbon__m-badge">{{ offer_badge | escape }}</span>
+                {%- endif -%}
+
+                <span class="wt-promo-ribbon__m-sparkle" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" focusable="false">
+                    <path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="#E91E63" stroke="#E91E63" stroke-width="1.3" stroke-linejoin="round" />
+                  </svg>
+                </span>
+
+                {%- if supporting_copy != blank -%}
+                  <span class="wt-promo-ribbon__m-copy">{{ supporting_copy | escape }}</span>
+                {%- endif -%}
+
+                {%- if secondary_copy != blank -%}
+                  <span class="wt-promo-ribbon__m-sep" aria-hidden="true">|</span>
+                  <span class="wt-promo-ribbon__m-copy">{{ secondary_copy | escape }}</span>
+                {%- endif -%}
+
+                {%- if cta_label != blank -%}
+                  <span class="wt-promo-ribbon__m-sep" aria-hidden="true">|</span>
+                  <a
+                    href="{{ cta_url }}"
+                    class="wt-promo-ribbon__m-link"
+                    {% unless is_primary_unit %}tabindex="-1"{% endunless %}
+                  >
+                    {{- cta_label | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
     </div>
 
     {%- if section.settings.terms_microcopy != blank -%}
-      <p class="wt-promo-ribbon__terms">{{ section.settings.terms_microcopy | escape }}</p>
+      <p class="wt-promo-ribbon__terms wt-promo-ribbon__terms--marquee">{{ section.settings.terms_microcopy | escape }}</p>
     {%- endif -%}
-  </div>
-</section>
+  </section>
+{%- else -%}
+  <section class="wt-section wt-promo-ribbon" aria-label="Promotional offer">
+    <div class="wt-promo-ribbon__bg-accent wt-promo-ribbon__bg-accent--left" aria-hidden="true"></div>
+    <div class="wt-promo-ribbon__bg-accent wt-promo-ribbon__bg-accent--right" aria-hidden="true"></div>
+
+    <div class="wt-container wt-promo-ribbon__inner">
+      <div class="wt-promo-ribbon__row">
+        <span class="wt-promo-ribbon__star" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+
+        <span class="wt-promo-ribbon__main">{{ section.settings.main_copy | default: 'A LITTLE TREAT, ON US' | escape }}</span>
+
+        {%- if section.settings.offer_badge != blank -%}
+          <span class="wt-promo-ribbon__badge">{{ section.settings.offer_badge | escape }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.supporting_copy != blank -%}
+          <span class="wt-promo-ribbon__sub">{{ section.settings.supporting_copy | escape }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.promo_code != blank -%}
+          <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
+          <span class="wt-promo-ribbon__code-group">
+            <span class="wt-promo-ribbon__code-label">{{ section.settings.promo_code_label | default: 'Use Code:' | escape }}</span>
+            <button
+              type="button"
+              class="wt-promo-ribbon__code-btn"
+              data-wt-copy-code="{{ section.settings.promo_code | escape }}"
+              aria-label="Copy promo code {{ section.settings.promo_code | escape }}"
+            >
+              <span data-wt-copy-text>{{ section.settings.promo_code | escape }}</span>
+              {% render 'wantori-icons', icon: 'copy' %}
+            </button>
+          </span>
+        {%- elsif section.settings.cta_label != blank -%}
+          <span class="wt-promo-ribbon__divider" aria-hidden="true">|</span>
+          <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="wt-promo-ribbon__link">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        {%- endif -%}
+
+        <span class="wt-promo-ribbon__star" aria-hidden="true">
+          {% render 'wantori-icons', icon: 'star-sketch' %}
+        </span>
+      </div>
+
+      {%- if section.settings.terms_microcopy != blank -%}
+        <p class="wt-promo-ribbon__terms">{{ section.settings.terms_microcopy | escape }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
 
 {% stylesheet %}
   .wt-promo-ribbon {
@@ -195,26 +285,249 @@
     color: rgba(255, 255, 255, 0.6);
   }
 
-  @media (max-width: 749px) {
-    .wt-promo-ribbon {
-      padding-block: 16px;
+  /* =====================================================================
+     Homepage Editorial Seamless Marquee Mode (Strictly Scoped)
+     ===================================================================== */
+  @keyframes wantori-promo-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .wt-promo-ribbon--marquee {
+    background-color: #111111;
+    width: 100%;
+    height: 54px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__marquee {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__track {
+      animation: wantori-promo-marquee 84s linear infinite;
+    }
+  }
+
+  .wt-promo-ribbon--marquee:hover .wt-promo-ribbon__track,
+  .wt-promo-ribbon--marquee:focus-within .wt-promo-ribbon__track {
+    animation-play-state: paused;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 40px;
+    padding-right: 40px;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__unit {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    gap: 15px;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-star,
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-sparkle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 1;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-star svg,
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-sparkle svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    hyphens: none;
+    word-break: normal;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #E91E63;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2px;
+    line-height: 1.1;
+    transform: rotate(-1.5deg);
+    flex-shrink: 0;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-copy {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: #FFFFFF;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-sep {
+    color: rgba(255, 255, 255, 0.35);
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-link {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-link:hover,
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-link:focus-visible {
+    color: #E91E63;
+    border-bottom-color: #E91E63;
+  }
+
+  .wt-promo-ribbon--marquee .wt-promo-ribbon__m-link:focus-visible {
+    outline: 2px solid #E91E63;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__marquee {
+      justify-content: center;
+      padding-inline: 16px;
     }
 
-    .wt-promo-ribbon__bg-accent,
-    .wt-promo-ribbon__divider {
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__track {
+      width: auto;
+      max-width: 100%;
+      justify-content: center;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__group--clone,
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__unit--dup {
       display: none;
     }
 
-    .wt-promo-ribbon__main {
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__group {
+      padding-right: 0;
+      gap: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .wt-promo-ribbon--marquee {
+      height: 46px;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__group {
+      gap: 28px;
+      padding-right: 28px;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__unit {
+      gap: 11px;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__m-title {
+      font-size: 13px;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__m-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__m-copy,
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__m-link {
+      font-size: 11.5px;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__m-star svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+    }
+
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__m-sparkle svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .wt-promo-ribbon--marquee .wt-promo-ribbon__track {
+      animation-duration: 68s;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .wt-promo-ribbon:not(.wt-promo-ribbon--marquee) {
+      padding-block: 16px;
+    }
+
+    .wt-promo-ribbon:not(.wt-promo-ribbon--marquee) .wt-promo-ribbon__bg-accent,
+    .wt-promo-ribbon:not(.wt-promo-ribbon--marquee) .wt-promo-ribbon__divider {
+      display: none;
+    }
+
+    .wt-promo-ribbon:not(.wt-promo-ribbon--marquee) .wt-promo-ribbon__main {
       font-size: 15px;
     }
 
-    .wt-promo-ribbon__badge {
+    .wt-promo-ribbon:not(.wt-promo-ribbon--marquee) .wt-promo-ribbon__badge {
       font-size: 13px;
       padding: 4px 11px;
     }
 
-    .wt-promo-ribbon__sub {
+    .wt-promo-ribbon:not(.wt-promo-ribbon--marquee) .wt-promo-ribbon__sub {
       font-size: 12.5px;
     }
   }
@@ -225,10 +538,16 @@
   "name": "Promo Ribbon (Dark)",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "enable_marquee_editorial",
+      "label": "Editorial marquee mode",
+      "default": false
+    },
+    {
       "type": "text",
       "id": "main_copy",
       "label": "Main copy",
-      "default": "A LITTLE TREAT, ON US"
+      "default": "New Season Offers"
     },
     {
       "type": "text",
@@ -240,7 +559,13 @@
       "type": "text",
       "id": "supporting_copy",
       "label": "Supporting copy",
-      "default": "Your first WANTORI order just got sweeter."
+      "default": "Your First Order"
+    },
+    {
+      "type": "text",
+      "id": "secondary_copy",
+      "label": "Secondary copy",
+      "default": "Free Shipping Over $49"
     },
     {
       "type": "text",
@@ -267,8 +592,7 @@
     {
       "type": "text",
       "id": "terms_microcopy",
-      "label": "Terms microcopy",
-      "default": "First-order offer. See offer terms at checkout."
+      "label": "Terms microcopy"
     }
   ],
   "presets": [
