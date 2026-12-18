@@ -1,7 +1,7 @@
 # 项目进度与 AI 交接单（STATUS.md）
 
 - 项目名称：WANTORI® Shopify 独立站
-- 本地路径：`E:\wanroti-spy\wantori-store`
+- 本地路径：`D:\wanroti-spy\wantori-store`
 - 当前所处阶段：[x] 立项与传图  [x] Gemini 架构  [x] ChatGPT 文案  [x] Antigravity 编码（M3-A/B/C、M4-A、M4-B、M5-A、M5-B、M5-C 全站开发、辅助页建档、原生政策双主题视觉升级、全站死链清零与质检修复已全部推送至线上发布主题 `#190540775491`）  [ ] Codex 审查  [ ] 已上线
 
 ## 页面级还原进度追踪表

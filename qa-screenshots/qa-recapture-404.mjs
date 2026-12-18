@@ -2,10 +2,14 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const BASE_URL = 'http://127.0.0.1:9292';
-const OUT_ROOT = 'e:\\wanroti-spy\\wantori-store\\qa-screenshots\\full-site-live';
+const OUT_ROOT = path.resolve(__dirname, 'full-site-live');
 
 const VIEWPORTS = {
   desktop_1440: {

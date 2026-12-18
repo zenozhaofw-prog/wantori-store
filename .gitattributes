@@ -1,0 +1,15 @@
+# Normalize text files to LF so `shopify theme pull` on Windows does not create CRLF/LF noise
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.mp4 binary
+*.zip binary
